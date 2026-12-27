@@ -13,6 +13,41 @@
 <h2>AI टूल्स लाइब्रेरी</h2><p class="muted">टूल खोजें या श्रेणी चुनें। मुफ्त उपयोग की सीमा हर सेवा में अलग हो सकती है।</p>
 <input class="search" id="q" placeholder="टूल खोजें..." aria-label="टूल खोजें">
 <div class="filters" id="filters"></div><section class="grid" id="grid"></section>
+
+<section class="creator-tools" style="margin-top:30px">
+<h2>मेरे AI क्रिएटर टूल्स</h2>
+<p class="muted">ये छोटे टूल आपके ब्राउज़र में मुफ्त काम करते हैं। किसी API या भुगतान की जरूरत नहीं।</p>
+<div class="card" style="margin-bottom:14px">
+<h3>🎨 YouTube थंबनेल प्रॉम्प्ट</h3>
+<label>वीडियो का विषय</label>
+<input class="search" id="thumbTopic" placeholder="जैसे: 1857 की क्रांति का रहस्य">
+<label>थंबनेल का अंदाज़</label>
+<select class="search" id="thumbStyle"><option>सिनेमैटिक और रहस्यमयी</option><option>डॉक्यूमेंट्री और वास्तविक</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक और इमोशनल</option></select>
+<button type="button" onclick="makeThumb()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">प्रॉम्प्ट बनाएं</button>
+<textarea id="thumbOut" class="search" rows="5" placeholder="आपका थंबनेल प्रॉम्प्ट यहाँ आएगा" readonly></textarea>
+<button type="button" onclick="copyOut('thumbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
+</div>
+<div class="card" style="margin-bottom:14px">
+<h3>🎬 10 सेकंड वीडियो प्रॉम्प्ट</h3>
+<label>सीन में क्या होना चाहिए?</label>
+<input class="search" id="videoScene" placeholder="जैसे: पुराने मंदिर के दरवाज़े पर धुंध">
+<label>वीडियो का मूड</label>
+<select class="search" id="videoMood"><option>डरावना और रहस्यमयी</option><option>सिनेमैटिक और वास्तविक</option><option>भावुक और शांत</option><option>भव्य और ऐतिहासिक</option></select>
+<button type="button" onclick="makeVideo()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">वीडियो प्रॉम्प्ट बनाएं</button>
+<textarea id="videoOut" class="search" rows="5" placeholder="आपका वीडियो प्रॉम्प्ट यहाँ आएगा" readonly></textarea>
+<button type="button" onclick="copyOut('videoOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
+</div>
+<div class="card">
+<h3>📝 वीडियो स्क्रिप्ट की शुरुआत</h3>
+<label>वीडियो का विषय</label>
+<input class="search" id="scriptTopic" placeholder="जैसे: बावली का रहस्य">
+<label>भाषा और शैली</label>
+<select class="search" id="scriptStyle"><option>सरल बोलचाल की हिंदी</option><option>डॉक्यूमेंट्री शैली</option><option>डरावनी कहानी, प्रथम पुरुष</option><option>भावुक और प्रेरणादायक</option></select>
+<button type="button" onclick="makeScript()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">स्क्रिप्ट बनाएं</button>
+<textarea id="scriptOut" class="search" rows="6" placeholder="आपकी स्क्रिप्ट की शुरुआत यहाँ आएगी" readonly></textarea>
+<button type="button" onclick="copyOut('scriptOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
+</div>
+</section>
 <div class="note">🔒 सुरक्षा: अभी कोई paid API, API key या भुगतान वाली सेवा कनेक्ट नहीं की गई है। ये लिंक बाहरी टूल खोलते हैं; उनकी मुफ्त सीमाएँ बदल सकती हैं।</div>
 <footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण</footer>
 </main>
@@ -41,5 +76,11 @@ const cats=['सभी','लेखन','वीडियो','इमेज','म�
 const filters=document.getElementById('filters'),grid=document.getElementById('grid'),q=document.getElementById('q');
 cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{cat=c;[...filters.children].forEach(x=>x.classList.toggle('active',x.textContent===cat));render()};filters.appendChild(b)});
 function render(){const term=q.value.toLowerCase();const rows=data.filter(x=>(cat==='सभी'||x[1]===cat)&&x.join(' ').toLowerCase().includes(term));grid.innerHTML=rows.map(x=>'<article class="card"><div class="small">'+x[1]+' · '+x[4]+'</div><h3>'+x[0]+'</h3><p>'+x[2]+'</p><a href="'+x[3]+'" target="_blank" rel="noopener">टूल खोलें ↗</a></article>').join('')||'<p class="muted">कोई टूल नहीं मिला।</p>'}
+
+function makeThumb(){const t=document.getElementById('thumbTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}document.getElementById('thumbOut').value='Create a professional 16:9 YouTube thumbnail about "'+t+'". Style: '+document.getElementById('thumbStyle').value+'. Strong central subject, dramatic cinematic lighting, clear visual storytelling, rich contrast, sharp details, premium composition, readable Hindi title space, no watermark, no logos.'}
+function makeVideo(){const s=document.getElementById('videoScene').value.trim();if(!s){alert('पहले सीन का विवरण लिखें।');return}document.getElementById('videoOut').value='Create a 10-second cinematic video. Scene: '+s+'. Mood: '+document.getElementById('videoMood').value+'. Keep character appearance, clothing, location and object positions consistent throughout. Natural realistic movement, detailed environment, smooth camera motion, believable lighting, no sudden scene changes, no subtitles, no watermark.'}
+function makeScript(){const t=document.getElementById('scriptTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}const style=document.getElementById('scriptStyle').value;document.getElementById('scriptOut').value='शीर्षक: '+t+'\\n\\nनमस्कार दोस्तों। आज मैं आपको '+t+' के बारे में बताने जा रहा हूँ। इस विषय की कहानी/जानकारी को हम आसान भाषा में, एक-एक पहलू समझते हुए जानेंगे।\\n\\nशुरुआत करते हैं उस सवाल से जो इस पूरे विषय को खास बनाता है: '+t+' के पीछे की असली बात क्या है?\\n\\nशैली: '+style+'\\n\\nनोट: यह शुरुआती ड्राफ्ट है। तथ्यों और घटनाओं को प्रकाशित करने से पहले जाँच लें।'}
+function copyOut(id){const el=document.getElementById(id);if(!el.value){alert('पहले प्रॉम्प्ट बनाएं।');return}el.select();document.execCommand('copy');alert('कॉपी हो गया।')}
+
 q.addEventListener('input',render);render();
 </script></body></html>
