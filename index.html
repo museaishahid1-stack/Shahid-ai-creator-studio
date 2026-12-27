@@ -66,6 +66,31 @@
 <button type="button" onclick="copyOut('scriptOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
 </div>
 </section>
+
+<section style="margin-top:30px">
+<h2>📢 सोशल मीडिया SEO टूल्स</h2>
+<p class="muted">वीडियो का विषय डालें और कॉपी करने लायक शीर्षक, डिस्क्रिप्शन, टैग और कैप्शन तैयार करें। ये टेम्पलेट ब्राउज़र में बनते हैं; इंटरनेट या API की जरूरत नहीं।</p>
+<div class="card" style="margin-bottom:14px">
+<h3>▶️ YouTube SEO पैक जनरेटर</h3>
+<label>वीडियो का विषय</label>
+<input class="search" id="ytTopic" placeholder="जैसे: 1857 की क्रांति का इतिहास">
+<label>वीडियो की भाषा</label>
+<select class="search" id="ytLang"><option>हिंदी</option><option>भोजपुरी</option><option>उर्दू</option><option>English</option></select>
+<button type="button" onclick="makeYTSEO()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">YouTube SEO पैक बनाएं</button>
+<textarea id="ytOut" class="search" rows="12" placeholder="शीर्षक, डिस्क्रिप्शन, हैशटैग और टैग यहाँ आएँगे" readonly></textarea>
+<button type="button" onclick="copyOut('ytOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">पूरा पैक कॉपी करें</button>
+</div>
+<div class="card">
+<h3>📘 Facebook पोस्ट कैप्शन और हैशटैग</h3>
+<label>पोस्ट या वीडियो का विषय</label>
+<input class="search" id="fbTopic" placeholder="जैसे: नई कव्वाली, भक्ति गीत या रहस्य कहानी">
+<label>पोस्ट का अंदाज़</label>
+<select class="search" id="fbTone"><option>भावुक और दिल को छूने वाला</option><option>जानकारी देने वाला</option><option>भक्ति और आध्यात्मिक</option><option>रोमांचक और रहस्यमयी</option></select>
+<button type="button" onclick="makeFBPost()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Facebook कैप्शन बनाएं</button>
+<textarea id="fbOut" class="search" rows="8" placeholder="कैप्शन और हैशटैग यहाँ आएँगे" readonly></textarea>
+<button type="button" onclick="copyOut('fbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
+</div>
+</section>
 <div class="note">🔒 सुरक्षा: अभी कोई paid API, API key या भुगतान वाली सेवा कनेक्ट नहीं की गई है। ये लिंक बाहरी टूल खोलते हैं; उनकी मुफ्त सीमाएँ बदल सकती हैं।</div>
 <footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण</footer>
 </main>
@@ -99,6 +124,27 @@ function makeThumb(){const t=document.getElementById('thumbTopic').value.trim();
 function makeVideo(){const s=document.getElementById('videoScene').value.trim();if(!s){alert('पहले सीन का विवरण लिखें।');return}document.getElementById('videoOut').value='Create a 10-second cinematic video. Scene: '+s+'. Mood: '+document.getElementById('videoMood').value+'. Keep character appearance, clothing, location and object positions consistent throughout. Natural realistic movement, detailed environment, smooth camera motion, believable lighting, no sudden scene changes, no subtitles, no watermark.'}
 function makeScript(){const t=document.getElementById('scriptTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}const style=document.getElementById('scriptStyle').value;document.getElementById('scriptOut').value='शीर्षक: '+t+'\\n\\nनमस्कार दोस्तों। आज मैं आपको '+t+' के बारे में बताने जा रहा हूँ। इस विषय की कहानी/जानकारी को हम आसान भाषा में, एक-एक पहलू समझते हुए जानेंगे।\\n\\nशुरुआत करते हैं उस सवाल से जो इस पूरे विषय को खास बनाता है: '+t+' के पीछे की असली बात क्या है?\\n\\nशैली: '+style+'\\n\\nनोट: यह शुरुआती ड्राफ्ट है। तथ्यों और घटनाओं को प्रकाशित करने से पहले जाँच लें।'}
 function copyOut(id){const el=document.getElementById(id);if(!el.value){alert('पहले प्रॉम्प्ट बनाएं।');return}el.select();document.execCommand('copy');alert('कॉपी हो गया।')}
+
+
+function makeYTSEO(){
+ const t=document.getElementById('ytTopic').value.trim();
+ if(!t){alert('पहले वीडियो का विषय लिखें।');return}
+ const lang=document.getElementById('ytLang').value;
+ const clean=t.replace(/[<>]/g,'').trim();
+ const tags=[clean,clean+' '+lang,clean+' explained',clean+' full video',clean+' history',clean+' facts','Hindi documentary','Sahi Music World'].join(', ');
+ document.getElementById('ytOut').value='TITLE IDEAS\\n1. '+clean+' | पूरी जानकारी '+lang+' में\\n2. '+clean+': जानिए इसके पीछे की कहानी\\n3. '+clean+' के बारे में ये बातें जरूर जानें\\n\\nDESCRIPTION\\nआज के इस वीडियो में हम '+clean+' के बारे में आसान भाषा में जानेंगे। वीडियो पसंद आए तो Like करें, अपनी राय Comment में लिखें और ऐसे ही वीडियो के लिए Channel Subscribe करें।\\n\\nवीडियो से जुड़ी जानकारी और तथ्यों को प्रकाशित करने से पहले स्वयं जाँच लें।\\n\\nHASHTAGS\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #HindiVideo #SahiMusicWorld #HindiContent\\n\\nTAGS\\n'+tags;
+}
+function makeFBPost(){
+ const t=document.getElementById('fbTopic').value.trim();
+ if(!t){alert('पहले पोस्ट का विषय लिखें।');return}
+ const tone=document.getElementById('fbTone').value;
+ const clean=t.replace(/[<>]/g,'').trim();
+ let opening='कुछ बातें सीधे दिल को छू जाती हैं।';
+ if(tone==='जानकारी देने वाला') opening='आज आपके लिए '+clean+' से जुड़ी कुछ खास जानकारी लेकर आए हैं।';
+ if(tone==='भक्ति और आध्यात्मिक') opening='अच्छे विचार और सच्ची भक्ति मन को सुकून देते हैं।';
+ if(tone==='रोमांचक और रहस्यमयी') opening='इस कहानी/विषय में एक ऐसा पहलू है जो आपको सोचने पर मजबूर करेगा।';
+ document.getElementById('fbOut').value=opening+'\\n\\n'+clean+'\\n\\nआपको यह पोस्ट कैसी लगी? अपनी राय कमेंट में जरूर बताइए और पसंद आए तो दोस्तों के साथ शेयर करें।\\n\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #HindiContent #FacebookReels #SahiMusicWorld';
+}
 
 q.addEventListener('input',render);render();
 </script></body></html>
