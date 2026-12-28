@@ -47,6 +47,12 @@ app.get('/api/health', async (_req, res) => {
   });
 });
 
+
+// Return the verified identity for the currently signed-in user.
+app.get('/api/auth/me', requireAuth, (req, res) => {
+  res.json({ user: { id: req.user.id, email: req.user.email || null } });
+});
+
 // Private routes require a verified OIDC token. The middleware fails closed until configured.
 
 const projectSchema = z.object({
