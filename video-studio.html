@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101827">
@@ -12,46 +12,46 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body><main class="wrap">
-<header class="top"><div><div class="brand">🎬 Shahid AI Creator Studio</div><div class="muted small">Your video production workspace</div></div><a href="./">← Main Dashboard</a></header>
-<section class="hero"><div class="tag">VIDEO WORKSPACE · PHASE 1</div><h1>Create and manage video projects in one place</h1><p>Project settings, reference media, scene prompts, storyboard, and downloadable project packages. Mobile-friendly workspace.</p><div class="actions"><a class="btn" href="#project">New Project</a><a class="btn" style="background:#1b2b43;border:1px solid #65739a" href="#scenes">Build Scenes</a></div></section>
-<div class="notice"><b>Current capability:</b> This workspace prepares and saves video projects, storyboards, and prompts. It does not generate AI footage yet. Your reference media stays in this browser and is not uploaded. No paid AI API is enabled.</div>
-<section class="panel" id="project"><h2>1. Project Settings</h2><div class="grid">
-<div class="field"><label for="projectName">Project Name</label><input id="projectName" value="My First Video Project" maxlength="100"></div>
-<div class="field"><label for="mode">Creation Mode</label><select id="mode"><option>Text to Video</option><option>Image to Video</option><option>Storyboard to Video</option><option>Documentary / Multi-scene</option></select></div>
-<div class="field"><label for="ratio">Aspect Ratio</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Social Feed</option></select></div>
-<div class="field"><label for="clip">Clip Duration</label><select id="clip"><option>5 seconds</option><option>8 seconds</option><option selected>10 seconds</option><option>15 seconds</option><option>20 seconds</option><option>30 seconds</option></select></div>
-<div class="field"><label for="style">Visual Style</label><select id="style"><option>3D Cinematic</option><option>Ultra Realistic</option><option>Documentary Realism</option><option>2D Animation</option><option>Anime</option><option>Music Video</option></select></div>
-<div class="field"><label for="language">Language / Narration</label><select id="language"><option>Simple Hindi</option><option>Hindi + Urdu Style</option><option>Bhojpuri</option><option>English</option><option>No Narration</option></select></div>
+<header class="top"><div><div class="brand">🎬 Shahid AI Creator Studio</div><div class="muted small">आपका वीडियो प्रोडक्शन वर्कस्पेस</div></div><a href="./">← मुख्य डैशबोर्ड</a></header>
+<section class="hero"><div class="tag">वीडियो वर्कस्पेस · चरण 1</div><h1>वीडियो प्रोजेक्ट एक ही जगह बनाएँ और संभालें</h1><p>Project settings, reference media, scene prompts, storyboard, and downloadable project packages. Mobile-friendly workspace.</p><div class="actions"><a class="btn" href="#project">नया प्रोजेक्ट</a><a class="btn" style="background:#1b2b43;border:1px solid #65739a" href="#scenes">सीन बनाएँ</a></div></section>
+<div class="notice"><b>अभी उपलब्ध सुविधाएँ:</b> This workspace prepares and saves video projects, storyboards, and prompts. It does not generate AI footage yet. Your reference media stays in this browser and is not uploaded. No paid AI API is enabled.</div>
+<section class="panel" id="project"><h2>1. प्रोजेक्ट की सेटिंग</h2><div class="grid">
+<div class="field"><label for="projectName">प्रोजेक्ट का नाम</label><input id="projectName" value="My First Video Project" maxlength="100"></div>
+<div class="field"><label for="mode">बनाने का तरीका</label><select id="mode"><option>टेक्स्ट से वीडियो</option><option>इमेज से वीडियो</option><option>स्टोरीबोर्ड से वीडियो</option><option>डॉक्यूमेंट्री / कई सीन</option></select></div>
+<div class="field"><label for="ratio">वीडियो का अनुपात</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option><option value="4:5">4:5 — Social Feed</option></select></div>
+<div class="field"><label for="clip">क्लिप की अवधि</label><select id="clip"><option>5 seconds</option><option>8 seconds</option><option selected>10 seconds</option><option>15 seconds</option><option>20 seconds</option><option>30 seconds</option></select></div>
+<div class="field"><label for="style">वीडियो का अंदाज</label><select id="style"><option>3D Cinematic</option><option>Ultra Realistic</option><option>Documentary Realism</option><option>2D Animation</option><option>Anime</option><option>Music Video</option></select></div>
+<div class="field"><label for="language">भाषा / नैरेशन</label><select id="language"><option>Simple Hindi</option><option>Hindi + Urdu Style</option><option>Bhojpuri</option><option>English</option><option>No Narration</option></select></div>
 </div>
-<label for="brief">Main Idea / Full Story</label><textarea id="brief" rows="5" placeholder="Enter your story, script, or video idea..."></textarea>
-<label for="characters">Character Details (Keep Consistent)</label><textarea id="characters" rows="3" placeholder="Names, faces, age, clothing, hair, voice, and details that must stay consistent..."></textarea>
-<label for="location">Location & Background Details</label><textarea id="location" rows="3" placeholder="Temple, stepwell, house, path, weather, lighting, colors, and object placement..."></textarea>
-<label for="rules">Special Rules / What Must Not Change?</label><textarea id="rules" rows="2" placeholder="Do not change story order, add extra characters, or alter faces and clothing..."></textarea>
+<label for="brief">मुख्य विचार / पूरी कहानी</label><textarea id="brief" rows="5" placeholder="Enter your story, script, or video idea..."></textarea>
+<label for="characters">किरदारों की जानकारी (एक जैसी रखें)</label><textarea id="characters" rows="3" placeholder="Names, faces, age, clothing, hair, voice, and details that must stay consistent..."></textarea>
+<label for="location">जगह और बैकग्राउंड की जानकारी</label><textarea id="location" rows="3" placeholder="Temple, stepwell, house, path, weather, lighting, colors, and object placement..."></textarea>
+<label for="rules">खास नियम / क्या नहीं बदलना चाहिए?</label><textarea id="rules" rows="2" placeholder="Do not change story order, add extra characters, or alter faces and clothing..."></textarea>
 </section>
-<section class="panel"><h2>2. Reference Media Preview</h2><p class="muted">Choose a photo or video from your device. The preview stays in this browser; the file is not uploaded.</p><input id="mediaFile" type="file" accept="image/*,video/*"><div class="preview" id="mediaPreview"><span class="muted">Your selected photo or video preview will appear here.</span></div><div class="status" id="mediaStatus" aria-live="polite"></div></section>
-<section class="panel" id="scenes"><h2>3. Scene Builder / Storyboard</h2><p class="muted">Write one main action per scene. Put each scene on a separate line.</p><label for="sceneInput">Scene List — One Scene Per Line</label><textarea id="sceneInput" rows="7" placeholder="Scene 1: An old temple appears in the distance in the morning.&#10;Scene 2: The camera slowly moves toward the temple entrance.&#10;Scene 3: Old markings are visible on the ground near the doorway."></textarea><div class="actions"><button id="buildScenes">Create Scene Cards</button><button class="secondary" id="sampleScenes">Load Example</button><button class="secondary" id="clearScenes">Clear Scenes</button></div><div id="sceneCards"></div></section>
-<section class="panel"><h2>4. AI Video Prompt Package</h2><p class="muted">Generate a copy-ready prompt package for every scene. Review and edit the prompts before using them in a video model.</p><div class="actions"><button class="green" id="generatePack">Generate Prompt Package</button><button class="secondary" id="copyPack">Copy</button><button class="secondary" id="downloadPack">Download TXT</button><button class="secondary" id="downloadJson">Download Project JSON</button></div><textarea id="output" class="output" rows="16" readonly placeholder="Your prompt package will appear here..."></textarea><div class="status" id="packStatus" aria-live="polite"></div></section>
-<section class="panel"><h2>5. Save Project on This Device</h2><p class="muted">Project settings are saved in this browser only. This is not cloud backup. Download the JSON file for important projects.</p><div class="actions"><button id="saveProject">Save Project</button><button class="secondary" id="loadProject">Load Saved Project</button><button class="secondary" id="deleteProject">Delete Local Save</button></div><div class="status" id="saveStatus" aria-live="polite"></div></section>
+<section class="panel"><h2>2. रेफरेंस फोटो / वीडियो का प्रीव्यू</h2><p class="muted">Choose a photo or video from your device. The preview stays in this browser; the file is not uploaded.</p><input id="mediaFile" type="file" accept="image/*,video/*"><div class="preview" id="mediaPreview"><span class="muted">आपकी चुनी हुई फोटो या वीडियो यहाँ दिखाई देगी।</span></div><div class="status" id="mediaStatus" aria-live="polite"></div></section>
+<section class="panel" id="scenes"><h2>3. सीन बिल्डर / स्टोरीबोर्ड</h2><p class="muted">हर सीन में एक मुख्य काम लिखें। हर सीन को अलग लाइन में लिखें।</p><label for="sceneInput">सीन की सूची — हर लाइन में एक सीन</label><textarea id="sceneInput" rows="7" placeholder="Scene 1: An old temple appears in the distance in the morning.&#10;Scene 2: The camera slowly moves toward the temple entrance.&#10;Scene 3: Old markings are visible on the ground near the doorway."></textarea><div class="actions"><button id="buildScenes">सीन कार्ड बनाएँ</button><button class="secondary" id="sampleScenes">उदाहरण लोड करें</button><button class="secondary" id="clearScenes">सीन साफ करें</button></div><div id="sceneCards"></div></section>
+<section class="panel"><h2>4. AI वीडियो प्रॉम्प्ट पैकेज</h2><p class="muted">Generate a copy-ready prompt package for every scene. Review and edit the prompts before using them in a video model.</p><div class="actions"><button class="green" id="generatePack">प्रॉम्प्ट पैकेज बनाएँ</button><button class="secondary" id="copyPack">Copy</button><button class="secondary" id="downloadPack">TXT डाउनलोड करें</button><button class="secondary" id="downloadJson">प्रोजेक्ट JSON डाउनलोड करें</button></div><textarea id="output" class="output" rows="16" readonly placeholder="Your prompt package will appear here..."></textarea><div class="status" id="packStatus" aria-live="polite"></div></section>
+<section class="panel"><h2>5. इस डिवाइस में प्रोजेक्ट सेव करें</h2><p class="muted">Project settings are saved in this browser only. This is not cloud backup. Download the JSON file for important projects.</p><div class="actions"><button id="saveProject">प्रोजेक्ट सेव करें</button><button class="secondary" id="loadProject">सेव किया प्रोजेक्ट खोलें</button><button class="secondary" id="deleteProject">डिवाइस से सेव प्रोजेक्ट हटाएँ</button></div><div class="status" id="saveStatus" aria-live="polite"></div></section>
 
 <section class="panel" id="studioConnections" style="border-color:#7565e8">
-<h2>6. Studio Connection & Cloud Projects</h2>
+<h2>6. स्टूडियो कनेक्शन और क्लाउड प्रोजेक्ट</h2>
 <p class="muted">Check API, database, and Shotstack Sandbox status. Sign in with Google on this page to save and load projects in the cloud.</p>
-<div class="actions"><button id="checkStudio" class="secondary" type="button">Check Connections</button><button id="studioCloudSave" type="button">Save to Cloud</button><button id="studioCloudLoad" class="secondary" type="button">Load from Cloud</button><button id="studioCloudDelete" class="secondary" type="button">Delete Current Cloud Project</button></div>
+<div class="actions"><button id="checkStudio" class="secondary" type="button">कनेक्शन जाँचें</button><button id="studioCloudSave" type="button">क्लाउड में सेव करें</button><button id="studioCloudLoad" class="secondary" type="button">क्लाउड से खोलें</button><button id="studioCloudDelete" class="secondary" type="button">मौजूदा क्लाउड प्रोजेक्ट हटाएँ</button></div>
 <div id="studioGoogleButton" style="margin-top:12px"></div>
-<div id="studioConnectionStatus" class="status" aria-live="polite">Check connections or sign in with Google.</div>
+<div id="studioConnectionStatus" class="status" aria-live="polite">कनेक्शन जाँचें या Google से लॉगिन करें।</div>
 <div id="studioCloudStatus" class="status" aria-live="polite"></div>
 </section>
 <section class="panel" id="sandboxRender">
-<h2>7. Sandbox Video Test (Watermarked)</h2>
+<h2>7. सैंडबॉक्स वीडियो टेस्ट (वॉटरमार्क के साथ)</h2>
 <div class="notice">This creates only a simple 5-second text-card video, not AI footage. The Sandbox watermark will be visible. Provider quotas and account limits may apply. No AI assets are requested. If Shotstack asks for a paid upgrade or credits, do not proceed. Rendering starts only when you press the button.</div>
-<label for="sandboxTitle">Text to Display in Test Video</label>
+<label for="sandboxTitle">टेस्ट वीडियो में दिखाने वाला टेक्स्ट</label>
 <input id="sandboxTitle" maxlength="80" value="Shahid AI Creator Studio — Test Video">
 <label for="sandboxRatio">Video Format</label>
 <select id="sandboxRatio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option></select>
-<div class="actions"><button id="sandboxRenderButton" class="green" type="button" disabled>Sign in with Google to Create Sandbox Test</button></div>
-<div id="sandboxRenderStatus" class="status" aria-live="polite">Sign in with Google on this page first.</div>
+<div class="actions"><button id="sandboxRenderButton" class="green" type="button" disabled>सैंडबॉक्स टेस्ट बनाने के लिए Google से लॉगिन करें</button></div>
+<div id="sandboxRenderStatus" class="status" aria-live="polite">पहले इसी पेज पर Google से लॉगिन करें।</div>
 </section>
-<footer>© 2026 Shahid AI Creator Studio · <a href="./">Main Dashboard</a> · <a href="./guides.html">Help Guide</a> · <a href="./contact.html">Contact</a> · <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></footer>
+<footer>© 2026 Shahid AI Creator Studio · <a href="./">मुख्य डैशबोर्ड</a> · <a href="./guides.html">मदद गाइड</a> · <a href="./contact.html">संपर्क</a> · <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);let scenes=[];let mediaUrl='';
@@ -104,11 +104,11 @@ function initStudioGoogle(attempt=0){
   google.accounts.id.initialize({client_id:STUDIO_CLIENT_ID,callback:studioCredential});
   google.accounts.id.renderButton($('studioGoogleButton'),{theme:'filled_blue',size:'large',shape:'rectangular',text:'signin_with',width:280});
  }else if(attempt<15){setTimeout(()=>initStudioGoogle(attempt+1),400)}
- else studioStatus('studioConnectionStatus','Google Sign-In did not load. Check your internet connection and reload.');
+ else studioStatus('studioConnectionStatus','Google लॉगिन लोड नहीं हुआ। इंटरनेट जाँचें और पेज फिर खोलें।');
 }
 window.addEventListener('load',()=>initStudioGoogle());
 $('checkStudio').onclick=async()=>{
- studioStatus('studioConnectionStatus','Checking connections…');
+ studioStatus('studioConnectionStatus','कनेक्शन जाँचे जा रहे हैं…');
  try{
   const [health,shot]=await Promise.all([studioFetch('/api/health'),studioFetch('/api/shotstack/status')]);
   studioStatus('studioConnectionStatus','Backend: Online | Database: '+health.database+' | Schema: '+health.schema+' | Google Auth: '+health.auth+' | Shotstack Sandbox: '+(shot.connected?'Connected':'Not connected')+' | AI Video Generation: Disabled');
@@ -116,20 +116,20 @@ $('checkStudio').onclick=async()=>{
 };
 $('studioCloudSave').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('Please sign in with Google first.');
+  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
   const p=settings();
   const payload={name:p.name||'My Video Project',description:JSON.stringify(p)};
   const path=studioCloudProjectId?('/api/projects/'+encodeURIComponent(studioCloudProjectId)):'/api/projects';
   const result=await studioFetch(path,{method:studioCloudProjectId?'PUT':'POST',body:JSON.stringify(payload)});
   studioCloudProjectId=result.project.id;
-  studioStatus('studioCloudStatus','Cloud project saved. Future saves will update this project instead of creating duplicates.');
+  studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट सेव हो गया। अगली बार सेव करने पर नया प्रोजेक्ट नहीं बनेगा, यही अपडेट होगा।');
  }catch(error){studioStatus('studioCloudStatus','Cloud save failed: '+error.message)}
 };
 $('studioCloudLoad').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('Please sign in with Google first.');
+  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
   const data=await studioFetch('/api/projects');
-  if(!data.projects?.length)throw new Error('No cloud projects found yet.');
+  if(!data.projects?.length)throw new Error('अभी कोई क्लाउड प्रोजेक्ट नहीं मिला।');
   const saved=data.projects[0];
   const p=JSON.parse(saved.description||'{}');
   const fields={projectName:'name',mode:'mode',ratio:'ratio',clip:'clip',style:'style',language:'language',brief:'brief',characters:'characters',location:'location',rules:'rules'};
@@ -142,32 +142,32 @@ $('studioCloudLoad').onclick=async()=>{
 };
 $('studioCloudDelete').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('Please sign in with Google first.');
+  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
   if(!studioCloudProjectId)throw new Error('Load a cloud project first.');
-  if(!window.confirm('Delete this cloud project permanently?'))return;
+  if(!window.confirm('क्या यह क्लाउड प्रोजेक्ट हमेशा के लिए हटाना चाहते हैं?'))return;
   await studioFetch('/api/projects/'+encodeURIComponent(studioCloudProjectId),{method:'DELETE'});
   studioCloudProjectId=null;
-  studioStatus('studioCloudStatus','Cloud project deleted.');
+  studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट हटा दिया गया।');
  }catch(error){studioStatus('studioCloudStatus','Cloud delete failed: '+error.message)}
 };
 $('sandboxRenderButton').onclick=async()=>{
  const button=$('sandboxRenderButton');button.disabled=true;
  try{
-  if(!studioIdToken)throw new Error('Please sign in with Google first.');
+  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
   studioStatus('sandboxRenderStatus','Submitting your 5-second Sandbox test…');
   const started=await studioFetch('/api/shotstack/render-test',{method:'POST',body:JSON.stringify({title:val('sandboxTitle')||'Shahid AI Creator Studio',aspectRatio:$('sandboxRatio').value})});
-  studioStatus('sandboxRenderStatus','Test queued. Checking render status…');
+  studioStatus('sandboxRenderStatus','टेस्ट कतार में है। वीडियो बनने की स्थिति जाँची जा रही है…');
   for(let i=0;i<24;i++){
    await new Promise(resolve=>setTimeout(resolve,5000));
    const status=await studioFetch('/api/shotstack/render-test/'+encodeURIComponent(started.renderId));
    if(status.status==='done'&&status.url){
-    const a=document.createElement('a');a.href=status.url;a.target='_blank';a.rel='noopener';a.textContent='Open finished test video';a.className='btn';$('sandboxRenderStatus').textContent='Sandbox video is ready. A watermark is included. ';$('sandboxRenderStatus').appendChild(a);return;
+    const a=document.createElement('a');a.href=status.url;a.target='_blank';a.rel='noopener';a.textContent='तैयार टेस्ट वीडियो खोलें';a.className='btn';$('sandboxRenderStatus').textContent='सैंडबॉक्स वीडियो तैयार है। इसमें वॉटरमार्क है। ';$('sandboxRenderStatus').appendChild(a);return;
    }
    if(status.status==='failed')throw new Error(status.error||'Sandbox render failed');
    studioStatus('sandboxRenderStatus','Rendering… Status: '+(status.status||'processing')+' ('+(i+1)+'/24)');
   }
   studioStatus('sandboxRenderStatus','Render is still processing. Check again later. Render ID: '+started.renderId);
- }catch(error){studioStatus('sandboxRenderStatus','Test could not be created: '+error.message)}
+ }catch(error){studioStatus('sandboxRenderStatus','टेस्ट नहीं बन पाया: '+error.message)}
  finally{button.disabled=!studioIdToken}
 };
 
