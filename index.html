@@ -97,6 +97,30 @@
 <p class="muted" style="font-size:12px;margin-bottom:0">ध्यान दें: यह बिना API वाला स्थानीय जनरेटर है। यह आपकी स्क्रिप्ट को हिस्सों में बाँटकर व्यवस्थित वीडियो प्रॉम्प्ट बनाता है; यह ChatGPT/Gemini जैसी लाइव AI समझ या तथ्य-जाँच नहीं करता।</p>
 </section>
 
+
+<section class="card" id="masterStudio" style="margin-top:28px;border:1px solid #8b7cf6">
+<h2>🚀 वीडियो प्रोडक्शन मास्टर स्टूडियो</h2>
+<p class="muted">एक बार प्रोजेक्ट की पूरी जानकारी भरें। एक ही आउटपुट में क्लिप प्रॉम्प्ट, किरदारों की निरंतरता, इमेज प्रॉम्प्ट, नैरेशन और एडिटिंग नोट्स पाएँ।</p>
+<label>प्रोजेक्ट / वीडियो का नाम</label><input id="msName" class="search" placeholder="जैसे: बावली का रहस्य — एपिसोड 1">
+<label>पूरी स्क्रिप्ट</label><textarea id="msScript" class="search" rows="7" placeholder="यहाँ पूरी स्क्रिप्ट पेस्ट करें..."></textarea>
+<label>वीडियो का प्रकार</label><select id="msGenre" class="search"><option>हॉरर / रहस्य</option><option>ऐतिहासिक डॉक्यूमेंट्री</option><option>भक्ति / आध्यात्मिक</option><option>म्यूजिक वीडियो</option><option>शिक्षा / जानकारी</option><option>कॉमेडी / मनोरंजन</option><option>अन्य</option></select>
+<label>हर क्लिप की लंबाई</label><select id="msSeconds" class="search"><option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>60</option></select>
+<label>कितने प्रॉम्प्ट?</label><select id="msCount" class="search"><option value="auto">स्क्रिप्ट के हिसाब से अपने आप</option><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select>
+<label>कुल वीडियो फॉर्मेट</label><select id="msFormat" class="search"><option>16:9 YouTube</option><option>9:16 Shorts / Reels</option><option>1:1 Square</option><option>4:5 Facebook</option></select>
+<label>वीडियो स्टाइल</label><select id="msStyle" class="search"><option>3D animated cinematic</option><option>Ultra realistic live action</option><option>Realistic documentary</option><option>2D animation</option><option>Anime cinematic</option></select>
+<label>किरदार और उनका फिक्स लुक</label><textarea id="msCast" class="search" rows="3" placeholder="नाम, उम्र, कपड़े, बाल, चेहरा, हर सीन में क्या समान रहना चाहिए..."></textarea>
+<label>लोकेशन / सेट की जानकारी</label><textarea id="msPlace" class="search" rows="3" placeholder="मंदिर, बावली, घर, रास्ता, सीढ़ियाँ, रोशनी, मौसम..."></textarea>
+<label>नैरेशन / आवाज</label><select id="msVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में मेरी आपबीती</option><option>किरदारों के संवाद + नैरेटर</option><option>केवल वातावरण की आवाजें, नैरेशन नहीं</option></select>
+<label>बैकग्राउंड साउंड</label><select id="msSound" class="search"><option>रहस्यमयी एम्बिएंट और हल्का तनावपूर्ण संगीत</option><option>डरावना सिनेमैटिक साउंड डिजाइन</option><option>भावुक संगीत</option><option>डॉक्यूमेंट्री संगीत</option><option>म्यूजिक नहीं</option></select>
+<label>अन्य निर्देश</label><textarea id="msExtra" class="search" rows="2" placeholder="जैसे: कोई नया किरदार न जोड़ें, चेहरा/कपड़े न बदलें, कहानी का क्रम न बदलें..."></textarea>
+<button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ पूरा प्रोडक्शन पैक तैयार करें</button>
+<div id="msStatus" class="muted" style="margin:12px 0"></div>
+<label>पूरा तैयार पैक — सब कुछ एक जगह</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैक यहाँ आएगा..." readonly></textarea>
+<button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 पूरा पैक एक बार में कॉपी करें</button>
+<button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ TXT फाइल डाउनलोड करें</button>
+<p class="muted" style="font-size:12px">नोट: यह मुफ्त, बिना API वाला जनरेटर है। यह आपके दिए टेक्स्ट को हिस्सों में बाँटकर व्यवस्थित पैकेज बनाता है। AI जैसी नई कहानी/सीन की समझ के लिए बाद में किसी AI सेवा का कनेक्शन जरूरी होगा।</p>
+</section>
+
 <section style="margin-top:30px">
 <h2>📢 सोशल मीडिया SEO टूल्स</h2>
 <p class="muted">वीडियो का विषय डालें और कॉपी करने लायक शीर्षक, डिस्क्रिप्शन, टैग और कैप्शन तैयार करें। ये टेम्पलेट ब्राउज़र में बनते हैं; इंटरनेट या API की जरूरत नहीं।</p>
@@ -219,6 +243,39 @@ function makeFBPost(){
  if(tone==='भक्ति और आध्यात्मिक') opening='अच्छे विचार और सच्ची भक्ति मन को सुकून देते हैं।';
  if(tone==='रोमांचक और रहस्यमयी') opening='इस कहानी/विषय में एक ऐसा पहलू है जो आपको सोचने पर मजबूर करेगा।';
  document.getElementById('fbOut').value=opening+'\\n\\n'+clean+'\\n\\nआपको यह पोस्ट कैसी लगी? अपनी राय कमेंट में जरूर बताइए और पसंद आए तो दोस्तों के साथ शेयर करें।\\n\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #HindiContent #FacebookReels #SahiMusicWorld';
+}
+
+
+function makeMasterPack(){
+ const script=document.getElementById('msScript').value.trim();
+ if(!script){alert('पहले अपनी पूरी स्क्रिप्ट पेस्ट करें।');return}
+ const seconds=Number(document.getElementById('msSeconds').value);
+ const choice=document.getElementById('msCount').value;
+ const words=script.split(/\s+/).filter(Boolean);
+ const roughMinutes=Math.max(1,Math.ceil(words.length/130));
+ let count=choice==='auto'?Math.max(1,Math.ceil(roughMinutes*60/seconds)):Number(choice);
+ count=Math.min(50,Math.max(1,count));
+ const sentences=script.split(/(?<=[।!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
+ const chunks=[];
+ for(let i=0;i<count;i++){
+   const start=Math.floor(i*words.length/count),end=Math.floor((i+1)*words.length/count);
+   chunks.push(words.slice(start,end).join(' '));
+ }
+ const name=document.getElementById('msName').value.trim()||'Untitled Video Project';
+ const genre=document.getElementById('msGenre').value,format=document.getElementById('msFormat').value,style=document.getElementById('msStyle').value;
+ const cast=document.getElementById('msCast').value.trim()||'Maintain the same character identity throughout; do not invent recurring characters.';
+ const place=document.getElementById('msPlace').value.trim()||'Keep the location layout consistent between connected scenes.';
+ const voice=document.getElementById('msVoice').value,sound=document.getElementById('msSound').value,extra=document.getElementById('msExtra').value.trim();
+ const bible='PROJECT BIBLE\nProject: '+name+'\nGenre: '+genre+'\nFormat: '+format+'\nVisual style: '+style+'\nCharacter bible: '+cast+'\nLocation bible: '+place+'\nVoice: '+voice+'\nSound: '+sound+'\nExtra rules: '+(extra||'Preserve story order, visual continuity and realistic movement.')+'\nGLOBAL NEGATIVE PROMPT: no face morphing, no costume changes, no extra limbs/fingers, no flicker, no random text, no subtitles, no logos, no watermark, no unrelated scene changes.';
+ const clips=chunks.map((chunk,i)=>'CLIP '+(i+1)+' / '+count+' — '+seconds+' SECONDS\nStory action: '+chunk+'\nGenerate as '+style+' in '+format+'. Keep all character faces, clothing, proportions, props and geography identical to the project bible. Show one coherent action with a clear beginning, middle and ending. Camera: cinematic controlled movement; use an establishing shot then purposeful close detail. Lighting and physics should look believable. Audio: '+voice+'; '+sound+'. End with a visual composition that can connect smoothly to the next clip.\nNEGATIVE: no flicker, no identity drift, no extra people or objects, no text, no watermark.');
+ const imagePrompts=chunks.map((c,i)=>'IMAGE KEYFRAME '+(i+1)+': Create a high-detail reference frame for this exact scene: '+c+'. Style: '+style+'. Format: '+format+'. Match the project character and location bible exactly. No text, no logo, no watermark.');
+ const packageText='SHAHID AI CREATOR STUDIO — COMPLETE PRODUCTION PACK\n\n'+bible+'\n\n'+'='.repeat(45)+'\nVIDEO CLIP PROMPTS\n'+'='.repeat(45)+'\n\n'+clips.join('\n\n'+'-'.repeat(35)+'\n\n')+'\n\n'+'='.repeat(45)+'\nIMAGE / KEYFRAME PROMPTS\n'+'='.repeat(45)+'\n\n'+imagePrompts.join('\n\n')+'\n\n'+'='.repeat(45)+'\nVOICEOVER & EDITING PLAN\n'+'='.repeat(45)+'\nEstimated script duration: about '+roughMinutes+' minute(s) at 130 words per minute.\nApproximate generated clip runtime: '+(count*seconds)+' seconds ('+(count*seconds/60).toFixed(1)+' minutes).\nVoice direction: '+voice+'. Keep narrator tone, pace and pronunciation consistent across all clips.\nSound direction: '+sound+'. Add ambience under dialogue; keep speech clear and avoid overpowering music.\nEditing: arrange clips in script order, trim pauses, use consistent color grading, add captions after generation if needed, and check continuity between every cut.\n\nIMPORTANT: Clip count is divided evenly by word count; review scene boundaries before production.';
+ document.getElementById('msOutput').value=packageText;
+ document.getElementById('msStatus').textContent='तैयार: '+count+' क्लिप × '+seconds+' सेकंड = '+(count*seconds)+' सेकंड ('+(count*seconds/60).toFixed(1)+' मिनट) + '+count+' keyframe image prompts.';
+}
+function downloadMasterPack(){
+ const value=document.getElementById('msOutput').value;if(!value){alert('पहले प्रोडक्शन पैक तैयार करें।');return}
+ const blob=new Blob([value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Shahid-AI-Complete-Production-Pack.txt';a.click();URL.revokeObjectURL(url);
 }
 
 q.addEventListener('input',render);render();
