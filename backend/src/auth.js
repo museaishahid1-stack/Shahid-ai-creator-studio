@@ -52,15 +52,19 @@ export async function requireAuth(req, res, next) {
   let payload;
   try {
     const verified = await jwtVerify(match[1], jwks, {
-      issuer,
       audience,
       algorithms: ['RS256', 'ES256']
     });
     payload = verified.payload;
+    const acceptedGoogleIssuers = ['https://accounts.google.com', 'accounts.google.com'];
+    if (!acceptedGoogleIssuers.includes(payload.iss)) {
+      return res.status(401).json({ error: 'invalid_identity_issuer' });
+    }
     if (typeof payload.sub !== 'string' || !payload.sub.trim()) {
       return res.status(401).json({ error: 'invalid_identity_token' });
     }
-  } catch {
+  } catch (error) {
+    console.error('OIDC token verification failed:', error.code || error.name || 'NO_CODE');
     return res.status(401).json({ error: 'invalid_or_expired_token' });
   }
 
