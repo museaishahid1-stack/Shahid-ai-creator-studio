@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/sitemap.xml
