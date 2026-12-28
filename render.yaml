@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: shahid-ai-creator-studio-api
+    runtime: node
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        value: https://museaishahid1-stack.github.io
+      - key: AUTH_MODE
+        value: disabled
+      - key: VIDEO_PROVIDER
+        value: disabled
+      - key: DATABASE_URL
+        sync: false
