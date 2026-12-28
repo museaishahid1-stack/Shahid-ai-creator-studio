@@ -65,10 +65,21 @@ export async function requireAuth(req, res, next) {
     }
   } catch (error) {
     const verificationCode = error.code || error.name || 'NO_CODE';
-    console.error('OIDC token verification failed:', verificationCode);
+    const cause = error.cause;
+    const verificationCauseCode = cause?.code || null;
+    const verificationCauseName = cause?.name || null;
+    console.error('OIDC token verification failed:', {
+      verificationCode,
+      verificationName: error.name || null,
+      verificationCauseCode,
+      verificationCauseName
+    });
     return res.status(401).json({
       error: 'invalid_or_expired_token',
-      verificationCode
+      verificationCode,
+      verificationName: error.name || null,
+      verificationCauseCode,
+      verificationCauseName
     });
   }
 
