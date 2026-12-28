@@ -57,7 +57,7 @@
 <label for="agentTopic">Video Topic / Story</label><textarea id="agentTopic" class="search" rows="3" placeholder="यहाँ अपना विषय या कहानी लिखें..."></textarea>
 <label for="agentCast">Characters / Brand / Key Details</label><textarea id="agentCast" class="search" rows="2" placeholder="किरदार का नाम, उम्र, कपड़े, चेहरा या ब्रांड की जानकारी..."></textarea>
 <label for="agentLocation">Location / Background / Visual Rules</label><textarea id="agentLocation" class="search" rows="2" placeholder="जैसे: वही पुराना मंदिर, बावली, घर, रास्ता और सीढ़ियाँ..."></textarea>
-<label for="agentVoice">Voice and Audio</label><select id="agentVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में मेरी आपबीती</option><option>किरदारों के संवाद</option><option>केवल म्यूजिक और वातावरण</option><option>वॉइसओवर बाद में जोड़ना है</option></select>
+<label for="agentVoice">Voice and Audio</label><select id="agentVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में मेरी आपबीती</option><option>किरदारों के संवाद</option><option>केवल म्यूजिक और वातावरण</option><option>Voiceover बाद में जोड़ना है</option></select>
 <label for="agentNotes">Special Instructions</label><textarea id="agentNotes" class="search" rows="2" placeholder="जैसे: कहानी न बदलें, नए किरदार न जोड़ें, हर क्लिप में चेहरा और कपड़े समान रहें..."></textarea>
 <button type="button" onclick="buildCreatorAgent()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:800">✨ Generate Complete Creator Package</button>
 <div id="agentStatus" class="muted" style="margin:10px 0"></div>
@@ -125,13 +125,13 @@
 <label>8. आवाज और Language</label>
 <select id="bulkAudio" class="search"><option>हिंदी नैरेशन और प्राकृतिक वातावरण की आवाजें</option><option>केवल प्राकृतिक वातावरण की आवाजें, कोई नैरेशन नहीं</option><option>किरदारों के हिंदी संवाद और वातावरण की आवाजें</option><option>बिना आवाज / म्यूजिक बाद में जोड़ेंगे</option></select>
 <label>9. Camera and Continuity</label>
-<select id="bulkContinuity" class="search"><option>हर सीन में किरदार, कपड़े, चेहरा और लोकेशन एक जैसे रखें</option><option>किरदार एक जैसे रहें, कैमरा एंगल बदल सकता है</option><option>हर सीन में नया सिनेमैटिक कैमरा एंगल</option></select>
+<select id="bulkContinuity" class="search"><option>Keep characters, clothing, faces, and locations consistent in every scene</option><option>Keep characters consistent; camera angles may change</option><option>Use a new cinematic camera angle in every scene</option></select>
 <button type="button" onclick="makeBulkPrompts()" style="padding:13px 18px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ अब Full Script के सभी Generate Prompt</button>
 <div id="bulkStatus" class="muted" style="margin:12px 0"></div>
 <label>Your Complete Video Prompts — All in One Place</label>
 <textarea id="bulkOutput" class="search" rows="16" placeholder="सभी प्रॉम्प्ट यहाँ एक साथ दिखाई देंगे..." readonly></textarea>
 <button type="button" onclick="copyOut('bulkOutput')" style="padding:12px 16px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 सभी प्रॉम्प्ट एक साथ Copy</button>
-<p class="muted" style="font-size:12px;margin-bottom:0">Note: This is a local generator that does not use an API. यह आपकी स्क्रिप्ट को हिस्सों में बाँटकर व्यवस्थित वीडियो प्रॉम्प्ट बनाता है; यह ChatGPT/Gemini जैसी लाइव AI समझ या तथ्य-जाँच नहीं करता।</p>
+<p class="muted" style="font-size:12px;margin-bottom:0">Note: This is a local generator that does not use an API. This splits your script into organized video prompts. It does not provide live AI reasoning or fact-checking like ChatGPT or Gemini.</p>
 </section>
 
 
@@ -154,7 +154,7 @@
 
 <div class="card" style="margin-top:18px;background:#17243a;border-color:#4c6590">
 <h3>💾 Save My Project</h3>
-<p class="muted">आपकी स्क्रिप्ट, सभी सेटिंग और तैयार प्रोडक्शन पैक इसी मोबाइल ब्राउज़र में सेव होंगे। बाद में इसी वेबसाइट पर आकर प्रोजेक्ट Load।</p>
+<p class="muted">Your script, settings, and production package will be saved in this mobile browser. बाद में इसी वेबसाइट पर आकर प्रोजेक्ट Load।</p>
 <label>Saved Projects</label>
 <select id="savedProjectSelect" class="search"><option value="">Select Project</option></select>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -168,7 +168,7 @@
 <label>Complete Production Pack — Everything in One Place</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैक यहाँ आएगा..." readonly></textarea>
 <button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 पूरा पैक एक बार में Copy</button>
 <button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ TXT फाइल डाउनLoad</button>
-<p class="muted" style="font-size:12px">Note: This is a free generator that does not use an API. यह आपके दिए टेक्स्ट को हिस्सों में बाँटकर व्यवस्थित पैकेज बनाता है। AI जैसी नई कहानी/सीन की समझ के लिए बाद में किसी AI सेवा का कनेक्शन जरूरी होगा।</p>
+<p class="muted" style="font-size:12px">Note: This is a free generator that does not use an API. This organizes the text you provide into a structured package. Connecting an AI service will be required for live story and scene understanding.</p>
 </section>
 
 <section style="margin-top:30px">
@@ -197,40 +197,40 @@
 </section>
 
 <section class="card" style="margin-top:28px">
-<h2>🧰 वीडियो बनाने से लेकर एडिटिंग तक — फ्री वर्कफ़्लो</h2>
-<p class="muted">हर चरण के लिए मुफ्त/फ्री-टियर टूल। लिंक खोलकर अपना तैयार प्रोडक्शन पैक इस्तेमाल करें। सेवाओं की मुफ्त सीमाएँ और लाइसेंस बदल सकते हैं।</p>
+<h2>🧰 Free Workflow: From Video Creation to Editing</h2>
+<p class="muted">Free and free-tier tools for each stage। Open the links and use your prepared production package. Free limits and licences may change.</p>
 <div class="grid">
-<article class="card"><h3>1. स्क्रिप्ट और रिसर्च</h3><p>कहानी, तथ्य, Language और नैरेशन की जाँच करें।</p><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT खोलें ↗</a><br><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity खोलें ↗</a></article>
-<article class="card"><h3>2. इमेज और रेफरेंस</h3><p>किरदार, लोकेशन और थंबनेल रेफरेंस बनाएं।</p><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini खोलें ↗</a><br><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a></article>
-<article class="card"><h3>3. AI वीडियो क्लिप</h3><p>हर क्लिप के लिए तैयार वीडियो प्रॉम्प्ट इस्तेमाल करें।</p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow खोलें ↗</a><br><a href="https://pixverse.ai" target="_blank" rel="noopener">PixVerse खोलें ↗</a></article>
-<article class="card"><h3>4. वॉइसओवर</h3><p>नैरेशन रिकॉर्ड करें या उपलब्ध फ्री टेक्स्ट-टू-स्पीच उपयोग करें।</p><a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker खोलें ↗</a><br><a href="https://www.audacityteam.org" target="_blank" rel="noopener">Audacity खोलें ↗</a></article>
-<article class="card"><h3>5. वीडियो एडिटिंग</h3><p>क्लिप जोड़ें, कट, कलर, आवाज और सबटाइटल ठीक करें।</p><a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut खोलें ↗</a><br><a href="https://shotcut.org" target="_blank" rel="noopener">Shotcut खोलें ↗</a></article>
-<article class="card"><h3>6. थंबनेल और अपलोड</h3><p>थंबनेल, टाइटल, डिस्क्रिप्शन और वीडियो प्रकाशित करें।</p><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a><br><a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio खोलें ↗</a></article>
+<article class="card"><h3>1. Script and Research</h3><p>कहानी, तथ्य, Language और नैरेशन की जाँच करें।</p><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT खोलें ↗</a><br><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity खोलें ↗</a></article>
+<article class="card"><h3>2. Images and References</h3><p>Create character, location, and thumbnail references.</p><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini खोलें ↗</a><br><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a></article>
+<article class="card"><h3>3. AI Video Clips</h3><p>Use a prepared video prompt for each clip.</p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow खोलें ↗</a><br><a href="https://pixverse.ai" target="_blank" rel="noopener">PixVerse खोलें ↗</a></article>
+<article class="card"><h3>4. Voiceover</h3><p>Record narration or use an available free text-to-speech tool.</p><a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker खोलें ↗</a><br><a href="https://www.audacityteam.org" target="_blank" rel="noopener">Audacity खोलें ↗</a></article>
+<article class="card"><h3>5. Video Editing</h3><p>Join clips and refine cuts, color, audio, and subtitles.</p><a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut खोलें ↗</a><br><a href="https://shotcut.org" target="_blank" rel="noopener">Shotcut खोलें ↗</a></article>
+<article class="card"><h3>6. Thumbnail and Upload</h3><p>Prepare the thumbnail, title, description, and publish the video.</p><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a><br><a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio खोलें ↗</a></article>
 </div>
 </section>
 
-<div class="note">🔒 सुरक्षा: अभी कोई paid API, API key या भुगतान वाली सेवा कनेक्ट नहीं की गई है। ये लिंक बाहरी टूल खोलते हैं; उनकी मुफ्त सीमाएँ बदल सकती हैं।</div>
+<div class="note">🔒 Security: No paid API, API key, or paid service has been connected. These links open external tools; their free-use limits may change.</div>
 
 <section id="learningHub" style="margin-top:30px">
 <h2>📚 Creator Learning Hub</h2><p class="muted">नए क्रिएटर के लिए आसान हिंदी वर्कफ़्लो और जरूरी चेकलिस्ट।</p>
 <div class="grid">
-<article class="card"><h3>🎬 वीडियो बनाने का तरीका</h3><p>विषय चुनें, स्क्रिप्ट लिखें, सीन में बाँटें, हर सीन का Generate Prompt और क्लिप एडिट करें।</p><a href="#creatorAgent">Creator Agent खोलें →</a></article>
-<article class="card"><h3>🖼️ थंबनेल और इमेज</h3><p>एक मुख्य विषय, कम शब्द, साफ कॉन्ट्रास्ट और मोबाइल स्क्रीन पर पढ़ने योग्य शीर्षक रखें।</p><a href="#thumbTopic">Thumbnail टूल खोलें →</a></article>
-<article class="card"><h3>🔊 वॉइसओवर और ऑडियो</h3><p>एक जैसी आवाज, सही उच्चारण और साफ संवाद रखें। संगीत को आवाज से धीमा रखें।</p><a href="#masterStudio">Production Studio खोलें →</a></article>
-<article class="card"><h3>📈 YouTube SEO</h3><p>शीर्षक सटीक रखें, डिस्क्रिप्शन में वीडियो का वास्तविक सार लिखें और अप्रासंगिक टैग न भरें।</p><a href="#ytTopic">YouTube SEO टूल खोलें →</a></article>
-<article class="card"><h3>📱 Shorts और Reels</h3><p>पहले कुछ सेकंड में विषय स्पष्ट करें, 9:16 फॉर्मेट चुनें और कैप्शन की वर्तनी जाँचें।</p><a href="#fbTopic">Social पोस्ट टूल खोलें →</a></article>
-<article class="card"><h3>⚖️ कॉपीराइट और लाइसेंस</h3><p>संगीत, फुटेज, फोटो और AI टूल की व्यावसायिक उपयोग शर्तें प्रकाशित करने से पहले जाँचें।</p><a href="./disclaimer.html">डिस्क्लेमर पढ़ें →</a></article>
+<article class="card"><h3>🎬 Video Production Workflow</h3><p>विषय चुनें, स्क्रिप्ट लिखें, सीन में बाँटें, हर सीन का Generate Prompt और क्लिप एडिट करें।</p><a href="#creatorAgent">Creator Agent खोलें →</a></article>
+<article class="card"><h3>🖼️ Thumbnails and Images</h3><p>Use one main subject, few words, clear contrast, and a mobile-readable headline.</p><a href="#thumbTopic">Thumbnail टूल खोलें →</a></article>
+<article class="card"><h3>🔊 Voiceover और ऑडियो</h3><p>Keep the voice consistent, pronunciation clear, and dialogue audible. Keep music lower than speech.</p><a href="#masterStudio">Production Studio खोलें →</a></article>
+<article class="card"><h3>📈 YouTube SEO</h3><p>Use an accurate title, describe the actual video, and avoid irrelevant tags.</p><a href="#ytTopic">YouTube SEO टूल खोलें →</a></article>
+<article class="card"><h3>📱 Shorts and Reels</h3><p>Make the topic clear in the first seconds, use a 9:16 format, and proofread captions.</p><a href="#fbTopic">Social पोस्ट टूल खोलें →</a></article>
+<article class="card"><h3>⚖️ Copyright and Licensing</h3><p>Check commercial-use terms for music, footage, photos, and AI tools before publishing.</p><a href="./disclaimer.html">डिस्क्लेमर पढ़ें →</a></article>
 </div>
 </section>
-<section class="card" id="faq" style="margin-top:28px"><h2>❓ अक्सर पूछे जाने वाले सवाल</h2>
-<details><summary>क्या वेबसाइट के सभी टूल मुफ्त हैं?</summary><p class="muted">वेबसाइट का अपना टेक्स्ट जनरेटर मुफ्त है। बाहरी AI सेवाओं की फ्री लिमिट, क्रेडिट और भुगतान की शर्तें अलग-अलग हैं और बदल सकती हैं।</p></details>
-<details><summary>क्या यह वेबसाइट खुद वीडियो या आवाज बनाती है?</summary><p class="muted">अभी नहीं। यह प्रॉम्प्ट, स्क्रिप्ट-ब्रीफ और प्रोडक्शन प्लान तैयार करती है। वास्तविक वीडियो/आवाज संबंधित सेवा में बनेंगे।</p></details>
-<details><summary>मेरे सेव किए प्रोजेक्ट कहाँ रहते हैं?</summary><p class="muted">मास्टर स्टूडियो के सेव किए प्रोजेक्ट इसी ब्राउज़र और डिवाइस के लोकल स्टोरेज में रहते हैं। ब्राउज़र डेटा साफ करने पर वे हट सकते हैं।</p></details>
-<details><summary>क्या मेरा कंटेंट सर्वर पर भेजा जाता है?</summary><p class="muted">इन लोकल जनरेटरों में कोई AI API कनेक्शन नहीं है। बाहरी टूल खोलने पर उनकी अपनी गोपनीयता नीति लागू होती है।</p></details>
-<details><summary>क्या मैं यहाँ से कमाई शुरू कर सकता हूँ?</summary><p class="muted">अभी यह टूल डैशबोर्ड है। विज्ञापन, एफिलिएट, डिजिटल उत्पाद और सेवाओं के लिए अलग अनुमोदन, सही होस्टिंग, भुगतान व्यवस्था और लागू नियमों का पालन जरूरी होगा।</p></details>
-<details><summary>किसी समस्या की रिपोर्ट कैसे करें?</summary><p class="muted">ईमेल करें: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
+<section class="card" id="faq" style="margin-top:28px"><h2>❓ Frequently Asked Questions</h2>
+<details><summary>Are all tools on this website free?</summary><p class="muted">The website's built-in text generators are free. Free limits, credits, and payment terms for external AI services vary and may change.</p></details>
+<details><summary>Does this website generate video or audio itself?</summary><p class="muted">Not yet. It prepares prompts, script briefs, and production plans. Actual video and audio must be generated in the relevant service.</p></details>
+<details><summary>Where are my saved projects stored?</summary><p class="muted">Projects saved in Master Studio remain in this browser's local storage on this device. They may be deleted if browser data is cleared.</p></details>
+<details><summary>Is my content sent to a server?</summary><p class="muted">These local generators do not connect to an AI API. When you open an external tool, its own privacy policy applies.</p></details>
+<details><summary>Can I start earning from this website?</summary><p class="muted">This is currently a creator tools dashboard. Ads, affiliate links, digital products, and services require separate approvals, suitable hosting, payment setup, and compliance with applicable rules.</p></details>
+<details><summary>How can I report a problem?</summary><p class="muted">Email: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
 </section>
-<footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण<nav aria-label="महत्वपूर्ण पेज" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">हमारे बारे में</a><a href="./guides.html" style="color:#b7c2ff">हिंदी गाइड</a><a href="./contact.html" style="color:#b7c2ff">संपर्क</a><a href="./privacy.html" style="color:#b7c2ff">गोपनीयता नीति</a><a href="./terms.html" style="color:#b7c2ff">उपयोग की शर्तें</a><a href="./disclaimer.html" style="color:#b7c2ff">अस्वीकरण</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate खुलासा</a></nav></footer>
+<footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण<nav aria-label="महत्वपूर्ण पेज" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">About</a><a href="./guides.html" style="color:#b7c2ff">Creator Guides</a><a href="./contact.html" style="color:#b7c2ff">Contact</a><a href="./privacy.html" style="color:#b7c2ff">Privacy Policy</a><a href="./terms.html" style="color:#b7c2ff">Terms of Use</a><a href="./disclaimer.html" style="color:#b7c2ff">Disclaimer</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate Disclosure</a></nav></footer>
 </main>
 <script>
 const data=[
@@ -241,7 +241,7 @@ const data=[
 ['Photopea','इमेज','ब्राउज़र में फोटो और थंबनेल एडिटिंग','https://www.photopea.com','मुफ्त, विज्ञापन हो सकते हैं'],
 ['Suno','म्यूजिक','गाने और संगीत के आइडिया','https://suno.com','सीमित मुफ्त उपयोग'],
 ['ElevenLabs','वॉइस','AI वॉइस और नैरेशन','https://elevenlabs.io','सीमित मुफ्त उपयोग'],
-['CapCut','वीडियो','मोबाइल वीडियो एडिटिंग और कैप्शन','https://www.capcut.com','Free features'],
+['CapCut','वीडियो','मोबाइल Video Editing और कैप्शन','https://www.capcut.com','Free features'],
 ['Claude','लेखन','लेखन, विचार और दस्तावेज़ों में AI सहायता','https://claude.ai','सीमित मुफ्त उपयोग'],
 ['Perplexity','लेखन','वेब रिसर्च और स्रोतों के साथ जवाब','https://www.perplexity.ai','सीमित मुफ्त उपयोग'],
 ['DeepSeek','लेखन','AI चैट, लेखन और कोड सहायता','https://chat.deepseek.com','मुफ्त उपयोग उपलब्ध'],
@@ -254,8 +254,8 @@ const data=[
 ['OBS Studio','एडिटिंग','स्क्रीन रिकॉर्डिंग और लाइव स्ट्रीमिंग','https://obsproject.com','पूरी तरह मुफ्त और ओपन-सोर्स'],
 ['Audacity','ऑडियो','आवाज रिकॉर्ड और साफ-सुथरी एडिटिंग','https://www.audacityteam.org','मुफ्त और ओपन-सोर्स'],
 ['HandBrake','एडिटिंग','वीडियो का साइज कम और फॉर्मेट बदलें','https://handbrake.fr','मुफ्त और ओपन-सोर्स'],
-['Shotcut','एडिटिंग','फ्री वीडियो एडिटिंग सॉफ्टवेयर','https://shotcut.org','मुफ्त और ओपन-सोर्स'],
-['Kdenlive','एडिटिंग','मल्टीट्रैक वीडियो एडिटिंग','https://kdenlive.org','मुफ्त और ओपन-सोर्स'],
+['Shotcut','एडिटिंग','फ्री Video Editing सॉफ्टवेयर','https://shotcut.org','मुफ्त और ओपन-सोर्स'],
+['Kdenlive','एडिटिंग','मल्टीट्रैक Video Editing','https://kdenlive.org','मुफ्त और ओपन-सोर्स'],
 ['Pixabay','फ्री मीडिया','फ्री फोटो, वीडियो और म्यूजिक खोजें','https://pixabay.com','लाइसेंस शर्तें जाँचें'],
 ['Pexels','फ्री मीडिया','फ्री स्टॉक फोटो और वीडियो','https://www.pexels.com','लाइसेंस शर्तें जाँचें'],
 ['YouTube Studio','यूट्यूब','वीडियो अपलोड, एनालिटिक्स और चैनल मैनेजमेंट','https://studio.youtube.com','मुफ्त'],
@@ -264,13 +264,13 @@ const data=[
 ['Speechma Voice Library','वॉइस','अलग-अलग Languageओं और स्टाइल की AI आवाज़ें सुनें','https://speechma.com/voices','फ्री; उपलब्धता/सीमा बदल सकती है'],
 ['TTSMaker','वॉइस','टेक्स्ट को AI आवाज़ में बदलें','https://ttsmaker.com','फ्री उपयोग सीमा लागू'],
 ['ElevenLabs','वॉइस','AI नैरेशन और वॉइस जनरेशन','https://elevenlabs.io','फ्री प्लान सीमित'],
-['VN Video Editor','एडिटिंग','Android और iOS पर मोबाइल वीडियो एडिटिंग','https://www.vlognow.me/','फ्री सुविधाएँ; ऐप में शर्तें जाँचें'],
+['VN Video Editor','एडिटिंग','Android और iOS पर मोबाइल Video Editing','https://www.vlognow.me/','फ्री सुविधाएँ; ऐप में शर्तें जाँचें'],
 ['YouCut','एडिटिंग','मोबाइल पर वीडियो कट, मर्ज और एडिट','https://inshot.com/','फ्री/प्रो सुविधाएँ अलग'],
-['DaVinci Resolve','एडिटिंग','प्रोफेशनल वीडियो एडिटिंग और कलर ग्रेडिंग','https://www.blackmagicdesign.com/products/davinciresolve','फ्री डेस्कटॉप संस्करण उपलब्ध'],
+['DaVinci Resolve','एडिटिंग','प्रोफेशनल Video Editing और कलर ग्रेडिंग','https://www.blackmagicdesign.com/products/davinciresolve','फ्री डेस्कटॉप संस्करण उपलब्ध'],
 ['OpenShot','एडिटिंग','आसान ओपन-सोर्स वीडियो एडिटर','https://www.openshot.org/','मुफ्त और ओपन-सोर्स'],
-['Clipchamp','एडिटिंग','ब्राउज़र में वीडियो एडिटिंग','https://clipchamp.com/','फ्री प्लान की एक्सपोर्ट शर्तें जाँचें'],
+['Clipchamp','एडिटिंग','ब्राउज़र में Video Editing','https://clipchamp.com/','फ्री प्लान की एक्सपोर्ट शर्तें जाँचें'],
 ['Adobe Express','डिजाइन','वीडियो, पोस्ट और सोशल मीडिया डिजाइन','https://www.adobe.com/express/','फ्री प्लान सीमित'],
-['PixVerse','वीडियो','टेक्स्ट/इमेज से AI वीडियो क्लिप','https://pixverse.ai/','फ्री क्रेडिट सीमित/बदलते रहते हैं'],
+['PixVerse','वीडियो','टेक्स्ट/इमेज से AI Video Clips','https://pixverse.ai/','फ्री क्रेडिट सीमित/बदलते रहते हैं'],
 ['Kling AI','वीडियो','AI वीडियो जनरेशन और इमेज-टू-वीडियो','https://klingai.com/','फ्री क्रेडिट/क्षेत्रीय उपलब्धता जाँचें'],
 ['Runway','वीडियो','AI वीडियो और क्रिएटिव टूल्स','https://runwayml.com/','ट्रायल/क्रेडिट सीमित'],
 ['Luma Dream Machine','वीडियो','AI वीडियो जनरेशन','https://lumalabs.ai/dream-machine','फ्री उपलब्धता और क्रेडिट बदल सकते हैं'],
