@@ -306,9 +306,7 @@ function makeBulkPrompts(){
  let count=countChoice==='all'?parts.length:Number(countChoice);
  count=Math.max(1,Math.min(100,count));
  if(count>parts.length){
-   const words=clean.split(/\s+/);
-   const chunkSize=Math.ceil(words.length/count);
-   parts=Array.from({length:count},(_,i)=>words.slice(i*chunkSize,(i+1)*chunkSize).join(' ')).filter(Boolean);
+   count=parts.length;
  }else if(count<parts.length){
    const combined=[];
    for(let i=0;i<count;i++){
