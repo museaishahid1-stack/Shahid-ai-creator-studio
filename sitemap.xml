@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/</loc>
-  </url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/about.html</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/contact.html</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/privacy.html</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/terms.html</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/disclaimer.html</loc></url>
+  <url><loc>https://museaishahid1-stack.github.io/Shahid-ai-creator-studio/affiliate-disclosure.html</loc></url>
 </urlset>
