@@ -4,8 +4,8 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:#0b1220;color:#edf2ff;font:16px/1.6 system-ui,Arial,sans-serif}.card{width:min(100%,480px);padding:24px;border:1px solid #34466a;border-radius:18px;background:#121f33}h1{font-size:26px;margin:0 0 8px}.muted{color:#a9b7cc}.status{margin-top:16px;padding:12px;border-radius:10px;background:#0b1728;overflow-wrap:anywhere}.btn{display:inline-block;padding:10px 14px;border-radius:9px;background:#6656d9;color:white;text-decoration:none;border:0;font:inherit;cursor:pointer}a{color:#c2c8ff}
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script></head>
-<body><main class="card"><h1>🔐 Shahid AI Creator Studio</h1><p class="muted">अपने Google खाते से सुरक्षित लॉगिन करें। सर्वर आपके Google खाते की पहचान की पुष्टि करता है।</p>
-<div id="googleButton"></div><div id="status" class="status" role="status">Google लॉगिन लोड होने की प्रतीक्षा है।</div>
+<body><main class="card"><h1>🔐 Shahid AI Creator Studio</h1><p class="muted">Google खाते से पहचान भेजें। लॉगिन तभी सफल माना जाएगा जब सर्वर उसकी पुष्टि कर दे। यदि सर्वर त्रुटि दिखाए, तो लॉगिन अभी उपलब्ध नहीं है।</p>
+<div id="googleButton"></div><div id="status" class="status" role="status">Google लॉगिन सुविधा लोड हो रही है। सर्वर की पुष्टि के बिना लॉगिन पूरा नहीं होगा।</div>
 <p><a href="./video-studio.html">वीडियो स्टूडियो खोलें →</a></p><p><a href="./">← मुख्य डैशबोर्ड पर वापस जाएँ</a></p>
 <button class="btn" id="logout" type="button" style="display:none">लॉगआउट करें</button>
 </main>
@@ -21,13 +21,13 @@ async function handleCredential(response){
   const result=await fetch(API_BASE+'/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   const data=await result.json().catch(()=>({}));
   if(!result.ok){
-   const details=[['Verification code',data.verificationCode],['Error name',data.verificationName],['Details',data.verificationMessage],['Cause code',data.verificationCauseCode],['Cause name',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
+   const details=[['जाँच कोड',data.verificationCode],['त्रुटि',data.verificationName],['विवरण',data.verificationMessage],['कारण कोड',data.verificationCauseCode],['कारण',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
    throw new Error((data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।')+detail);
   }
   currentIdToken=response.credential;
   setStatus('सफलतापूर्वक लॉगिन हुआ: '+(data.user?.email||'Google account')+'. इस पेज पर लॉगिन की पुष्टि हो गई है। क्लाउड सुविधाओं के लिए वीडियो स्टूडियो खोलें और वहाँ भी लॉगिन करें।');
   document.getElementById('logout').style.display='inline-block';
- }catch(error){setStatus('लॉगिन नहीं हुआ: '+error.message)}
+ }catch(error){setStatus('लॉगिन पूरा नहीं हुआ: '+error.message+'। कृपया बार-बार कोशिश न करें; मुख्य पेज के मुफ्त टूल बिना लॉगिन के चलेंगे।')}
 }
 function initGoogle(){
  if(!window.google?.accounts?.id){setStatus('Google लॉगिन सुविधा लोड नहीं हुई। इंटरनेट जाँचें और पेज फिर खोलें।');return}
