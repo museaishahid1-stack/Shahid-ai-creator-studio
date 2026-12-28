@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { pool, databaseConfigured } from './store.js';
+import { authStatus, requireAuth } from './auth.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -41,18 +42,12 @@ app.get('/api/health', async (_req, res) => {
     version: '0.1.0',
     database: db,
     schema: schemaStatus,
-    auth: process.env.AUTH_MODE === 'external' ? 'external_provider_required' : 'disabled_fail_closed',
+    auth: authStatus,
     videoGeneration: 'disabled_provider_not_configured'
   });
 });
 
-// Private routes intentionally fail closed until a verified external auth provider is integrated.
-function requireAuth(_req, res, _next) {
-  return res.status(503).json({
-    error: 'authentication_not_configured',
-    message: 'Private API is disabled until a verified authentication provider is configured.'
-  });
-}
+// Private routes require a verified OIDC token. The middleware fails closed until configured.
 
 const projectSchema = z.object({
   name: z.string().trim().min(1).max(120),
