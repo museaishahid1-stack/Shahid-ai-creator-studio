@@ -39,8 +39,12 @@
 4. `npm start` चलाएँ।
 5. `GET /api/health` खोलकर स्थिति देखें।
 
-## Authentication — अभी बंद
-यह API जानबूझकर निजी routes को 503 से रोकती है। Production में किसी verified external identity provider (OIDC/OAuth) का JWT issuer, audience, signature और expiry validate करने वाला middleware जोड़ें। केवल client से भेजे user ID पर भरोसा न करें। उसके बाद `req.user.id` verified identity से set करें। Homemade password storage न जोड़ें।
+## Authentication — OIDC bridge तैयार, provider configuration बाकी
+- Backend में OIDC JWT verification middleware जोड़ा गया है। यह remote JWKS से signing keys लेकर signature, issuer, audience, expiry और allowed algorithm validate करता है।
+- Verified token के `sub` को database के `users` table में provider के साथ सुरक्षित रूप से map किया जाता है। Client से भेजे गए user ID पर भरोसा नहीं किया जाता।
+- इसे चालू करने से पहले Render Environment में `AUTH_MODE=oidc`, `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_JWKS_URL` और `OIDC_PROVIDER` सही provider के आधिकारिक मानों के साथ सेट करने होंगे।
+- जब तक ये मान नहीं दिए जाते, private API fail-closed रहती है। Google/अन्य provider का चुनाव और उसके dashboard में app registration अलग से करना बाकी है।
+- Homemade password storage न जोड़ें; provider की official OIDC configuration ही इस्तेमाल करें।
 
 ## Video generation — अभी बंद
 किसी provider की API key अभी configure नहीं है। Provider adapter, webhook signature verification, job worker, retries, timeout, moderation, user consent और per-user spending limits जोड़ने के बाद ही paid generation सक्षम करें। Provider charges हो सकते हैं; user की स्पष्ट अनुमति के बिना कोई paid call न करें।
