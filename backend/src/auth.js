@@ -1,27 +1,35 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { pool, databaseConfigured } from './store.js';
 
-const issuer = process.env.OIDC_ISSUER;
-const audience = process.env.OIDC_AUDIENCE;
-const provider = process.env.OIDC_PROVIDER || 'oidc';
+const authMode = (process.env.AUTH_MODE || '').trim().toLowerCase();
+const issuer = (process.env.OIDC_ISSUER || '').trim();
+const audience = (process.env.OIDC_AUDIENCE || '').trim();
+const provider = (process.env.OIDC_PROVIDER || 'oidc').trim();
+const jwksUrlValue = (process.env.OIDC_JWKS_URL || '').trim();
+
 let jwks;
-let authConfigurationValid = false;
+let issuerIsHttps = false;
+let jwksIsHttps = false;
 
 try {
-  const jwksUrl = new URL(process.env.OIDC_JWKS_URL || '');
-  const issuerUrl = new URL(issuer || '');
-  if (
-    process.env.AUTH_MODE === 'oidc' &&
-    audience &&
-    issuerUrl.protocol === 'https:' &&
-    jwksUrl.protocol === 'https:' &&
-    provider.trim()
-  ) {
-    jwks = createRemoteJWKSet(jwksUrl);
-    authConfigurationValid = true;
-  }
-} catch {
-  authConfigurationValid = false;
+  issuerIsHttps = new URL(issuer).protocol === 'https:';
+} catch {}
+try {
+  jwksIsHttps = new URL(jwksUrlValue).protocol === 'https:';
+} catch {}
+
+export const authChecks = {
+  authModeIsOidc: authMode === 'oidc',
+  audiencePresent: Boolean(audience),
+  issuerIsHttps,
+  jwksUrlIsHttps: jwksIsHttps,
+  providerPresent: Boolean(provider)
+};
+
+const authConfigurationValid = Object.values(authChecks).every(Boolean);
+
+if (authConfigurationValid) {
+  jwks = createRemoteJWKSet(new URL(jwksUrlValue));
 }
 
 export const authStatus = authConfigurationValid ? 'oidc_ready' : 'disabled_fail_closed';
@@ -38,7 +46,7 @@ export async function requireAuth(req, res, next) {
   }
 
   const authorization = req.get('authorization') || '';
-  const match = authorization.match(/^Bearer\s+(.+)$/i);
+  const match = authorization.match(/^Bearer\\s+(.+)$/i);
   if (!match) return res.status(401).json({ error: 'missing_bearer_token' });
 
   let payload;
