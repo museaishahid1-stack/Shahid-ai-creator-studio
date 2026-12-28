@@ -6,7 +6,7 @@
 <script src="https://accounts.google.com/gsi/client" async defer></script></head>
 <body><main class="card"><h1>🔐 Shahid AI Creator Studio</h1><p class="muted">Sign in securely with your Google account. Your Google identity is verified securely by the server.</p>
 <div id="googleButton"></div><div id="status" class="status" role="status">Waiting for Google Sign-In to load.</div>
-<p><a href="./">← Back to Main Dashboard</a></p>
+<p><a href="./video-studio.html">Open Video Studio →</a></p><p><a href="./">← Back to Main Dashboard</a></p>
 <button class="btn" id="logout" type="button" style="display:none">Sign Out</button>
 </main>
 <script>
@@ -25,7 +25,7 @@ async function handleCredential(response){
    throw new Error((data.message||data.error||'The server did not accept the sign-in.')+detail);
   }
   currentIdToken=response.credential;
-  setStatus('Signed in successfully: '+(data.user?.email||'Google account')+'. You can now use the main dashboard.');
+  setStatus('Signed in successfully: '+(data.user?.email||'Google account')+'. This sign-in is verified for this page. Open Video Studio and sign in there to use cloud features.');
   document.getElementById('logout').style.display='inline-block';
  }catch(error){setStatus('Sign-in failed: '+error.message)}
 }
