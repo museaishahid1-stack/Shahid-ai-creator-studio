@@ -67,6 +67,36 @@
 </div>
 </section>
 
+
+<section class="card" style="margin-top:28px;border-color:#7565e8">
+<h2>🤖 AI वीडियो प्रॉम्प्ट एजेंट — एक ही जगह पूरा काम</h2>
+<p class="muted">पूरी स्क्रिप्ट और अपनी पसंद एक बार भरें। नीचे सभी वीडियो प्रॉम्प्ट एक साथ तैयार होंगे। हर प्रॉम्प्ट अलग क्लिप के लिए होगा और पूरा सेट एक बार में कॉपी कर सकेंगे।</p>
+<label>1. अपनी पूरी कहानी / स्क्रिप्ट यहाँ डालें</label>
+<textarea id="bulkScript" class="search" rows="8" placeholder="अपनी पूरी कहानी या स्क्रिप्ट यहाँ पेस्ट करें..."></textarea>
+<label>2. वीडियो का प्रकार</label>
+<select id="bulkGenre" class="search"><option>रहस्यमयी और हॉरर कहानी</option><option>सच्ची घटना जैसी कहानी</option><option>ऐतिहासिक डॉक्यूमेंट्री</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक वीडियो</option><option>कॉमेडी और मनोरंजन</option><option>शैक्षिक वीडियो</option><option>अन्य</option></select>
+<label>3. हर क्लिप कितने सेकंड की हो?</label>
+<select id="bulkSeconds" class="search"><option value="5">5 सेकंड</option><option value="8">8 सेकंड</option><option value="10" selected>10 सेकंड</option><option value="15">15 सेकंड</option><option value="20">20 सेकंड</option><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option></select>
+<label>4. कुल कितने प्रॉम्प्ट चाहिए?</label>
+<select id="bulkCount" class="search"><option value="1">1 प्रॉम्प्ट</option><option value="2">2 प्रॉम्प्ट</option><option value="5">5 प्रॉम्प्ट</option><option value="10">10 प्रॉम्प्ट</option><option value="20" selected>20 प्रॉम्प्ट</option><option value="50">50 प्रॉम्प्ट</option><option value="all">पूरी स्क्रिप्ट के हिसाब से</option></select>
+<label>5. वीडियो का विजुअल स्टाइल</label>
+<select id="bulkStyle" class="search"><option>3D एनिमेटेड सिनेमैटिक</option><option>अल्ट्रा रियलिस्टिक / लाइव एक्शन</option><option>सिनेमैटिक डॉक्यूमेंट्री</option><option>2D एनिमेशन</option><option>फिल्म जैसा रियलिस्टिक</option></select>
+<label>6. किरदारों के नाम और उनका लुक (वैकल्पिक)</label>
+<textarea id="bulkCharacters" class="search" rows="3" placeholder="जैसे: राहुल — 30 साल, काली जैकेट; रीना — लाल शॉल..."></textarea>
+<label>7. जगह / लोकेशन और जरूरी चीजें (वैकल्पिक)</label>
+<textarea id="bulkLocation" class="search" rows="3" placeholder="जैसे: पुराना मंदिर, बावली, घर, वही रास्ता और सीढ़ियाँ..."></textarea>
+<label>8. आवाज और भाषा</label>
+<select id="bulkAudio" class="search"><option>हिंदी नैरेशन और प्राकृतिक वातावरण की आवाजें</option><option>केवल प्राकृतिक वातावरण की आवाजें, कोई नैरेशन नहीं</option><option>किरदारों के हिंदी संवाद और वातावरण की आवाजें</option><option>बिना आवाज / म्यूजिक बाद में जोड़ेंगे</option></select>
+<label>9. कैमरा और निरंतरता</label>
+<select id="bulkContinuity" class="search"><option>हर सीन में किरदार, कपड़े, चेहरा और लोकेशन एक जैसे रखें</option><option>किरदार एक जैसे रहें, कैमरा एंगल बदल सकता है</option><option>हर सीन में नया सिनेमैटिक कैमरा एंगल</option></select>
+<button type="button" onclick="makeBulkPrompts()" style="padding:13px 18px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ अब पूरी स्क्रिप्ट के सभी प्रॉम्प्ट बनाएं</button>
+<div id="bulkStatus" class="muted" style="margin:12px 0"></div>
+<label>आपके सभी तैयार वीडियो प्रॉम्प्ट — एक ही जगह</label>
+<textarea id="bulkOutput" class="search" rows="16" placeholder="सभी प्रॉम्प्ट यहाँ एक साथ दिखाई देंगे..." readonly></textarea>
+<button type="button" onclick="copyOut('bulkOutput')" style="padding:12px 16px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 सभी प्रॉम्प्ट एक साथ कॉपी करें</button>
+<p class="muted" style="font-size:12px;margin-bottom:0">ध्यान दें: यह बिना API वाला स्थानीय जनरेटर है। यह आपकी स्क्रिप्ट को हिस्सों में बाँटकर व्यवस्थित वीडियो प्रॉम्प्ट बनाता है; यह ChatGPT/Gemini जैसी लाइव AI समझ या तथ्य-जाँच नहीं करता।</p>
+</section>
+
 <section style="margin-top:30px">
 <h2>📢 सोशल मीडिया SEO टूल्स</h2>
 <p class="muted">वीडियो का विषय डालें और कॉपी करने लायक शीर्षक, डिस्क्रिप्शन, टैग और कैप्शन तैयार करें। ये टेम्पलेट ब्राउज़र में बनते हैं; इंटरनेट या API की जरूरत नहीं।</p>
@@ -119,6 +149,54 @@ const cats=['सभी','लेखन','वीडियो','इमेज','म�
 const filters=document.getElementById('filters'),grid=document.getElementById('grid'),q=document.getElementById('q');
 cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{cat=c;[...filters.children].forEach(x=>x.classList.toggle('active',x.textContent===cat));render()};filters.appendChild(b)});
 function render(){const term=q.value.toLowerCase();const rows=data.filter(x=>(cat==='सभी'||x[1]===cat)&&x.join(' ').toLowerCase().includes(term));grid.innerHTML=rows.map(x=>'<article class="card"><div class="small">'+x[1]+' · '+x[4]+'</div><h3>'+x[0]+'</h3><p>'+x[2]+'</p><a href="'+x[3]+'" target="_blank" rel="noopener">टूल खोलें ↗</a></article>').join('')||'<p class="muted">कोई टूल नहीं मिला।</p>'}
+
+
+function makeBulkPrompts(){
+ const raw=document.getElementById('bulkScript').value.trim();
+ if(!raw){alert('पहले पूरी कहानी या स्क्रिप्ट पेस्ट करें।');return}
+ const seconds=document.getElementById('bulkSeconds').value;
+ const countChoice=document.getElementById('bulkCount').value;
+ const genre=document.getElementById('bulkGenre').value;
+ const style=document.getElementById('bulkStyle').value;
+ const characters=document.getElementById('bulkCharacters').value.trim();
+ const location=document.getElementById('bulkLocation').value.trim();
+ const audio=document.getElementById('bulkAudio').value;
+ const continuity=document.getElementById('bulkContinuity').value;
+ const clean=raw.replace(/\r/g,' ').replace(/[ \t]+/g,' ').trim();
+ let parts=clean.split(/(?<=[।!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+ if(parts.length===0) parts=[clean];
+ let count=countChoice==='all'?parts.length:Number(countChoice);
+ count=Math.max(1,Math.min(100,count));
+ if(count>parts.length){
+   const combined=[];
+   for(let i=0;i<count;i++){
+     const start=Math.floor(i*parts.length/count),end=Math.max(start+1,Math.floor((i+1)*parts.length/count));
+     combined.push(parts.slice(start,end).join(' '));
+   }
+   parts=combined;
+ }else if(count<parts.length){
+   const combined=[];
+   for(let i=0;i<count;i++){
+     const start=Math.floor(i*parts.length/count),end=Math.floor((i+1)*parts.length/count);
+     combined.push(parts.slice(start,Math.max(start+1,end)).join(' '));
+   }
+   parts=combined;
+ }
+ const prompts=parts.map((part,i)=>{
+   const scene=part.length>1000?part.slice(0,1000)+'…':part;
+   return 'वीडियो प्रॉम्प्ट '+(i+1)+' — '+seconds+' सेकंड\n'+
+   'कहानी का प्रकार: '+genre+'\n'+
+   'सीन का आधार: '+scene+'\n'+
+   'विजुअल स्टाइल: '+style+'।\n'+
+   (characters?'किरदारों का निश्चित रूप: '+characters+'।\n':'')+
+   (location?'लोकेशन और प्रॉप्स: '+location+'।\n':'')+
+   'निरंतरता: '+continuity+'।\n'+
+   'ऑडियो: '+audio+'।\n'+
+   'निर्देशन: इस क्लिप में केवल दिए गए सीन को दिखाएँ। कहानी के क्रम को न बदलें। स्वाभाविक बॉडी मूवमेंट, स्पष्ट सब्जेक्ट, नियंत्रित कैमरा मूवमेंट, उपयुक्त रोशनी और विस्तृत वातावरण रखें। पिछले और अगले सीन से दृश्य निरंतरता बनाए रखें। अनावश्यक टेक्स्ट, सबटाइटल, लोगो या वॉटरमार्क न जोड़ें।';
+ }).join('\n\n'+'—'.repeat(24)+'\n\n');
+ document.getElementById('bulkOutput').value=prompts;
+ document.getElementById('bulkStatus').textContent='तैयार: '+parts.length+' वीडियो प्रॉम्प्ट × '+seconds+' सेकंड = कुल '+(parts.length*Number(seconds))+' सेकंड ('+(parts.length*Number(seconds)/60).toFixed(1)+' मिनट) वीडियो सामग्री।';
+}
 
 function makeThumb(){const t=document.getElementById('thumbTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}document.getElementById('thumbOut').value='Create a professional 16:9 YouTube thumbnail about "'+t+'". Style: '+document.getElementById('thumbStyle').value+'. Strong central subject, dramatic cinematic lighting, clear visual storytelling, rich contrast, sharp details, premium composition, readable Hindi title space, no watermark, no logos.'}
 function makeVideo(){const s=document.getElementById('videoScene').value.trim();if(!s){alert('पहले सीन का विवरण लिखें।');return}document.getElementById('videoOut').value='Create a 10-second cinematic video. Scene: '+s+'. Mood: '+document.getElementById('videoMood').value+'. Keep character appearance, clothing, location and object positions consistent throughout. Natural realistic movement, detailed environment, smooth camera motion, believable lighting, no sudden scene changes, no subtitles, no watermark.'}
