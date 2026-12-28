@@ -114,6 +114,19 @@
 <label>बैकग्राउंड साउंड</label><select id="msSound" class="search"><option>रहस्यमयी एम्बिएंट और हल्का तनावपूर्ण संगीत</option><option>डरावना सिनेमैटिक साउंड डिजाइन</option><option>भावुक संगीत</option><option>डॉक्यूमेंट्री संगीत</option><option>म्यूजिक नहीं</option></select>
 <label>अन्य निर्देश</label><textarea id="msExtra" class="search" rows="2" placeholder="जैसे: कोई नया किरदार न जोड़ें, चेहरा/कपड़े न बदलें, कहानी का क्रम न बदलें..."></textarea>
 <button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ पूरा प्रोडक्शन पैक तैयार करें</button>
+
+<div class="card" style="margin-top:18px;background:#17243a;border-color:#4c6590">
+<h3>💾 मेरा प्रोजेक्ट सेव करें</h3>
+<p class="muted">आपकी स्क्रिप्ट, सभी सेटिंग और तैयार प्रोडक्शन पैक इसी मोबाइल ब्राउज़र में सेव होंगे। बाद में इसी वेबसाइट पर आकर प्रोजेक्ट लोड करें।</p>
+<label>सेव किए गए प्रोजेक्ट</label>
+<select id="savedProjectSelect" class="search"><option value="">प्रोजेक्ट चुनें</option></select>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" onclick="saveStudioProject()" style="padding:11px 14px;border:0;border-radius:9px;background:#18865c;color:white">💾 अभी सेव करें</button>
+<button type="button" onclick="loadStudioProject()" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">लोड करें</button>
+<button type="button" onclick="deleteStudioProject()" style="padding:11px 14px;border:1px solid #8b5360;border-radius:9px;background:#38202b;color:white">डिलीट</button>
+</div>
+<div id="saveProjectStatus" class="muted" style="margin-top:10px;font-size:13px"></div>
+</div>
 <div id="msStatus" class="muted" style="margin:12px 0"></div>
 <label>पूरा तैयार पैक — सब कुछ एक जगह</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैक यहाँ आएगा..." readonly></textarea>
 <button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 पूरा पैक एक बार में कॉपी करें</button>
@@ -189,7 +202,25 @@ const data=[
 ['Pixabay','फ्री मीडिया','फ्री फोटो, वीडियो और म्यूजिक खोजें','https://pixabay.com','लाइसेंस शर्तें जाँचें'],
 ['Pexels','फ्री मीडिया','फ्री स्टॉक फोटो और वीडियो','https://www.pexels.com','लाइसेंस शर्तें जाँचें'],
 ['YouTube Studio','यूट्यूब','वीडियो अपलोड, एनालिटिक्स और चैनल मैनेजमेंट','https://studio.youtube.com','मुफ्त'],
-['YouTube Audio Library','ऑडियो','वीडियो के लिए संगीत और साउंड इफेक्ट','https://www.youtube.com/audiolibrary','उपयोग से पहले लाइसेंस शर्तें जाँचें']
+['YouTube Audio Library','ऑडियो','वीडियो के लिए संगीत और साउंड इफेक्ट','https://www.youtube.com/audiolibrary','उपयोग से पहले लाइसेंस शर्तें जाँचें'],
+['Speechma Hindi TTS','वॉइस','हिंदी में पुरुष और महिला AI आवाज़; MP3 डाउनलोड','https://speechma.com/hindi-text-to-speech','फ्री; प्रति कन्वर्ज़न सीमा लागू'],
+['Speechma Voice Library','वॉइस','अलग-अलग भाषाओं और स्टाइल की AI आवाज़ें सुनें','https://speechma.com/voices','फ्री; उपलब्धता/सीमा बदल सकती है'],
+['TTSMaker','वॉइस','टेक्स्ट को AI आवाज़ में बदलें','https://ttsmaker.com','फ्री उपयोग सीमा लागू'],
+['ElevenLabs','वॉइस','AI नैरेशन और वॉइस जनरेशन','https://elevenlabs.io','फ्री प्लान सीमित'],
+['VN Video Editor','एडिटिंग','Android और iOS पर मोबाइल वीडियो एडिटिंग','https://www.vlognow.me/','फ्री सुविधाएँ; ऐप में शर्तें जाँचें'],
+['YouCut','एडिटिंग','मोबाइल पर वीडियो कट, मर्ज और एडिट','https://inshot.com/','फ्री/प्रो सुविधाएँ अलग'],
+['DaVinci Resolve','एडिटिंग','प्रोफेशनल वीडियो एडिटिंग और कलर ग्रेडिंग','https://www.blackmagicdesign.com/products/davinciresolve','फ्री डेस्कटॉप संस्करण उपलब्ध'],
+['OpenShot','एडिटिंग','आसान ओपन-सोर्स वीडियो एडिटर','https://www.openshot.org/','मुफ्त और ओपन-सोर्स'],
+['Clipchamp','एडिटिंग','ब्राउज़र में वीडियो एडिटिंग','https://clipchamp.com/','फ्री प्लान की एक्सपोर्ट शर्तें जाँचें'],
+['Adobe Express','डिजाइन','वीडियो, पोस्ट और सोशल मीडिया डिजाइन','https://www.adobe.com/express/','फ्री प्लान सीमित'],
+['PixVerse','वीडियो','टेक्स्ट/इमेज से AI वीडियो क्लिप','https://pixverse.ai/','फ्री क्रेडिट सीमित/बदलते रहते हैं'],
+['Kling AI','वीडियो','AI वीडियो जनरेशन और इमेज-टू-वीडियो','https://klingai.com/','फ्री क्रेडिट/क्षेत्रीय उपलब्धता जाँचें'],
+['Runway','वीडियो','AI वीडियो और क्रिएटिव टूल्स','https://runwayml.com/','ट्रायल/क्रेडिट सीमित'],
+['Luma Dream Machine','वीडियो','AI वीडियो जनरेशन','https://lumalabs.ai/dream-machine','फ्री उपलब्धता और क्रेडिट बदल सकते हैं'],
+['Pika','वीडियो','AI वीडियो इफेक्ट और क्लिप जनरेशन','https://pika.art/','फ्री उपयोग सीमा बदल सकती है'],
+['Canva Video Editor','एडिटिंग','मोबाइल/वेब पर वीडियो, टेक्स्ट और टेम्पलेट एडिटिंग','https://www.canva.com/video-editor/','फ्री एलिमेंट उपलब्ध; प्रो अलग'],
+['Audacity','ऑडियो','वॉइस रिकॉर्डिंग, नॉइज़ रिडक्शन और ऑडियो एडिटिंग','https://www.audacityteam.org/','मुफ्त और ओपन-सोर्स'],
+['Adobe Podcast Enhance','ऑडियो','रिकॉर्ड की गई आवाज़ को साफ करने में मदद','https://podcast.adobe.com/enhance','फ्री उपयोग सीमा लागू']
 ];
 let cat='सभी';
 const cats=['सभी','लेखन','वीडियो','इमेज','म्यूजिक','वॉइस','एडिटिंग','ऑडियो','फ्री मीडिया','यूट्यूब'];
@@ -301,10 +332,38 @@ function makeMasterPack(){
  document.getElementById('msOutput').value=packageText;
  document.getElementById('msStatus').textContent='तैयार: '+count+' क्लिप × '+seconds+' सेकंड = '+(count*seconds)+' सेकंड ('+(count*seconds/60).toFixed(1)+' मिनट) + '+count+' keyframe image prompts.';
 }
+
+const studioFieldIds=['msName','msScript','msGenre','msSeconds','msCount','msFormat','msStyle','msCast','msPlace','msVoice','msSound','msExtra','msOutput'];
+const studioStorageKey='shahidCreatorStudioProjectsV1';
+function readStudioProjects(){try{return JSON.parse(localStorage.getItem(studioStorageKey)||'{}')}catch(e){return {}}}
+function refreshStudioProjectList(selected=''){
+ const select=document.getElementById('savedProjectSelect'); if(!select)return;
+ const projects=readStudioProjects(); select.innerHTML='<option value="">प्रोजेक्ट चुनें</option>';
+ Object.keys(projects).sort().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=projects[k].name||k;select.appendChild(o)});
+ if(selected)select.value=selected;
+}
+function saveStudioProject(){
+ const name=(document.getElementById('msName').value||'मेरा वीडियो प्रोजेक्ट').trim();
+ const fields={};studioFieldIds.forEach(id=>{const el=document.getElementById(id);if(el)fields[id]=el.value});
+ const projects=readStudioProjects();const key=(document.getElementById('savedProjectSelect').value)||('project_'+Date.now());
+ projects[key]={name:name,updatedAt:new Date().toISOString(),fields:fields};
+ try{localStorage.setItem(studioStorageKey,JSON.stringify(projects));refreshStudioProjectList(key);document.getElementById('saveProjectStatus').textContent='सेव हो गया: '+name+' — इसी ब्राउज़र में सुरक्षित।'}
+ catch(e){document.getElementById('saveProjectStatus').textContent='सेव नहीं हो पाया। ब्राउज़र स्टोरेज भर सकता है; पुराने प्रोजेक्ट हटाकर फिर कोशिश करें।'}
+}
+function loadStudioProject(){
+ const key=document.getElementById('savedProjectSelect').value;const projects=readStudioProjects();
+ if(!key||!projects[key]){document.getElementById('saveProjectStatus').textContent='पहले सेव किया हुआ प्रोजेक्ट चुनें।';return}
+ studioFieldIds.forEach(id=>{const el=document.getElementById(id);if(el&&projects[key].fields[id]!==undefined)el.value=projects[key].fields[id]});
+ document.getElementById('saveProjectStatus').textContent='लोड हो गया: '+projects[key].name+' — अब काम आगे बढ़ा सकते हैं।';
+}
+function deleteStudioProject(){
+ const key=document.getElementById('savedProjectSelect').value;if(!key){document.getElementById('saveProjectStatus').textContent='डिलीट करने के लिए प्रोजेक्ट चुनें।';return}
+ const projects=readStudioProjects();delete projects[key];localStorage.setItem(studioStorageKey,JSON.stringify(projects));refreshStudioProjectList();document.getElementById('saveProjectStatus').textContent='चुना हुआ प्रोजेक्ट डिलीट हो गया।';
+}
 function downloadMasterPack(){
  const value=document.getElementById('msOutput').value;if(!value){alert('पहले प्रोडक्शन पैक तैयार करें।');return}
  const blob=new Blob([value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Shahid-AI-Complete-Production-Pack.txt';a.click();URL.revokeObjectURL(url);
 }
 
-q.addEventListener('input',render);render();
+q.addEventListener('input',render);render();refreshStudioProjectList();
 </script></body></html>
