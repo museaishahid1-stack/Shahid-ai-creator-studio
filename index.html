@@ -166,10 +166,19 @@ const data=[
 ['Ideogram','इमेज','AI इमेज और टेक्स्ट वाले पोस्टर','https://ideogram.ai','सीमित मुफ्त उपयोग'],
 ['PixVerse','वीडियो','AI वीडियो जनरेशन','https://pixverse.ai','सीमित मुफ्त क्रेडिट'],
 ['Pika','वीडियो','टेक्स्ट और इमेज से AI वीडियो','https://pika.art','सीमित मुफ्त उपयोग'],
-['TTSMaker','वॉइस','टेक्स्ट को आवाज़ में बदलें','https://ttsmaker.com','मुफ्त सीमा लागू']
+['TTSMaker','वॉइस','टेक्स्ट को आवाज़ में बदलें','https://ttsmaker.com','मुफ्त सीमा लागू'],
+['OBS Studio','एडिटिंग','स्क्रीन रिकॉर्डिंग और लाइव स्ट्रीमिंग','https://obsproject.com','पूरी तरह मुफ्त और ओपन-सोर्स'],
+['Audacity','ऑडियो','आवाज रिकॉर्ड और साफ-सुथरी एडिटिंग','https://www.audacityteam.org','मुफ्त और ओपन-सोर्स'],
+['HandBrake','एडिटिंग','वीडियो का साइज कम और फॉर्मेट बदलें','https://handbrake.fr','मुफ्त और ओपन-सोर्स'],
+['Shotcut','एडिटिंग','फ्री वीडियो एडिटिंग सॉफ्टवेयर','https://shotcut.org','मुफ्त और ओपन-सोर्स'],
+['Kdenlive','एडिटिंग','मल्टीट्रैक वीडियो एडिटिंग','https://kdenlive.org','मुफ्त और ओपन-सोर्स'],
+['Pixabay','फ्री मीडिया','फ्री फोटो, वीडियो और म्यूजिक खोजें','https://pixabay.com','लाइसेंस शर्तें जाँचें'],
+['Pexels','फ्री मीडिया','फ्री स्टॉक फोटो और वीडियो','https://www.pexels.com','लाइसेंस शर्तें जाँचें'],
+['YouTube Studio','यूट्यूब','वीडियो अपलोड, एनालिटिक्स और चैनल मैनेजमेंट','https://studio.youtube.com','मुफ्त'],
+['YouTube Audio Library','ऑडियो','वीडियो के लिए संगीत और साउंड इफेक्ट','https://www.youtube.com/audiolibrary','उपयोग से पहले लाइसेंस शर्तें जाँचें']
 ];
 let cat='सभी';
-const cats=['सभी','लेखन','वीडियो','इमेज','म्यूजिक','वॉइस'];
+const cats=['सभी','लेखन','वीडियो','इमेज','म्यूजिक','वॉइस','एडिटिंग','ऑडियो','फ्री मीडिया','यूट्यूब'];
 const filters=document.getElementById('filters'),grid=document.getElementById('grid'),q=document.getElementById('q');
 cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;b.className=c===cat?'active':'';b.onclick=()=>{cat=c;[...filters.children].forEach(x=>x.classList.toggle('active',x.textContent===cat));render()};filters.appendChild(b)});
 function render(){const term=q.value.toLowerCase();const rows=data.filter(x=>(cat==='सभी'||x[1]===cat)&&x.join(' ').toLowerCase().includes(term));grid.innerHTML=rows.map(x=>'<article class="card"><div class="small">'+x[1]+' · '+x[4]+'</div><h3>'+x[0]+'</h3><p>'+x[2]+'</p><a href="'+x[3]+'" target="_blank" rel="noopener">टूल खोलें ↗</a></article>').join('')||'<p class="muted">कोई टूल नहीं मिला।</p>'}
