@@ -16,7 +16,7 @@
 <section class="hero"><div class="tag">वीडियो वर्कस्पेस · चरण 1</div><h1>वीडियो प्रोजेक्ट एक ही जगह बनाएँ और संभालें</h1><p>प्रोजेक्ट सेटिंग, रेफरेंस मीडिया, सीन प्रॉम्प्ट, स्टोरीबोर्ड और डाउनलोड करने योग्य प्रोजेक्ट पैकेज। मोबाइल के लिए सुविधाजनक वर्कस्पेस।</p><div class="actions"><a class="btn" href="#project">नया प्रोजेक्ट</a><a class="btn" style="background:#1b2b43;border:1px solid #65739a" href="#scenes">सीन बनाएँ</a></div></section>
 <div class="notice"><b>अभी उपलब्ध सुविधाएँ:</b> यहाँ वीडियो प्रोजेक्ट, स्टोरीबोर्ड और प्रॉम्प्ट तैयार करके सेव कर सकते हैं। अभी असली AI वीडियो नहीं बनता। आपकी रेफरेंस फोटो/वीडियो इसी ब्राउज़र में रहती है, सर्वर पर अपलोड नहीं होती। कोई भुगतान वाला AI API चालू नहीं है।</div>
 <section class="panel" id="project"><h2>1. प्रोजेक्ट की सेटिंग</h2><div class="grid">
-<div class="field"><label for="projectName">प्रोजेक्ट का नाम</label><input id="projectName" value="My First Video Project" maxlength="100"></div>
+<div class="field"><label for="projectName">प्रोजेक्ट का नाम</label><input id="projectName" value="मेरा पहला वीडियो प्रोजेक्ट" maxlength="100"></div>
 <div class="field"><label for="mode">बनाने का तरीका</label><select id="mode"><option>टेक्स्ट से वीडियो</option><option>इमेज से वीडियो</option><option>स्टोरीबोर्ड से वीडियो</option><option>डॉक्यूमेंट्री / कई सीन</option></select></div>
 <div class="field"><label for="ratio">वीडियो का अनुपात</label><select id="ratio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — चौकोर</option><option value="4:5">4:5 — सोशल फीड</option></select></div>
 <div class="field"><label for="clip">क्लिप की अवधि</label><select id="clip"><option>5 सेकंड</option><option>8 सेकंड</option><option selected>10 सेकंड</option><option>15 सेकंड</option><option>20 सेकंड</option><option>30 सेकंड</option></select></div>
@@ -45,7 +45,7 @@
 <h2>7. सैंडबॉक्स वीडियो टेस्ट (वॉटरमार्क के साथ)</h2>
 <div class="notice">यह केवल 5 सेकंड का साधारण टेक्स्ट वाला टेस्ट वीडियो बनाता है, असली AI वीडियो नहीं। इस पर Sandbox का वॉटरमार्क रहेगा। सेवा की मुफ्त सीमा लागू हो सकती है। यदि भुगतान या क्रेडिट माँगे जाएँ तो आगे न बढ़ें। वीडियो तभी बनेगा जब आप बटन दबाएँगे।</div>
 <label for="sandboxTitle">टेस्ट वीडियो में दिखाने वाला टेक्स्ट</label>
-<input id="sandboxTitle" maxlength="80" value="Shahid AI Creator Studio — Test Video">
+<input id="sandboxTitle" maxlength="80" value="Shahid AI Creator Studio — टेस्ट वीडियो">
 <label for="sandboxRatio">वीडियो फॉर्मेट</label>
 <select id="sandboxRatio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — चौकोर</option></select>
 <div class="actions"><button id="sandboxRenderButton" class="green" type="button" disabled>सैंडबॉक्स टेस्ट बनाने के लिए Google से लॉगिन करें</button></div>
@@ -57,7 +57,7 @@
 const $=id=>document.getElementById(id);let scenes=[];let mediaUrl='';
 function val(id){return $(id).value.trim()}
 function settings(){return {name:val('projectName'),mode:val('mode'),ratio:val('ratio'),clip:val('clip'),style:val('style'),language:val('language'),brief:val('brief'),characters:val('characters'),location:val('location'),rules:val('rules'),scenes:scenes}}
-$('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const box=$('mediaPreview');box.innerHTML='';let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt='Selected reference image';el.src=mediaUrl}else if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=mediaUrl}else{$('mediaStatus').textContent='इस तरह की फाइल का प्रीव्यू नहीं दिखाया जा सकता।';return}box.appendChild(el);$('mediaStatus').textContent='प्रीव्यू तैयार है: '+f.name+' — फाइल सर्वर पर अपलोड नहीं हुई।'});
+$('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const box=$('mediaPreview');box.innerHTML='';let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt='चुनी गई रेफरेंस फोटो';el.src=mediaUrl}else if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=mediaUrl}else{$('mediaStatus').textContent='इस तरह की फाइल का प्रीव्यू नहीं दिखाया जा सकता।';return}box.appendChild(el);$('mediaStatus').textContent='प्रीव्यू तैयार है: '+f.name+' — फाइल सर्वर पर अपलोड नहीं हुई।'});
 $('sampleScenes').onclick=()=>{$('sceneInput').value='सुबह की धुंध में एक पुराना मंदिर दिखाई देता है।\nकैमरा धीरे-धीरे मंदिर के मुख्य दरवाजे की ओर बढ़ता है।\nदरवाजे के पास तीन पुराने पत्थर और घिसे हुए निशान दिखाई देते हैं।';};
 $('clearScenes').onclick=()=>{scenes=[];$('sceneInput').value='';renderScenes();$('output').value='';$('packStatus').textContent='सीन साफ कर दिए गए।'};
 $('buildScenes').onclick=()=>{scenes=$('sceneInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).map((text,i)=>({id:i+1,text}));renderScenes();$('packStatus').textContent=scenes.length+'  सीन कार्ड बन गए।'};
@@ -118,7 +118,7 @@ $('studioCloudSave').onclick=async()=>{
  try{
   if(!studioIdToken)throw new Error('पहले Google खाते से लॉगिन करें।');
   const p=settings();
-  const payload={name:p.name||'My Video Project',description:JSON.stringify(p)};
+  const payload={name:p.name||'मेरा वीडियो प्रोजेक्ट',description:JSON.stringify(p)};
   const path=studioCloudProjectId?('/api/projects/'+encodeURIComponent(studioCloudProjectId)):'/api/projects';
   const result=await studioFetch(path,{method:studioCloudProjectId?'PUT':'POST',body:JSON.stringify(payload)});
   studioCloudProjectId=result.project.id;
@@ -137,7 +137,7 @@ $('studioCloudLoad').onclick=async()=>{
   scenes=Array.isArray(p.scenes)?p.scenes:[];
   $('sceneInput').value=scenes.map(x=>x.text).join('\n');renderScenes();$('output').value='';
   studioCloudProjectId=saved.id;
-  studioStatus('studioCloudStatus','खुल गया: '+(p.name||saved.name)+'. Future saves will update this cloud project.');
+  studioStatus('studioCloudStatus','प्रोजेक्ट खुल गया: '+(p.name||saved.name)+'. आगे सेव करने पर यही क्लाउड प्रोजेक्ट अपडेट होगा।');
  }catch(error){studioStatus('studioCloudStatus','क्लाउड से प्रोजेक्ट नहीं खुला: '+error.message)}
 };
 $('studioCloudDelete').onclick=async()=>{
@@ -148,7 +148,7 @@ $('studioCloudDelete').onclick=async()=>{
   await studioFetch('/api/projects/'+encodeURIComponent(studioCloudProjectId),{method:'DELETE'});
   studioCloudProjectId=null;
   studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट हटा दिया गया।');
- }catch(error){studioStatus('studioCloudStatus','Cloud delete failed: '+error.message)}
+ }catch(error){studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट हट नहीं पाया: '+error.message)}
 };
 $('sandboxRenderButton').onclick=async()=>{
  const button=$('sandboxRenderButton');button.disabled=true;
