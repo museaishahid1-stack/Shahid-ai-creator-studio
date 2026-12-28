@@ -61,3 +61,13 @@ CREATE TABLE IF NOT EXISTS webhook_events (
   status VARCHAR(20) NOT NULL DEFAULT 'received',
   UNIQUE(provider, external_event_id)
 );
+
+CREATE TABLE IF NOT EXISTS sandbox_render_jobs (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  provider_render_id TEXT NOT NULL UNIQUE,
+  status VARCHAR(30) NOT NULL DEFAULT 'queued',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS sandbox_render_owner_created_idx ON sandbox_render_jobs(owner_id, created_at DESC);
