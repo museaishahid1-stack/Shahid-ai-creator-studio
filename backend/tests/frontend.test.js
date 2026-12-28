@@ -6,7 +6,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const pages = ['index.html', 'video-studio.html', 'login.html', 'guides.html', 'contact.html'];
+const pages = ['index.html', 'video-studio.html', 'login.html', 'guides.html', 'contact.html', 'about.html', 'privacy.html', 'terms.html', 'disclaimer.html', 'affiliate-disclosure.html', '404.html'];
 
 for (const page of pages) {
   test(`${page}: inline JavaScript parses and element IDs are unique`, async () => {
