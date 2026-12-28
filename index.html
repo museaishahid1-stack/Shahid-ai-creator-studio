@@ -168,6 +168,9 @@
 <label>पूरा प्रोडक्शन पैकेज — सब कुछ एक जगह</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैकेज यहाँ दिखाई देगा..." readonly></textarea>
 <button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 पूरा पैकेज कॉपी करें</button>
 <button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ TXT फाइल डाउनलोड करें</button>
+<button type="button" onclick="exportMasterPptx()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">📊 PowerPoint प्रस्तुति डाउनलोड करें</button>
+<button type="button" onclick="printMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">🖨️ PDF के रूप में सेव / प्रिंट करें</button>
+<p class="muted" style="font-size:12px">PowerPoint बनाने के लिए मुफ्त लाइब्रेरी इंटरनेट से लोड होगी। PDF के लिए प्रिंट स्क्रीन में “Save as PDF” चुनें।</p>
 <p class="muted" style="font-size:12px">ध्यान दें: यह मुफ्त टूल आपकी दी हुई स्क्रिप्ट को प्रोडक्शन पैकेज में व्यवस्थित करता है। कहानी को खुद समझकर नए सीन बनाने के लिए अलग AI सेवा की जरूरत होगी।</p>
 </section>
 
@@ -421,6 +424,47 @@ function downloadMasterPack(){
  const blob=new Blob([value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Shahid-AI-Complete-Production-Pack.txt';a.click();URL.revokeObjectURL(url);
 }
 
+async function loadPptxLibrary(){
+ if(window.pptxgen||window.PptxGenJS)return;
+ if(window.__shahidPptxLoading)return window.__shahidPptxLoading;
+ window.__shahidPptxLoading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';
+  script.onload=()=>{if(window.pptxgen||window.PptxGenJS)resolve();else reject(new Error('PowerPoint लाइब्रेरी लोड नहीं हुई।'))};
+  script.onerror=()=>reject(new Error('इंटरनेट से PowerPoint लाइब्रेरी लोड नहीं हो सकी।'));
+  document.head.appendChild(script);
+ });
+ return window.__shahidPptxLoading;
+}
+async function exportMasterPptx(){
+ const scriptText=document.getElementById('msScript').value.trim();
+ if(!scriptText){alert('पहले अपनी स्क्रिप्ट लिखें और प्रोडक्शन पैकेज बनाएँ।');return}
+ try{
+  await loadPptxLibrary();
+  const Pptx=window.pptxgen||window.PptxGenJS;const pptx=new Pptx();
+  pptx.layout='LAYOUT_WIDE';pptx.author='Shahid AI Creator Studio';pptx.subject='वीडियो प्रोडक्शन योजना';pptx.title=document.getElementById('msName').value.trim()||'वीडियो प्रोडक्शन योजना';
+  const addSlide=(heading,body,dark=false)=>{const slide=pptx.addSlide();slide.background={color:dark?'101827':'F5F7FB'};slide.addText(heading,{x:0.6,y:0.45,w:12.1,h:0.65,fontFace:'Aptos Display',fontSize:24,bold:true,color:dark?'FFFFFF':'17233B'});slide.addText(body,{x:0.7,y:1.35,w:11.9,h:5.6,fontFace:'Aptos',fontSize:15,color:dark?'DCE6F7':'25344D',margin:0.12,fit:'shrink',valign:'top',breakLine:false});slide.addText('Shahid AI Creator Studio',{x:0.7,y:7.08,w:11.9,h:0.2,fontSize:9,color:dark?'A9B7CC':'718096'})};
+  addSlide(pptx.title,'आपकी वीडियो योजना और प्रोडक्शन सामग्री',true);
+  const val=id=>document.getElementById(id)?.value?.trim()||'जानकारी नहीं दी गई';
+  addSlide('प्रोजेक्ट की जानकारी','नाम: '+val('msName')+'\nप्रकार: '+val('msGenre')+'\nफॉर्मेट: '+val('msFormat')+'\nक्लिप अवधि: '+val('msSeconds')+' सेकंड\nवीडियो अंदाज: '+val('msStyle'));
+  addSlide('किरदार और जगह','किरदार: '+val('msCast')+'\n\nजगह / सेट: '+val('msPlace')+'\n\nअतिरिक्त निर्देश: '+val('msExtra'));
+  addSlide('स्क्रिप्ट',scriptText.slice(0,3800));
+  const sentences=scriptText.split(/(?<=[।!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
+  const selected=document.getElementById('msCount').value;const total=Math.min(30,selected==='auto'?Math.max(1,Math.ceil(scriptText.split(/\s+/).length/35)):Number(selected));
+  const groups=Array.from({length:total},()=>[]);sentences.forEach((line,i)=>groups[Math.min(total-1,Math.floor(i*total/Math.max(1,sentences.length)))].push(line));
+  groups.forEach((group,i)=>addSlide('सीन '+(i+1)+' / '+total,group.join(' ')||'इस सीन के लिए गतिविधि जोड़ें।'));
+  addSlide('आवाज और संपादन','नैरेशन: '+val('msVoice')+'\nबैकग्राउंड साउंड: '+val('msSound')+'\n\nक्लिप को कहानी के क्रम में जोड़ें। आवाज साफ रखें, अनचाहे फ्रेम हटाएँ और अंतिम वीडियो पूरा देखकर ही प्रकाशित करें।');
+  addSlide('अंतिम जाँच','स्क्रिप्ट और तथ्यों की जाँच करें\nकिरदार और लोकेशन की एकरूपता देखें\nहर क्लिप की गुणवत्ता जाँचें\nम्यूजिक और फुटेज के अधिकार जाँचें\nशीर्षक, विवरण और थंबनेल तैयार करें\nअंतिम वीडियो पूरा देखकर प्रकाशित करें');
+  await pptx.writeFile({fileName:'Shahid-AI-Video-Production-Plan.pptx'});document.getElementById('msStatus').textContent='PowerPoint फाइल तैयार हो गई है।';
+ }catch(error){document.getElementById('msStatus').textContent='PowerPoint नहीं बन पाया: '+error.message+' — TXT डाउनलोड विकल्प इस्तेमाल करें।'}
+}
+function printMasterPack(){
+ const value=document.getElementById('msOutput').value;if(!value){alert('पहले प्रोडक्शन पैकेज बनाएँ।');return}
+ const win=window.open('','_blank');if(!win){alert('पॉप-अप बंद है। इस वेबसाइट के लिए पॉप-अप की अनुमति दें और फिर कोशिश करें।');return}
+ const safe=value.replace(/[&<>\"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[ch]));
+ win.document.write('<!doctype html><html lang="hi"><meta charset="utf-8"><title>वीडियो प्रोडक्शन पैक</title><style>body{font:14px/1.7 system-ui,sans-serif;color:#172033;margin:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 system-ui,sans-serif}@page{size:A4;margin:16mm}</style><h1>Shahid AI Creator Studio — प्रोडक्शन पैक</h1><pre>'+safe+'</pre><script>window.onload=()=>window.print()<\\/script></html>');
+ win.document.close();
+}
 q.addEventListener('input',render);render();refreshStudioProjectList();
 function buildCreatorAgent(){
  const topic=document.getElementById('agentTopic').value.trim();
