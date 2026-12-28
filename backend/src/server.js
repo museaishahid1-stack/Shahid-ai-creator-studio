@@ -4,11 +4,14 @@ import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 import { pool, databaseConfigured } from './store.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const allowedOrigin = process.env.FRONTEND_ORIGIN || 'https://museaishahid1-stack.github.io';
+let schemaStatus = databaseConfigured ? 'pending' : 'not_configured';
 
 app.disable('x-powered-by');
 app.use(helmet());
@@ -37,6 +40,7 @@ app.get('/api/health', async (_req, res) => {
     service: 'Shahid AI Creator Studio API',
     version: '0.1.0',
     database: db,
+    schema: schemaStatus,
     auth: process.env.AUTH_MODE === 'external' ? 'external_provider_required' : 'disabled_fail_closed',
     videoGeneration: 'disabled_provider_not_configured'
   });
@@ -118,8 +122,26 @@ app.use((error, _req, res, _next) => {
   res.status(500).json({ error: 'internal_server_error' });
 });
 
-if (process.env.NODE_ENV !== 'test') {
+// Apply the idempotent SQL schema from the repository during deployment.
+// Every statement uses IF NOT EXISTS, so existing tables and data are preserved.
+async function start() {
+  if (databaseConfigured) {
+    try {
+      const schemaPath = fileURLToPath(new URL('../db/schema.sql', import.meta.url));
+      const schemaSql = await readFile(schemaPath, 'utf8');
+      await pool.query(schemaSql);
+      schemaStatus = 'ready';
+      console.log('Database schema applied or already up to date.');
+    } catch (error) {
+      schemaStatus = 'failed';
+      console.error('Database schema setup failed:', error.code || 'NO_CODE', error.message);
+    }
+  }
   app.listen(port, () => console.log(`Shahid AI API listening on ${port}`));
+}
+
+if (process.env.NODE_ENV !== 'test') {
+  start();
 }
 
 export default app;
