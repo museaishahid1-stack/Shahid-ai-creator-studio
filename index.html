@@ -20,14 +20,54 @@
   "description": "हिंदी क्रिएटर्स के लिए AI टूल्स, वीडियो प्रॉम्प्ट, थंबनेल प्रॉम्प्ट और स्क्रिप्ट बनाने का डैशबोर्ड।",
   "inLanguage": "hi-IN"
 }
+
+function buildCreatorAgent(){
+ const topic=document.getElementById('agentTopic').value.trim();
+ if(!topic){alert('पहले वीडियो का विषय या कहानी लिखें।');return}
+ const val=id=>document.getElementById(id).value.trim();
+ const project=val('agentProject'),platform=val('agentPlatform'),language=val('agentLanguage'),duration=val('agentDuration'),clip=val('agentClip'),style=val('agentStyle'),cast=val('agentCast')||'दिए गए विषय के अनुसार सीमित और स्पष्ट किरदार रखें; अनावश्यक किरदार न जोड़ें।',place=val('agentLocation')||'कहानी के अनुसार उपयुक्त और निरंतर लोकेशन रखें।',voice=val('agentVoice'),notes=val('agentNotes')||'कहानी का क्रम और मुख्य तथ्य न बदलें।';
+ const clipSeconds=parseInt(clip,10)||10;const total=parseInt(duration,10)||60;const count=Math.max(1,Math.min(120,Math.ceil(total/clipSeconds)));
+ const title=topic.length>65?topic.slice(0,62)+'…':topic;
+ const pack='SHAHID AI CREATOR STUDIO — CREATOR AGENT PACK\n\nPROJECT BRIEF\nContent type: '+project+'\nPlatform: '+platform+'\nLanguage: '+language+'\nTarget duration: '+duration+'\nClip duration: '+clip+'\nApproximate clip count: '+count+'\nVisual style: '+style+'\nTopic: '+topic+'\nCharacters / brand: '+cast+'\nLocation: '+place+'\nVoice: '+voice+'\nSpecial instructions: '+notes+'\n\nSCRIPT WRITING PROMPT\nWrite a complete, engaging '+language+' '+project+' about: '+topic+'. Target duration: '+duration+'. Start with a strong but truthful hook, organize the content into a clear beginning, middle and ending, use natural spoken language, avoid repetition and filler, and provide scene-wise narration. Do not invent facts, quotes or sources. Mark claims that need verification. Keep the tone suitable for '+platform+'.\n\nSCENE / VIDEO PROMPT TEMPLATE\nCreate clip [NUMBER] of '+count+', duration '+clip+'. Scene action: [PASTE THE EXACT ACTION FROM THE SCRIPT]. Visual style: '+style+'. Format: '+(platform.includes('Shorts')||platform==='Instagram'?'9:16 vertical':'16:9 horizontal')+'. Character continuity: '+cast+'. Location continuity: '+place+'. Camera movement must be controlled and motivated. Show one coherent action with natural motion, consistent lighting, realistic physics and a clear composition. Audio direction: '+voice+'. No unwanted text, subtitles, logos or watermarks. Special rules: '+notes+'\n\nIMAGE / THUMBNAIL PROMPT\nCreate a professional high-impact thumbnail for '+title+'. One clear focal subject, expressive but believable visual storytelling, strong contrast, clean background, cinematic lighting, readable Hindi headline area, mobile-first composition, 16:9 landscape, no watermark or fake logos.\n\nVOICEOVER DIRECTION\nUse '+voice+'. Language: '+language+'. Keep the same narrator identity, pronunciation, pace and recording level throughout. Speak naturally; pause at scene changes. Keep background music below the narration.\n\nEDITING PLAN\n1. Arrange clips in story order and label files 001 onward.\n2. Remove blank frames, glitches and repeated actions.\n3. Match color, exposure and audio levels across clips.\n4. Add licensed ambience and music below dialogue.\n5. Add captions and proofread every line.\n6. Watch the complete export before publishing.\n\nPUBLISHING / SEO DRAFT\nTitle idea: '+title+' | पूरी जानकारी हिंदी में\nDescription: इस वीडियो में '+topic+' को '+language+' में प्रस्तुत किया गया है। पूरी जानकारी और संदर्भ वीडियो में देखें।\nHashtags: #HindiContent #'+platform.replace(/[^A-Za-z0-9]/g,'')+' #ShahidAICreatorStudio\nThumbnail checklist: one subject, short title, strong contrast, readable on mobile.\n\nPRE-PUBLISH CHECKLIST\n[ ] Script and facts verified\n[ ] Rights/licences of music, images and footage checked\n[ ] Character and location continuity reviewed\n[ ] Captions proofread\n[ ] Title and description accurate\n[ ] Thumbnail readable on phone\n[ ] Full video watched after export\n[ ] Audience and copyright settings checked\n\nIMPORTANT LIMITATION\nThis is a local template-based planning tool. It does not call a live AI model, create actual video/audio, guarantee SEO ranking or verify factual claims. Review and customize every generated section before use.';
+ document.getElementById('agentOutput').value=pack;
+ document.getElementById('agentStatus').textContent='पैकेज तैयार: '+count+' क्लिप का अनुमान। इसे कॉपी करें या TXT डाउनलोड करें।';
+}
+function downloadAgentPack(){
+ const value=document.getElementById('agentOutput').value;if(!value){alert('पहले पूरा पैकेज बनाएं।');return}
+ const blob=new Blob([value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Shahid-AI-Creator-Agent-Pack.txt';a.click();URL.revokeObjectURL(url);
+}
+
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0b1220;color:#edf2ff;font-family:system-ui,'Noto Sans Devanagari',sans-serif}.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;align-items:center;gap:12px;border-bottom:1px solid #26354c;padding:10px 0 20px}.logo{background:linear-gradient(135deg,#8b5cf6,#3979f6);padding:12px;border-radius:12px;font-weight:800}.muted{color:#9eacc1}.hero{margin:25px 0;padding:30px;border:1px solid #34466a;border-radius:20px;background:linear-gradient(120deg,#1a3154,#22234a)}h1{font-size:clamp(27px,5vw,42px);margin:8px 0}.hero p{max-width:650px;color:#c2cce0;line-height:1.7}.tag{color:#aebaff;font-size:13px}.search{width:100%;max-width:400px;padding:13px 15px;border:1px solid #34445d;border-radius:10px;background:#111d30;color:white;font-size:15px;margin:8px 0 16px}.filters{display:flex;gap:8px;overflow:auto;padding-bottom:12px}.filters button{white-space:nowrap;border:1px solid #34445d;background:#111d30;color:#dce6f7;border-radius:22px;padding:8px 14px}.filters button.active{background:#5147b9}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{padding:18px;border:1px solid #263750;border-radius:15px;background:#121f33}.card h3{margin:5px 0}.card p{color:#a9b7cc;font-size:14px;min-height:42px}.card a{color:#b7c2ff;text-decoration:none;font-weight:600;font-size:14px}.small{font-size:12px;color:#83dcb5}.note{margin-top:28px;padding:16px;border:1px dashed #34445d;border-radius:12px;color:#a9b7cc;font-size:13px}footer{margin-top:28px;padding:18px 0;border-top:1px solid #26354c;color:#8191aa;font-size:12px}@media(max-width:700px){.wrap{padding:15px}.hero{padding:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:14px}.card p{font-size:12px}}@media(max-width:390px){.grid{grid-template-columns:1fr}}
+@media(max-width:600px){.agent-grid{grid-template-columns:1fr!important}}details{padding:13px 0;border-bottom:1px solid #34445d}summary{cursor:pointer;font-weight:650}details p{margin-bottom:0;line-height:1.7}button,a{touch-action:manipulation}input,select,textarea{max-width:100%}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="logo">SA</div><div><b>Shahid AI Creator Studio</b><div class="muted" style="font-size:12px">हिंदी क्रिएटर डैशबोर्ड</div></div></header>
 <section class="hero"><div class="tag">✦ आपका AI क्रिएशन हब</div><h1>नमस्ते, शाहिद! 👋</h1><p>वीडियो, इमेज, म्यूजिक, स्क्रिप्ट और सोशल मीडिया कंटेंट का काम एक जगह से शुरू करें। यह शुरुआती संस्करण मोबाइल पर इस्तेमाल करने के लिए बनाया गया है।</p></section>
+<section class="card" id="creatorAgent" style="margin:24px 0;border:1px solid #8b7cf6;background:linear-gradient(135deg,#17233b,#211e46)">
+<h2>🧠 Shahid AI Creator Agent — एक फॉर्म, पूरा क्रिएशन पैकेज</h2>
+<p class="muted">अपना काम चुनें और जानकारी भरें। यह मुफ्त लोकल एजेंट स्क्रिप्ट-ब्रीफ, वीडियो/इमेज प्रॉम्प्ट, वॉइसओवर, एडिटिंग प्लान और SEO ड्राफ्ट एक साथ व्यवस्थित करेगा। कोई API key नहीं चाहिए।</p>
+<div class="agent-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<div><label for="agentProject">किस तरह का कंटेंट?</label><select id="agentProject" class="search"><option>YouTube वीडियो</option><option>YouTube Shorts / Facebook Reel</option><option>डॉक्यूमेंट्री</option><option>हॉरर कहानी</option><option>म्यूजिक वीडियो</option><option>भक्ति वीडियो</option><option>शैक्षिक वीडियो</option><option>प्रोडक्ट / बिजनेस प्रमोशन</option></select></div>
+<div><label for="agentPlatform">प्लेटफॉर्म</label><select id="agentPlatform" class="search"><option>YouTube</option><option>YouTube Shorts</option><option>Facebook</option><option>Instagram</option><option>Multiple platforms</option></select></div>
+<div><label for="agentLanguage">भाषा</label><select id="agentLanguage" class="search"><option>सरल हिंदी</option><option>हिंदी + उर्दू अंदाज़</option><option>भोजपुरी</option><option>हिंग्लिश</option><option>English</option></select></div>
+<div><label for="agentDuration">कुल वीडियो अवधि</label><select id="agentDuration" class="search"><option>30 सेकंड</option><option>60 सेकंड</option><option>3 मिनट</option><option>5 मिनट</option><option>10 मिनट</option><option>15 मिनट</option><option>30 मिनट</option><option>60 मिनट</option></select></div>
+<div><label for="agentClip">हर AI क्लिप की अवधि</label><select id="agentClip" class="search"><option>5 सेकंड</option><option>8 सेकंड</option><option selected>10 सेकंड</option><option>15 सेकंड</option><option>20 सेकंड</option><option>30 सेकंड</option></select></div>
+<div><label for="agentStyle">विजुअल स्टाइल</label><select id="agentStyle" class="search"><option>3D सिनेमैटिक</option><option>अल्ट्रा रियलिस्टिक</option><option>डॉक्यूमेंट्री रियलिज्म</option><option>2D एनिमेशन</option><option>एनीमे</option><option>म्यूजिक वीडियो सिनेमैटिक</option></select></div>
+</div>
+<label for="agentTopic">वीडियो का विषय / कहानी</label><textarea id="agentTopic" class="search" rows="3" placeholder="यहाँ अपना विषय या कहानी लिखें..."></textarea>
+<label for="agentCast">किरदार / ब्रांड / जरूरी चीजें</label><textarea id="agentCast" class="search" rows="2" placeholder="किरदार का नाम, उम्र, कपड़े, चेहरा या ब्रांड की जानकारी..."></textarea>
+<label for="agentLocation">लोकेशन / बैकग्राउंड / विजुअल नियम</label><textarea id="agentLocation" class="search" rows="2" placeholder="जैसे: वही पुराना मंदिर, बावली, घर, रास्ता और सीढ़ियाँ..."></textarea>
+<label for="agentVoice">आवाज और साउंड</label><select id="agentVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में मेरी आपबीती</option><option>किरदारों के संवाद</option><option>केवल म्यूजिक और वातावरण</option><option>वॉइसओवर बाद में जोड़ना है</option></select>
+<label for="agentNotes">खास निर्देश</label><textarea id="agentNotes" class="search" rows="2" placeholder="जैसे: कहानी न बदलें, नए किरदार न जोड़ें, हर क्लिप में चेहरा और कपड़े समान रहें..."></textarea>
+<button type="button" onclick="buildCreatorAgent()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:800">✨ मेरा पूरा क्रिएशन पैकेज बनाएं</button>
+<div id="agentStatus" class="muted" style="margin:10px 0"></div>
+<label for="agentOutput">आपका पूरा पैकेज</label><textarea id="agentOutput" class="search" rows="18" readonly placeholder="आपका पूरा प्रोडक्शन पैकेज यहाँ आएगा..."></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="copyOut('agentOutput')" style="padding:11px 14px;border:0;border-radius:9px;background:#18865c;color:white">📋 पूरा पैकेज कॉपी करें</button><button type="button" onclick="downloadAgentPack()" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">⬇️ TXT डाउनलोड</button><button type="button" onclick="document.getElementById('agentOutput').value='';document.getElementById('agentStatus').textContent='आउटपुट साफ कर दिया गया।'" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">साफ करें</button></div>
+<p class="muted" style="font-size:12px">ईमानदार जानकारी: यह ऑफलाइन टेम्पलेट-आधारित सहायक है, लाइव AI नहीं। यह आपके इनपुट से व्यवस्थित ब्रीफ और प्रॉम्प्ट ड्राफ्ट बनाता है। वास्तविक स्क्रिप्ट/वीडियो/आवाज के लिए संबंधित AI सेवा खोलें और आउटपुट वहाँ इस्तेमाल करें।</p>
+</section>
 <h2>AI टूल्स लाइब्रेरी</h2><p class="muted">टूल खोजें या श्रेणी चुनें। मुफ्त उपयोग की सीमा हर सेवा में अलग हो सकती है।</p>
 <input class="search" id="q" placeholder="टूल खोजें..." aria-label="टूल खोजें">
 <div class="filters" id="filters"></div><section class="grid" id="grid"></section>
@@ -174,6 +214,25 @@
 
 <div class="note">🔒 सुरक्षा: अभी कोई paid API, API key या भुगतान वाली सेवा कनेक्ट नहीं की गई है। ये लिंक बाहरी टूल खोलते हैं; उनकी मुफ्त सीमाएँ बदल सकती हैं।</div>
 <footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण<nav aria-label="महत्वपूर्ण पेज" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">हमारे बारे में</a><a href="./contact.html" style="color:#b7c2ff">संपर्क</a><a href="./privacy.html" style="color:#b7c2ff">गोपनीयता नीति</a><a href="./terms.html" style="color:#b7c2ff">उपयोग की शर्तें</a><a href="./disclaimer.html" style="color:#b7c2ff">अस्वीकरण</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate खुलासा</a></nav></footer>
+<section id="learningHub" style="margin-top:30px">
+<h2>📚 Creator Learning Hub</h2><p class="muted">नए क्रिएटर के लिए आसान हिंदी वर्कफ़्लो और जरूरी चेकलिस्ट।</p>
+<div class="grid">
+<article class="card"><h3>🎬 वीडियो बनाने का तरीका</h3><p>विषय चुनें, स्क्रिप्ट लिखें, सीन में बाँटें, हर सीन का प्रॉम्प्ट बनाएं और क्लिप एडिट करें।</p><a href="#creatorAgent">Creator Agent खोलें →</a></article>
+<article class="card"><h3>🖼️ थंबनेल और इमेज</h3><p>एक मुख्य विषय, कम शब्द, साफ कॉन्ट्रास्ट और मोबाइल स्क्रीन पर पढ़ने योग्य शीर्षक रखें।</p><a href="#thumbTopic">Thumbnail टूल खोलें →</a></article>
+<article class="card"><h3>🔊 वॉइसओवर और ऑडियो</h3><p>एक जैसी आवाज, सही उच्चारण और साफ संवाद रखें। संगीत को आवाज से धीमा रखें।</p><a href="#masterStudio">Production Studio खोलें →</a></article>
+<article class="card"><h3>📈 YouTube SEO</h3><p>शीर्षक सटीक रखें, डिस्क्रिप्शन में वीडियो का वास्तविक सार लिखें और अप्रासंगिक टैग न भरें।</p><a href="#ytTopic">YouTube SEO टूल खोलें →</a></article>
+<article class="card"><h3>📱 Shorts और Reels</h3><p>पहले कुछ सेकंड में विषय स्पष्ट करें, 9:16 फॉर्मेट चुनें और कैप्शन की वर्तनी जाँचें।</p><a href="#fbTopic">Social पोस्ट टूल खोलें →</a></article>
+<article class="card"><h3>⚖️ कॉपीराइट और लाइसेंस</h3><p>संगीत, फुटेज, फोटो और AI टूल की व्यावसायिक उपयोग शर्तें प्रकाशित करने से पहले जाँचें।</p><a href="./disclaimer.html">डिस्क्लेमर पढ़ें →</a></article>
+</div>
+</section>
+<section class="card" id="faq" style="margin-top:28px"><h2>❓ अक्सर पूछे जाने वाले सवाल</h2>
+<details><summary>क्या वेबसाइट के सभी टूल मुफ्त हैं?</summary><p class="muted">वेबसाइट का अपना टेक्स्ट जनरेटर मुफ्त है। बाहरी AI सेवाओं की फ्री लिमिट, क्रेडिट और भुगतान की शर्तें अलग-अलग हैं और बदल सकती हैं।</p></details>
+<details><summary>क्या यह वेबसाइट खुद वीडियो या आवाज बनाती है?</summary><p class="muted">अभी नहीं। यह प्रॉम्प्ट, स्क्रिप्ट-ब्रीफ और प्रोडक्शन प्लान तैयार करती है। वास्तविक वीडियो/आवाज संबंधित सेवा में बनेंगे।</p></details>
+<details><summary>मेरे सेव किए प्रोजेक्ट कहाँ रहते हैं?</summary><p class="muted">मास्टर स्टूडियो के सेव किए प्रोजेक्ट इसी ब्राउज़र और डिवाइस के लोकल स्टोरेज में रहते हैं। ब्राउज़र डेटा साफ करने पर वे हट सकते हैं।</p></details>
+<details><summary>क्या मेरा कंटेंट सर्वर पर भेजा जाता है?</summary><p class="muted">इन लोकल जनरेटरों में कोई AI API कनेक्शन नहीं है। बाहरी टूल खोलने पर उनकी अपनी गोपनीयता नीति लागू होती है।</p></details>
+<details><summary>क्या मैं यहाँ से कमाई शुरू कर सकता हूँ?</summary><p class="muted">अभी यह टूल डैशबोर्ड है। विज्ञापन, एफिलिएट, डिजिटल उत्पाद और सेवाओं के लिए अलग अनुमोदन, सही होस्टिंग, भुगतान व्यवस्था और लागू नियमों का पालन जरूरी होगा।</p></details>
+<details><summary>किसी समस्या की रिपोर्ट कैसे करें?</summary><p class="muted">ईमेल करें: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
+</section>
 </main>
 <script>
 const data=[
