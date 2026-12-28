@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -14,6 +14,22 @@ for (const page of pages) {
     const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
     const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
     assert.deepEqual([...new Set(duplicates)], [], `Duplicate HTML IDs in ${page}`);
+
+
+    const links = [...html.matchAll(/\bhref=["']([^"']+)["']/g)].map(match => match[1]);
+    for (const href of links) {
+      if (!(href.startsWith('./') || href.startsWith('#'))) continue;
+      const [relativePath, fragment] = href.split('#');
+      const cleanPath = (relativePath || './').split('?')[0];
+      const targetPath = cleanPath === './' ? 'index.html' : cleanPath.replace(/^\.\//, '');
+      const absolutePath = path.join(root, targetPath);
+      await access(absolutePath);
+      if (fragment) {
+        const targetHtml = await readFile(absolutePath, 'utf8');
+        const targetIds = new Set([...targetHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
+        assert.ok(targetIds.has(decodeURIComponent(fragment)), \`Broken internal link in \${page}: \${href}\`);
+      }
+    }
 
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     let inlineIndex = 0;
