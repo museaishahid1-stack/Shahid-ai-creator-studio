@@ -21,7 +21,7 @@ app.use(cors({
     if (!origin || origin === allowedOrigin) return callback(null, true);
     return callback(new Error('Origin not allowed'));
   },
-  methods: ['GET', 'POST', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '256kb' }));
@@ -194,7 +194,7 @@ app.get('/api/auth/me', requireAuth, (req, res) => {
 
 const projectSchema = z.object({
   name: z.string().trim().min(1).max(120),
-  description: z.string().max(5000).optional().default('{}')
+  description: z.string().max(200000).optional().default('{}')
 });
 
 app.post('/api/projects', requireAuth, async (req, res, next) => {
@@ -215,6 +215,33 @@ app.get('/api/projects', requireAuth, async (req, res, next) => {
       [req.user.id]
     );
     res.json({ projects: result.rows });
+  } catch (error) { next(error); }
+});
+
+const projectIdSchema = z.string().uuid();
+
+app.put('/api/projects/:id', requireAuth, async (req, res, next) => {
+  try {
+    const id = projectIdSchema.parse(req.params.id);
+    const input = projectSchema.parse(req.body);
+    const result = await pool.query(
+      'UPDATE projects SET name = $1, description = $2, updated_at = now() WHERE id = $3 AND owner_id = $4 RETURNING id, name, description, created_at, updated_at',
+      [input.name, input.description, id, req.user.id]
+    );
+    if (!result.rowCount) return res.status(404).json({ error: 'project_not_found' });
+    res.json({ project: result.rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.delete('/api/projects/:id', requireAuth, async (req, res, next) => {
+  try {
+    const id = projectIdSchema.parse(req.params.id);
+    const result = await pool.query(
+      'DELETE FROM projects WHERE id = $1 AND owner_id = $2 RETURNING id',
+      [id, req.user.id]
+    );
+    if (!result.rowCount) return res.status(404).json({ error: 'project_not_found' });
+    res.json({ deleted: true, id: result.rows[0].id });
   } catch (error) { next(error); }
 });
 
