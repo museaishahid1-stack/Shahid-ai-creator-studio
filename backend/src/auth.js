@@ -64,8 +64,12 @@ export async function requireAuth(req, res, next) {
       return res.status(401).json({ error: 'invalid_identity_token' });
     }
   } catch (error) {
-    console.error('OIDC token verification failed:', error.code || error.name || 'NO_CODE');
-    return res.status(401).json({ error: 'invalid_or_expired_token' });
+    const verificationCode = error.code || error.name || 'NO_CODE';
+    console.error('OIDC token verification failed:', verificationCode);
+    return res.status(401).json({
+      error: 'invalid_or_expired_token',
+      verificationCode
+    });
   }
 
   try {
