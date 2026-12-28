@@ -54,19 +54,19 @@
 <div><label for="agentClip">AI Clip Duration</label><select id="agentClip" class="search"><option>5 Seconds</option><option>8 Seconds</option><option selected>10 Seconds</option><option>15 Seconds</option><option>20 Seconds</option><option>30 Seconds</option></select></div>
 <div><label for="agentStyle">Visual Style</label><select id="agentStyle" class="search"><option>3D Cinematic</option><option>Ultra Realistic</option><option>Documentary Realism</option><option>2D Animation</option><option>Anime</option><option>Cinematic Music Video</option></select></div>
 </div>
-<label for="agentTopic">Video Topic / Story</label><textarea id="agentTopic" class="search" rows="3" placeholder="यहाँ अपना विषय या कहानी लिखें..."></textarea>
-<label for="agentCast">Characters / Brand / Key Details</label><textarea id="agentCast" class="search" rows="2" placeholder="किरदार का नाम, उम्र, कपड़े, चेहरा या ब्रांड की जानकारी..."></textarea>
-<label for="agentLocation">Location / Background / Visual Rules</label><textarea id="agentLocation" class="search" rows="2" placeholder="जैसे: वही पुराना मंदिर, बावली, घर, रास्ता और सीढ़ियाँ..."></textarea>
+<label for="agentTopic">Video Topic / Story</label><textarea id="agentTopic" class="search" rows="3" placeholder="Enter your topic or story here..."></textarea>
+<label for="agentCast">Characters / Brand / Key Details</label><textarea id="agentCast" class="search" rows="2" placeholder="Character names, age, clothing, appearance, or brand details..."></textarea>
+<label for="agentLocation">Location / Background / Visual Rules</label><textarea id="agentLocation" class="search" rows="2" placeholder="Example: the same old temple, stepwell, house, path, and stairs..."></textarea>
 <label for="agentVoice">Voice and Audio</label><select id="agentVoice" class="search"><option>One Consistent Serious Male Hindi Narrator</option><option>First-Person Personal Narration</option><option>Character Dialogue</option><option>Music and Ambient Sound Only</option><option>Add Voiceover Later</option></select>
-<label for="agentNotes">Special Instructions</label><textarea id="agentNotes" class="search" rows="2" placeholder="जैसे: कहानी न बदलें, नए किरदार न जोड़ें, हर क्लिप में चेहरा और कपड़े समान रहें..."></textarea>
+<label for="agentNotes">Special Instructions</label><textarea id="agentNotes" class="search" rows="2" placeholder="Example: do not change the story, add characters, or alter faces and clothing between clips..."></textarea>
 <button type="button" onclick="buildCreatorAgent()" style="width:100%;padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:800">✨ Generate Complete Creator Package</button>
 <div id="agentStatus" class="muted" style="margin:10px 0"></div>
-<label for="agentOutput">Your Complete Package</label><textarea id="agentOutput" class="search" rows="18" readonly placeholder="आपका पूरा प्रोडक्शन पैकेज यहाँ आएगा..."></textarea>
+<label for="agentOutput">Your Complete Package</label><textarea id="agentOutput" class="search" rows="18" readonly placeholder="Your complete production package will appear here..."></textarea>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" onclick="copyOut('agentOutput')" style="padding:11px 14px;border:0;border-radius:9px;background:#18865c;color:white">📋 Copy Complete Package</button><button type="button" onclick="downloadAgentPack()" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">⬇️ Download TXT</button><button type="button" onclick="document.getElementById('agentOutput').value='';document.getElementById('agentStatus').textContent='आउटपुट साफ कर दिया गया।'" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Clear</button></div>
 <p class="muted" style="font-size:12px">Important: This is an offline template-based assistant, not a live AI model. It creates an organized brief and prompt draft from your input. For actual scripts, video, or audio generation, open the relevant AI service and use the output there.</p>
 </section>
 <h2>AI Tools Library</h2><p class="muted">Search for a tool or choose a category. Free-use limits vary by provider.</p>
-<input class="search" id="q" placeholder="Search tools..." aria-label="टूल खोजें">
+<input class="search" id="q" placeholder="Search tools..." aria-label="Search tools">
 <div class="filters" id="filters"></div><section class="grid" id="grid"></section>
 
 <section class="creator-tools" style="margin-top:30px">
@@ -75,31 +75,31 @@
 <div class="card" style="margin-bottom:14px">
 <h3>🎨 YouTube Thumbnail Prompt</h3>
 <label>Video Topic</label>
-<input class="search" id="thumbTopic" placeholder="जैसे: 1857 की क्रांति का रहस्य">
+<input class="search" id="thumbTopic" placeholder="Example: the mystery of the 1857 uprising">
 <label>Thumbnail Style</label>
 <select class="search" id="thumbStyle"><option>Cinematic and Mysterious</option><option>Documentary and Realistic</option><option>Devotional and Spiritual</option><option>Music and Emotional</option></select>
 <button type="button" onclick="makeThumb()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Prompt</button>
-<textarea id="thumbOut" class="search" rows="5" placeholder="आपका थंबनेल प्रॉम्प्ट यहाँ आएगा" readonly></textarea>
+<textarea id="thumbOut" class="search" rows="5" placeholder="Your thumbnail prompt will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('thumbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
 </div>
 <div class="card" style="margin-bottom:14px">
 <h3>🎬 10-Second Video Prompt</h3>
 <label>What should happen in the scene?</label>
-<input class="search" id="videoScene" placeholder="जैसे: पुराने मंदिर के दरवाज़े पर धुंध">
+<input class="search" id="videoScene" placeholder="Example: mist around the doorway of an old temple">
 <label>Video Mood</label>
 <select class="search" id="videoMood"><option>Scary and Mysterious</option><option>Cinematic and Realistic</option><option>Emotional and Calm</option><option>Grand and Historical</option></select>
 <button type="button" onclick="makeVideo()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Video Prompt</button>
-<textarea id="videoOut" class="search" rows="5" placeholder="आपका वीडियो प्रॉम्प्ट यहाँ आएगा" readonly></textarea>
+<textarea id="videoOut" class="search" rows="5" placeholder="Your video prompt will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('videoOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
 </div>
 <div class="card">
 <h3>📝 Video Script Introduction</h3>
 <label>Video Topic</label>
-<input class="search" id="scriptTopic" placeholder="जैसे: बावली का रहस्य">
+<input class="search" id="scriptTopic" placeholder="Example: The Mystery of the Stepwell">
 <label>Language and Style</label>
 <select class="search" id="scriptStyle"><option>Simple Conversational Hindi</option><option>Documentary Style</option><option>Horror Story, First Person</option><option>Emotional and Inspirational</option></select>
 <button type="button" onclick="makeScript()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Script</button>
-<textarea id="scriptOut" class="search" rows="6" placeholder="आपकी स्क्रिप्ट की शुरुआत यहाँ आएगी" readonly></textarea>
+<textarea id="scriptOut" class="search" rows="6" placeholder="Your script introduction will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('scriptOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
 </div>
 </section>
@@ -109,7 +109,7 @@
 <h2>🤖 AI Video Prompt Agent — Complete Workflow</h2>
 <p class="muted">Enter your full script and preferences once. All video prompts will be generated below. Each prompt is for a separate clip. You can copy the complete set at once.</p>
 <label>1. Enter Your Full Story / Script</label>
-<textarea id="bulkScript" class="search" rows="8" placeholder="अपनी पूरी कहानी या स्क्रिप्ट यहाँ पेस्ट करें..."></textarea>
+<textarea id="bulkScript" class="search" rows="8" placeholder="Paste your full story or script here..."></textarea>
 <label>2. Video Type</label>
 <select id="bulkGenre" class="search"><option>Mystery / Horror Story</option><option>True-Event Style Story</option><option>Historical Documentary</option><option>Devotional and Spiritual</option><option>Music Video</option><option>Comedy and Entertainment</option><option>Educational Video</option><option>Other</option></select>
 <label>3. Clip Duration</label>
@@ -119,9 +119,9 @@
 <label>5. Video Visual Style</label>
 <select id="bulkStyle" class="search"><option>3D Animated Cinematic</option><option>Ultra Realistic / Live Action</option><option>Cinematic Documentary</option><option>2D Animation</option><option>Film-Like Realism</option></select>
 <label>6. Character Names and Appearance (Optional)</label>
-<textarea id="bulkCharacters" class="search" rows="3" placeholder="जैसे: राहुल — 30 साल, काली जैकेट; रीना — लाल शॉल..."></textarea>
+<textarea id="bulkCharacters" class="search" rows="3" placeholder="Example: Rahul — 30, black jacket; Reena — red shawl..."></textarea>
 <label>7. Location and Important Objects (Optional)</label>
-<textarea id="bulkLocation" class="search" rows="3" placeholder="जैसे: पुराना मंदिर, बावली, घर, वही रास्ता और सीढ़ियाँ..."></textarea>
+<textarea id="bulkLocation" class="search" rows="3" placeholder="Example: old temple, stepwell, house, same path and stairs..."></textarea>
 <label>8. Voice and Language</label>
 <select id="bulkAudio" class="search"><option>Hindi Narration and Natural Ambient Sounds</option><option>Natural Ambient Sounds Only, No Narration</option><option>Hindi Character Dialogue and Ambient Sounds</option><option>No Audio / Add Music Later</option></select>
 <label>9. Camera and Continuity</label>
@@ -129,7 +129,7 @@
 <button type="button" onclick="makeBulkPrompts()" style="padding:13px 18px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ Generate All Prompts from Full Script</button>
 <div id="bulkStatus" class="muted" style="margin:12px 0"></div>
 <label>Your Complete Video Prompts — All in One Place</label>
-<textarea id="bulkOutput" class="search" rows="16" placeholder="सभी प्रॉम्प्ट यहाँ एक साथ दिखाई देंगे..." readonly></textarea>
+<textarea id="bulkOutput" class="search" rows="16" placeholder="All prompts will appear here..." readonly></textarea>
 <button type="button" onclick="copyOut('bulkOutput')" style="padding:12px 16px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 Copy All Prompts</button>
 <p class="muted" style="font-size:12px;margin-bottom:0">Note: This is a local generator that does not use an API. This splits your script into organized video prompts. It does not provide live AI reasoning or fact-checking like ChatGPT or Gemini.</p>
 </section>
@@ -138,18 +138,18 @@
 <section class="card" id="masterStudio" style="margin-top:28px;border:1px solid #8b7cf6">
 <h2>🚀 Video Production Master Studio</h2>
 <p class="muted">Enter all project details once. Get clip prompts, character continuity, image prompts, narration, and editing notes in one output.</p>
-<label>Project / Video Name</label><input id="msName" class="search" placeholder="जैसे: बावली का रहस्य — एपिसोड 1">
-<label>Full Script</label><textarea id="msScript" class="search" rows="7" placeholder="यहाँ Full Script पेस्ट करें..."></textarea>
+<label>Project / Video Name</label><input id="msName" class="search" placeholder="Example: The Mystery of the Stepwell — एपिसोड 1">
+<label>Full Script</label><textarea id="msScript" class="search" rows="7" placeholder="Paste your full script here..."></textarea>
 <label>Video Type</label><select id="msGenre" class="search"><option>Horror / Mystery</option><option>Historical Documentary</option><option>Devotional / Spiritual</option><option>Music Video</option><option>Education / Informational</option><option>Comedy / Entertainment</option><option>Other</option></select>
 <label>Clip Length</label><select id="msSeconds" class="search"><option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>60</option></select>
 <label>Number of Prompts?</label><select id="msCount" class="search"><option value="auto">Automatically Based on Script</option><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select>
 <label>Video Format</label><select id="msFormat" class="search"><option>16:9 YouTube</option><option>9:16 Shorts / Reels</option><option>1:1 Square</option><option>4:5 Facebook</option></select>
 <label>Video Style</label><select id="msStyle" class="search"><option>3D animated cinematic</option><option>Ultra realistic live action</option><option>Realistic documentary</option><option>2D animation</option><option>Anime cinematic</option></select>
-<label>Character Appearance and Continuity</label><textarea id="msCast" class="search" rows="3" placeholder="नाम, उम्र, कपड़े, बाल, चेहरा, हर सीन में क्या समान रहना चाहिए..."></textarea>
-<label>Location / Set Details</label><textarea id="msPlace" class="search" rows="3" placeholder="मंदिर, बावली, घर, रास्ता, सीढ़ियाँ, रोशनी, मौसम..."></textarea>
+<label>Character Appearance and Continuity</label><textarea id="msCast" class="search" rows="3" placeholder="Names, age, clothing, hair, appearance, and details that must remain consistent..."></textarea>
+<label>Location / Set Details</label><textarea id="msPlace" class="search" rows="3" placeholder="Temple, stepwell, house, path, stairs, lighting, and weather..."></textarea>
 <label>Narration / Voice</label><select id="msVoice" class="search"><option>One Consistent Serious Male Hindi Narrator</option><option>First-Person Personal Narration</option><option>Character Dialogue + Narrator</option><option>Ambient Sounds Only, No Narration</option></select>
 <label>Background Sound</label><select id="msSound" class="search"><option>Mysterious Ambient and Subtle Suspense Music</option><option>Scary Cinematic Sound Design</option><option>Emotional Music</option><option>Documentary Music</option><option>No Music</option></select>
-<label>Additional Instructions</label><textarea id="msExtra" class="search" rows="2" placeholder="जैसे: कोई नया किरदार न जोड़ें, चेहरा/कपड़े न बदलें, कहानी का क्रम न बदलें..."></textarea>
+<label>Additional Instructions</label><textarea id="msExtra" class="search" rows="2" placeholder="Example: do not add characters, change faces or clothing, or alter story order..."></textarea>
 <button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ Generate Complete Production Pack</button>
 
 <div class="card" style="margin-top:18px;background:#17243a;border-color:#4c6590">
@@ -165,7 +165,7 @@
 <div id="saveProjectStatus" class="muted" style="margin-top:10px;font-size:13px"></div>
 </div>
 <div id="msStatus" class="muted" style="margin:12px 0"></div>
-<label>Complete Production Pack — Everything in One Place</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैक यहाँ आएगा..." readonly></textarea>
+<label>Complete Production Pack — Everything in One Place</label><textarea id="msOutput" class="search" rows="18" placeholder="Your complete production package will appear here..." readonly></textarea>
 <button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 Copy Complete Package</button>
 <button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ Download TXT File</button>
 <p class="muted" style="font-size:12px">Note: This is a free generator that does not use an API. This organizes the text you provide into a structured package. Connecting an AI service will be required for live story and scene understanding.</p>
@@ -177,21 +177,21 @@
 <div class="card" style="margin-bottom:14px">
 <h3>▶️ YouTube SEO Package Generator</h3>
 <label>Video Topic</label>
-<input class="search" id="ytTopic" placeholder="जैसे: 1857 की क्रांति का इतिहास">
+<input class="search" id="ytTopic" placeholder="Example: history of the 1857 uprising">
 <label>Video Language</label>
 <select class="search" id="ytLang"><option>Hindi</option><option>Bhojpuri</option><option>Urdu</option><option>English</option></select>
 <button type="button" onclick="makeYTSEO()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate YouTube SEO Package</button>
-<textarea id="ytOut" class="search" rows="12" placeholder="शीर्षक, डिस्क्रिप्शन, हैशटैग और टैग यहाँ आएँगे" readonly></textarea>
+<textarea id="ytOut" class="search" rows="12" placeholder="Titles, descriptions, hashtags, and tags will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('ytOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy Complete Package</button>
 </div>
 <div class="card">
 <h3>📘 Facebook Caption and Hashtag Generator</h3>
 <label>Post or Video Topic</label>
-<input class="search" id="fbTopic" placeholder="जैसे: नई कव्वाली, भक्ति गीत या रहस्य कहानी">
+<input class="search" id="fbTopic" placeholder="Example: a new qawwali, devotional song, or mystery story">
 <label>Post Style</label>
 <select class="search" id="fbTone"><option>Emotional and Heartfelt</option><option>Informative</option><option>Devotional and Spiritual</option><option>Exciting and Mysterious</option></select>
 <button type="button" onclick="makeFBPost()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Facebook Caption</button>
-<textarea id="fbOut" class="search" rows="8" placeholder="कैप्शन और हैशटैग यहाँ आएँगे" readonly></textarea>
+<textarea id="fbOut" class="search" rows="8" placeholder="Caption and hashtags will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('fbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
 </div>
 </section>
@@ -230,7 +230,7 @@
 <details><summary>Can I start earning from this website?</summary><p class="muted">This is currently a creator tools dashboard. Ads, affiliate links, digital products, and services require separate approvals, suitable hosting, payment setup, and compliance with applicable rules.</p></details>
 <details><summary>How can I report a problem?</summary><p class="muted">Email: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
 </section>
-<footer>© 2026 Shahid AI Creator Studio · Early Access<nav aria-label="महत्वपूर्ण पेज" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">About</a><a href="./guides.html" style="color:#b7c2ff">Creator Guides</a><a href="./contact.html" style="color:#b7c2ff">Contact</a><a href="./privacy.html" style="color:#b7c2ff">Privacy Policy</a><a href="./terms.html" style="color:#b7c2ff">Terms of Use</a><a href="./disclaimer.html" style="color:#b7c2ff">Disclaimer</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate Disclosure</a></nav></footer>
+<footer>© 2026 Shahid AI Creator Studio · Early Access<nav aria-label="Important Pages" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">About</a><a href="./guides.html" style="color:#b7c2ff">Creator Guides</a><a href="./contact.html" style="color:#b7c2ff">Contact</a><a href="./privacy.html" style="color:#b7c2ff">Privacy Policy</a><a href="./terms.html" style="color:#b7c2ff">Terms of Use</a><a href="./disclaimer.html" style="color:#b7c2ff">Disclaimer</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate Disclosure</a></nav></footer>
 </main>
 <script>
 const data=[
