@@ -121,11 +121,13 @@ app.post('/api/shotstack/render-test', sandboxRenderLimiter, requireAuth, async 
             asset: {
               type: 'rich-text',
               text: input.title,
-              font: { color: '#ffffff', size: 42 },
-              align: { horizontal: 'center', vertical: 'center' }
+              font: { family: 'Roboto', color: '#ffffff', size: 42 },
+              align: { horizontal: 'center', vertical: 'middle' }
             },
             start: 0,
             length: 5,
+            width: dimensions.width,
+            height: dimensions.height,
             transition: { in: 'fade', out: 'fade' }
           }]
         }]
