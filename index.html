@@ -49,10 +49,10 @@
 <div class="agent-grid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
 <div><label for="agentProject">कंटेंट का प्रकार</label><select id="agentProject" class="search"><option>YouTube वीडियो</option><option>YouTube Shorts / Facebook Reel</option><option>डॉक्यूमेंट्री</option><option>डरावनी कहानी</option><option>म्यूजिक वीडियो</option><option>भक्ति वीडियो</option><option>शैक्षणिक वीडियो</option><option>प्रोडक्ट / बिजनेस प्रमोशन</option></select></div>
 <div><label for="agentप्लेटफॉर्म">प्लेटफॉर्म</label><select id="agentप्लेटफॉर्म" class="search"><option>YouTube</option><option>YouTube Shorts</option><option>Facebook</option><option>Instagram</option><option>कई प्लेटफॉर्म</option></select></div>
-<div><label for="agentभाषा">भाषा</label><select id="agentभाषा" class="search"><option>Simple Hindi</option><option>हिंदी + उर्दू अंदाज</option><option>Bhojpuri</option><option>Hinglish</option><option>अंग्रेज़ी</option></select></div>
+<div><label for="agentभाषा">भाषा</label><select id="agentभाषा" class="search"><option>सरल हिंदी</option><option>हिंदी + उर्दू अंदाज</option><option>भोजपुरी</option><option>हिंग्लिश</option><option>अंग्रेज़ी</option></select></div>
 <div><label for="agentDuration">वीडियो की कुल अवधि</label><select id="agentDuration" class="search"><option>30 सेकंड</option><option>60 सेकंड</option><option>3 मिनट</option><option>5 मिनट</option><option>10 मिनट</option><option>15 मिनट</option><option>30 मिनट</option><option>60 मिनट</option></select></div>
 <div><label for="agentClip">हर AI क्लिप की अवधि</label><select id="agentClip" class="search"><option>5 सेकंड</option><option>8 सेकंड</option><option selected>10 सेकंड</option><option>15 सेकंड</option><option>20 सेकंड</option><option>30 सेकंड</option></select></div>
-<div><label for="agentStyle">वीडियो का अंदाज</label><select id="agentStyle" class="search"><option>3D सिनेमैटिक</option><option>बेहद असली जैसा</option><option>डॉक्यूमेंट्री Realism</option><option>2D एनिमेशन</option><option>एनीमे</option><option>Cinematic म्यूजिक वीडियो</option></select></div>
+<div><label for="agentStyle">वीडियो का अंदाज</label><select id="agentStyle" class="search"><option>3D सिनेमैटिक</option><option>बेहद असली जैसा</option><option>डॉक्यूमेंट्री जैसा वास्तविक</option><option>2D एनिमेशन</option><option>एनीमे</option><option>सिनेमैटिक म्यूजिक वीडियो</option></select></div>
 </div>
 <label for="agentTopic">वीडियो का विषय / कहानी</label><textarea id="agentTopic" class="search" rows="3" placeholder="अपना विषय या कहानी यहाँ लिखें..."></textarea>
 <label for="agentCast">किरदार / ब्रांड / जरूरी जानकारी</label><textarea id="agentCast" class="search" rows="2" placeholder="Character names, age, clothing, appearance, or brand details..."></textarea>
@@ -77,7 +77,7 @@
 <label>वीडियो का विषय</label>
 <input class="search" id="thumbTopic" placeholder="Example: the mystery of the 1857 uprising">
 <label>थंबनेल का अंदाज</label>
-<select class="search" id="thumbStyle"><option>सिनेमैटिक और रहस्यमय</option><option>डॉक्यूमेंट्री and Realistic</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक और भावुक</option></select>
+<select class="search" id="thumbStyle"><option>सिनेमैटिक और रहस्यमय</option><option>डॉक्यूमेंट्री और वास्तविक</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक और भावुक</option></select>
 <button type="button" onclick="makeThumb()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">प्रॉम्प्ट बनाएँ</button>
 <textarea id="thumbOut" class="search" rows="5" placeholder="थंबनेल प्रॉम्प्ट यहाँ दिखाई देगा" readonly></textarea>
 <button type="button" onclick="copyOut('thumbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
@@ -87,7 +87,7 @@
 <label>सीन में क्या होना चाहिए?</label>
 <input class="search" id="videoScene" placeholder="Example: mist around the doorway of an old temple">
 <label>वीडियो का माहौल</label>
-<select class="search" id="videoMood"><option>डरावना और रहस्यमय</option><option>Cinematic and Realistic</option><option>भावुक और शांत</option><option>भव्य और ऐतिहासिक</option></select>
+<select class="search" id="videoMood"><option>डरावना और रहस्यमय</option><option>सिनेमैटिक और वास्तविक</option><option>भावुक और शांत</option><option>भव्य और ऐतिहासिक</option></select>
 <button type="button" onclick="makeVideo()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">वीडियो प्रॉम्प्ट बनाएँ</button>
 <textarea id="videoOut" class="search" rows="5" placeholder="वीडियो प्रॉम्प्ट यहाँ दिखाई देगा" readonly></textarea>
 <button type="button" onclick="copyOut('videoOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
@@ -97,7 +97,7 @@
 <label>वीडियो का विषय</label>
 <input class="search" id="scriptTopic" placeholder="Example: The Mystery of the Stepwell">
 <label>भाषा और अंदाज</label>
-<select class="search" id="scriptStyle"><option>आसान बोलचाल वाली हिंदी</option><option>डॉक्यूमेंट्री Style</option><option>डरावनी कहानी, First Person</option><option>भावुक और प्रेरणादायक</option></select>
+<select class="search" id="scriptStyle"><option>आसान बोलचाल वाली हिंदी</option><option>डॉक्यूमेंट्री अंदाज</option><option>पहले व्यक्ति में डरावनी कहानी</option><option>भावुक और प्रेरणादायक</option></select>
 <button type="button" onclick="makeScript()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">स्क्रिप्ट बनाएँ</button>
 <textarea id="scriptOut" class="search" rows="6" placeholder="स्क्रिप्ट की शुरुआत यहाँ दिखाई देगी" readonly></textarea>
 <button type="button" onclick="copyOut('scriptOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
@@ -111,26 +111,26 @@
 <label>1. अपनी पूरी कहानी / स्क्रिप्ट लिखें</label>
 <textarea id="bulkScript" class="search" rows="8" placeholder="अपनी पूरी कहानी या स्क्रिप्ट यहाँ पेस्ट करें..."></textarea>
 <label>2. वीडियो का प्रकार</label>
-<select id="bulkGenre" class="search"><option>Mystery / डरावनी कहानी</option><option>सच्ची घटना जैसी कहानी</option><option>Historical डॉक्यूमेंट्री</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक वीडियो</option><option>कॉमेडी और मनोरंजन</option><option>शैक्षणिक वीडियो</option><option>अन्य</option></select>
+<select id="bulkGenre" class="search"><option>रहस्य / डरावनी कहानी</option><option>सच्ची घटना जैसी कहानी</option><option>ऐतिहासिक डॉक्यूमेंट्री</option><option>भक्ति और आध्यात्मिक</option><option>म्यूजिक वीडियो</option><option>कॉमेडी और मनोरंजन</option><option>शैक्षणिक वीडियो</option><option>अन्य</option></select>
 <label>3. क्लिप की अवधि</label>
 <select id="bulkSeconds" class="search"><option value="5">5 सेकंड</option><option value="8">8 सेकंड</option><option value="10" selected>10 सेकंड</option><option value="15">15 सेकंड</option><option value="20">20 सेकंड</option><option value="30">30 सेकंड</option><option value="60">60 सेकंड</option></select>
 <label>4. प्रॉम्प्ट की संख्या</label>
-<select id="bulkCount" class="search"><option value="1">1 प्रॉम्प्ट</option><option value="2">2 प्रॉम्प्ट</option><option value="5">5 प्रॉम्प्ट</option><option value="10">10 प्रॉम्प्ट</option><option value="20" selected>20 प्रॉम्प्ट</option><option value="50">50 प्रॉम्प्ट</option><option value="all">Automatically Based on पूरी स्क्रिप्ट</option></select>
-<label>5. Video वीडियो का अंदाज</label>
-<select id="bulkStyle" class="search"><option>3D Animated Cinematic</option><option>बेहद असली जैसा / Live Action</option><option>Cinematic डॉक्यूमेंट्री</option><option>2D एनिमेशन</option><option>Film-Like Realism</option></select>
+<select id="bulkCount" class="search"><option value="1">1 प्रॉम्प्ट</option><option value="2">2 प्रॉम्प्ट</option><option value="5">5 प्रॉम्प्ट</option><option value="10">10 प्रॉम्प्ट</option><option value="20" selected>20 प्रॉम्प्ट</option><option value="50">50 प्रॉम्प्ट</option><option value="all">पूरी स्क्रिप्ट के अनुसार अपने-आप</option></select>
+<label>5. वीडियो का अंदाज</label>
+<select id="bulkStyle" class="search"><option>3D सिनेमैटिक एनिमेशन</option><option>बेहद असली जैसा / वास्तविक वीडियो</option><option>सिनेमैटिक डॉक्यूमेंट्री</option><option>2D एनिमेशन</option><option>फिल्म जैसा वास्तविक रूप</option></select>
 <label>6. किरदारों के नाम और रूप (वैकल्पिक)</label>
 <textarea id="bulkCharacters" class="search" rows="3" placeholder="Example: Rahul — 30, black jacket; Reena — red shawl..."></textarea>
 <label>7. जगह और जरूरी चीजें (वैकल्पिक)</label>
 <textarea id="bulkLocation" class="search" rows="3" placeholder="Example: old temple, stepwell, house, same path and stairs..."></textarea>
-<label>8. Voice and भाषा</label>
-<select id="bulkAudio" class="search"><option>Hindi Narration and Natural Ambient Sounds</option><option>Natural Ambient Sounds Only, No Narration</option><option>Hindi किरदारों के संवाद and Ambient Sounds</option><option>No Audio / Add Music Later</option></select>
+<label>8. आवाज और भाषा</label>
+<select id="bulkAudio" class="search"><option>हिंदी नैरेशन और आसपास की प्राकृतिक आवाजें</option><option>सिर्फ प्राकृतिक आवाजें, नैरेशन नहीं</option><option>हिंदी किरदारों के संवाद और आसपास की आवाजें</option><option>ऑडियो नहीं / म्यूजिक बाद में जोड़ें</option></select>
 <label>9. कैमरा और एकरूपता</label>
-<select id="bulkContinuity" class="search"><option>Keep characters, clothing, faces, and locations consistent in every scene</option><option>Keep characters consistent; camera angles may change</option><option>Use a new cinematic camera angle in every scene</option></select>
+<select id="bulkContinuity" class="search"><option>हर सीन में किरदार, कपड़े, चेहरे और जगह एक जैसी रखें</option><option>किरदार एक जैसे रखें; कैमरे का एंगल बदल सकता है</option><option>हर सीन में नया सिनेमैटिक कैमरा एंगल रखें</option></select>
 <button type="button" onclick="makeBulkPrompts()" style="padding:13px 18px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ पूरी स्क्रिप्ट से सभी प्रॉम्प्ट बनाएँ</button>
 <div id="bulkStatus" class="muted" style="margin:12px 0"></div>
 <label>आपके सभी वीडियो प्रॉम्प्ट यहाँ दिखेंगे</label>
 <textarea id="bulkOutput" class="search" rows="16" placeholder="सभी प्रॉम्प्ट यहाँ दिखाई देंगे..." readonly></textarea>
-<button type="button" onclick="copyOut('bulkOutput')" style="padding:12px 16px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 कॉपी करें All Prompts</button>
+<button type="button" onclick="copyOut('bulkOutput')" style="padding:12px 16px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 सभी प्रॉम्प्ट कॉपी करें</button>
 <p class="muted" style="font-size:12px;margin-bottom:0">Note: This is a local generator that does not use an API. This splits your script into organized video prompts. It does not provide live AI reasoning or fact-checking like ChatGPT or Gemini.</p>
 </section>
 
@@ -140,97 +140,97 @@
 <p class="muted">प्रोजेक्ट की सारी जानकारी एक बार भरें। क्लिप प्रॉम्प्ट, किरदारों की एकरूपता, इमेज प्रॉम्प्ट, नैरेशन और एडिटिंग नोट्स एक साथ पाएँ।</p>
 <label>प्रोजेक्ट / वीडियो का नाम</label><input id="msName" class="search" placeholder="Example: The Mystery of the Stepwell — Episode 1">
 <label>पूरी स्क्रिप्ट</label><textarea id="msScript" class="search" rows="7" placeholder="Paste your full script here..."></textarea>
-<label>वीडियो का प्रकार</label><select id="msGenre" class="search"><option>Horror / Mystery</option><option>Historical डॉक्यूमेंट्री</option><option>Devotional / Spiritual</option><option>म्यूजिक वीडियो</option><option>Education / Informational</option><option>Comedy / Entertainment</option><option>अन्य</option></select>
+<label>वीडियो का प्रकार</label><select id="msGenre" class="search"><option>डरावना / रहस्य</option><option>ऐतिहासिक डॉक्यूमेंट्री</option><option>भक्ति / आध्यात्मिक</option><option>म्यूजिक वीडियो</option><option>शिक्षा / जानकारी</option><option>कॉमेडी / मनोरंजन</option><option>अन्य</option></select>
 <label>क्लिप की लंबाई</label><select id="msSeconds" class="search"><option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>60</option></select>
-<label>कितने प्रॉम्प्ट चाहिए?</label><select id="msCount" class="search"><option value="auto">Automatically Based on Script</option><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select>
-<label>वीडियो फॉर्मेट</label><select id="msFormat" class="search"><option>16:9 YouTube</option><option>9:16 Shorts / Reels</option><option>1:1 Square</option><option>4:5 Facebook</option></select>
-<label>वीडियो का अंदाज</label><select id="msStyle" class="search"><option>3D animated cinematic</option><option>Ultra realistic live action</option><option>Realistic documentary</option><option>2D animation</option><option>एनीमे cinematic</option></select>
+<label>कितने प्रॉम्प्ट चाहिए?</label><select id="msCount" class="search"><option value="auto">स्क्रिप्ट के अनुसार अपने-आप</option><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select>
+<label>वीडियो फॉर्मेट</label><select id="msFormat" class="search"><option>16:9 — YouTube</option><option>9:16 — Shorts / Reels</option><option>1:1 — चौकोर</option><option>4:5 — Facebook</option></select>
+<label>वीडियो का अंदाज</label><select id="msStyle" class="search"><option>3D सिनेमैटिक एनिमेशन</option><option>बेहद असली जैसा वास्तविक वीडियो</option><option>वास्तविक डॉक्यूमेंट्री</option><option>2D एनिमेशन</option><option>सिनेमैटिक एनीमे</option></select>
 <label>किरदारों का रूप और एकरूपता</label><textarea id="msCast" class="search" rows="3" placeholder="Names, age, clothing, hair, appearance, and details that must remain consistent..."></textarea>
 <label>जगह / सेट की जानकारी</label><textarea id="msPlace" class="search" rows="3" placeholder="Temple, stepwell, house, path, stairs, lighting, and weather..."></textarea>
-<label>Narration / Voice</label><select id="msVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में अपनी कहानी सुनाना</option><option>किरदारों के संवाद + Narrator</option><option>Ambient Sounds Only, No Narration</option></select>
-<label>Background Sound</label><select id="msSound" class="search"><option>Mysterious Ambient and Subtle Suspense Music</option><option>Scary Cinematic Sound Design</option><option>Emotional Music</option><option>डॉक्यूमेंट्री Music</option><option>No Music</option></select>
-<label>Additional Instructions</label><textarea id="msExtra" class="search" rows="2" placeholder="Example: do not add characters, change faces or clothing, or alter story order..."></textarea>
-<button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ Generate Complete Production Pack</button>
+<label>नैरेशन / आवाज</label><select id="msVoice" class="search"><option>एक ही गंभीर पुरुष हिंदी नैरेटर</option><option>पहले व्यक्ति में अपनी कहानी सुनाना</option><option>किरदारों के संवाद + नैरेटर</option><option>सिर्फ आसपास की आवाजें, नैरेशन नहीं</option></select>
+<label>बैकग्राउंड साउंड</label><select id="msSound" class="search"><option>रहस्यमय माहौल और हल्का सस्पेंस म्यूजिक</option><option>डरावना सिनेमैटिक साउंड डिजाइन</option><option>भावुक म्यूजिक</option><option>डॉक्यूमेंट्री म्यूजिक</option><option>म्यूजिक नहीं</option></select>
+<label>अतिरिक्त निर्देश</label><textarea id="msExtra" class="search" rows="2" placeholder="Example: do not add characters, change faces or clothing, or alter story order..."></textarea>
+<button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ पूरा प्रोडक्शन पैकेज बनाएँ</button>
 
 <div class="card" style="margin-top:18px;background:#17243a;border-color:#4c6590">
-<h3>💾 Save My Project</h3>
-<p class="muted">Your script, settings, and production package are saved in this browser on this device. Return here to load your project.</p>
-<label>Saved Projects</label>
-<select id="savedProjectSelect" class="search"><option value="">Select Project</option></select>
+<h3>💾 मेरा प्रोजेक्ट सेव करें</h3>
+<p class="muted">आपकी स्क्रिप्ट, सेटिंग और प्रोडक्शन पैकेज इसी डिवाइस के ब्राउज़र में सेव होंगे। अपना प्रोजेक्ट खोलने के लिए फिर यहाँ आएँ।</p>
+<label>सेव किए गए प्रोजेक्ट</label>
+<select id="savedProjectSelect" class="search"><option value="">प्रोजेक्ट चुनें</option></select>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
-<button type="button" onclick="saveStudioProject()" style="padding:11px 14px;border:0;border-radius:9px;background:#18865c;color:white">💾 Save Now</button>
-<button type="button" onclick="loadStudioProject()" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Load</button>
-<button type="button" onclick="deleteStudioProject()" style="padding:11px 14px;border:1px solid #8b5360;border-radius:9px;background:#38202b;color:white">Delete</button>
+<button type="button" onclick="saveStudioProject()" style="padding:11px 14px;border:0;border-radius:9px;background:#18865c;color:white">💾 अभी सेव करें</button>
+<button type="button" onclick="loadStudioProject()" style="padding:11px 14px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">खोलें</button>
+<button type="button" onclick="deleteStudioProject()" style="padding:11px 14px;border:1px solid #8b5360;border-radius:9px;background:#38202b;color:white">हटाएँ</button>
 </div>
 <div id="saveProjectStatus" class="muted" style="margin-top:10px;font-size:13px"></div>
 </div>
 <div id="msStatus" class="muted" style="margin:12px 0"></div>
-<label>Complete Production Pack — Everything in One Place</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैकेज यहाँ दिखाई देगा..." readonly></textarea>
+<label>पूरा प्रोडक्शन पैकेज — सब कुछ एक जगह</label><textarea id="msOutput" class="search" rows="18" placeholder="आपका पूरा प्रोडक्शन पैकेज यहाँ दिखाई देगा..." readonly></textarea>
 <button type="button" onclick="copyOut('msOutput')" style="padding:13px;border:0;border-radius:9px;background:#18865c;color:white;font-weight:700;width:100%">📋 पूरा पैकेज कॉपी करें</button>
-<button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ TXT डाउनलोड करें File</button>
+<button type="button" onclick="downloadMasterPack()" style="padding:12px;margin-top:8px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white;width:100%">⬇️ TXT फाइल डाउनलोड करें</button>
 <p class="muted" style="font-size:12px">Note: This is a free generator that does not use an API. This organizes the text you provide into a structured package. Connecting an AI service will be required for live story and scene understanding.</p>
 </section>
 
 <section style="margin-top:30px">
-<h2>📢 Social Media SEO Tools</h2>
+<h2>📢 सोशल मीडिया SEO टूल्स</h2>
 <p class="muted">Enter a video topic to create copy-ready titles, descriptions, tags, and captions. These templates run in your browser and do not require an API.</p>
 <div class="card" style="margin-bottom:14px">
-<h3>▶️ YouTube SEO Package Generator</h3>
+<h3>▶️ YouTube SEO पैकेज बनाएँ</h3>
 <label>वीडियो का विषय</label>
 <input class="search" id="ytTopic" placeholder="Example: history of the 1857 uprising">
-<label>Video भाषा</label>
-<select class="search" id="ytLang"><option>Hindi</option><option>Bhojpuri</option><option>Urdu</option><option>अंग्रेज़ी</option></select>
-<button type="button" onclick="makeYTSEO()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate YouTube SEO Package</button>
+<label>वीडियो की भाषा</label>
+<select class="search" id="ytLang"><option>हिंदी</option><option>भोजपुरी</option><option>उर्दू</option><option>अंग्रेज़ी</option></select>
+<button type="button" onclick="makeYTSEO()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">YouTube SEO पैकेज बनाएँ</button>
 <textarea id="ytOut" class="search" rows="12" placeholder="Titles, descriptions, hashtags, and tags will appear here" readonly></textarea>
-<button type="button" onclick="copyOut('ytOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें Complete Package</button>
+<button type="button" onclick="copyOut('ytOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">पूरा पैकेज कॉपी करें</button>
 </div>
 <div class="card">
-<h3>📘 Facebook Caption and Hashtag Generator</h3>
-<label>Post or वीडियो का विषय</label>
+<h3>📘 Facebook कैप्शन और हैशटैग बनाएँ</h3>
+<label>पोस्ट या वीडियो का विषय</label>
 <input class="search" id="fbTopic" placeholder="Example: a new qawwali, devotional song, or mystery story">
-<label>Post Style</label>
-<select class="search" id="fbTone"><option>Emotional and Heartfelt</option><option>Informative</option><option>भक्ति और आध्यात्मिक</option><option>Exciting and Mysterious</option></select>
-<button type="button" onclick="makeFBPost()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Facebook Caption</button>
+<label>पोस्ट का अंदाज</label>
+<select class="search" id="fbTone"><option>भावुक और दिल को छूने वाला</option><option>जानकारीपूर्ण</option><option>भक्ति और आध्यात्मिक</option><option>रोमांचक और रहस्यमय</option></select>
+<button type="button" onclick="makeFBPost()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Facebook कैप्शन बनाएँ</button>
 <textarea id="fbOut" class="search" rows="8" placeholder="Caption and hashtags will appear here" readonly></textarea>
 <button type="button" onclick="copyOut('fbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">कॉपी करें</button>
 </div>
 </section>
 
 <section class="card" style="margin-top:28px">
-<h2>🧰 Free Workflow: From Video Creation to Editing</h2>
-<p class="muted">Free and free-tier tools for each stage. Open the links and use your prepared production package. Free limits and licences may change.</p>
+<h2>🧰 मुफ्त वर्कफ्लो: वीडियो बनाने से एडिटिंग तक</h2>
+<p class="muted">हर चरण के लिए मुफ्त या मुफ्त प्लान वाले टूल। लिंक खोलें और अपना तैयार प्रोडक्शन पैकेज इस्तेमाल करें। मुफ्त सीमा और लाइसेंस बदल सकते हैं।</p>
 <div class="grid">
-<article class="card"><h3>1. Script and Research</h3><p>Review the story, facts, language, and narration.</p><a href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT ↗</a><br><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Open Perplexity ↗</a></article>
-<article class="card"><h3>2. Images and References</h3><p>Create character, location, and thumbnail references.</p><a href="https://gemini.google.com" target="_blank" rel="noopener">Open Gemini ↗</a><br><a href="https://www.canva.com" target="_blank" rel="noopener">Open Canva ↗</a></article>
-<article class="card"><h3>3. AI Video Clips</h3><p>Use a prepared video prompt for each clip.</p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Open Google Flow ↗</a><br><a href="https://pixverse.ai" target="_blank" rel="noopener">Open PixVerse ↗</a></article>
-<article class="card"><h3>4. Voiceover</h3><p>Record narration or use an available free text-to-speech tool.</p><a href="https://ttsmaker.com" target="_blank" rel="noopener">Open TTSMaker ↗</a><br><a href="https://www.audacityteam.org" target="_blank" rel="noopener">Open Audacity ↗</a></article>
-<article class="card"><h3>5. Video Editing</h3><p>Join clips and refine cuts, color, audio, and subtitles.</p><a href="https://www.capcut.com" target="_blank" rel="noopener">Open CapCut ↗</a><br><a href="https://shotcut.org" target="_blank" rel="noopener">Open Shotcut ↗</a></article>
-<article class="card"><h3>6. Thumbnail and Upload</h3><p>Prepare the thumbnail, title, description, and publish the video.</p><a href="https://www.canva.com" target="_blank" rel="noopener">Open Canva ↗</a><br><a href="https://studio.youtube.com" target="_blank" rel="noopener">Open YouTube Studio ↗</a></article>
+<article class="card"><h3>1. स्क्रिप्ट और रिसर्च</h3><p>कहानी, तथ्य, भाषा और नैरेशन की जाँच करें।</p><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT खोलें ↗</a><br><a href="https://www.perplexity.ai" target="_blank" rel="noopener">Perplexity खोलें ↗</a></article>
+<article class="card"><h3>2. इमेज और रेफरेंस</h3><p>किरदार, जगह और थंबनेल के रेफरेंस बनाएँ।</p><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini खोलें ↗</a><br><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a></article>
+<article class="card"><h3>3. AI वीडियो क्लिप</h3><p>हर क्लिप के लिए तैयार वीडियो प्रॉम्प्ट इस्तेमाल करें।</p><a href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener">Google Flow खोलें ↗</a><br><a href="https://pixverse.ai" target="_blank" rel="noopener">PixVerse खोलें ↗</a></article>
+<article class="card"><h3>4. वॉइसओवर</h3><p>अपना नैरेशन रिकॉर्ड करें या उपलब्ध मुफ्त टेक्स्ट-टू-स्पीच टूल इस्तेमाल करें।</p><a href="https://ttsmaker.com" target="_blank" rel="noopener">TTSMaker खोलें ↗</a><br><a href="https://www.audacityteam.org" target="_blank" rel="noopener">Audacity खोलें ↗</a></article>
+<article class="card"><h3>5. वीडियो एडिटिंग</h3><p>क्लिप जोड़ें और कट, रंग, ऑडियो तथा सबटाइटल ठीक करें।</p><a href="https://www.capcut.com" target="_blank" rel="noopener">CapCut खोलें ↗</a><br><a href="https://shotcut.org" target="_blank" rel="noopener">Shotcut खोलें ↗</a></article>
+<article class="card"><h3>6. थंबनेल और अपलोड</h3><p>थंबनेल, टाइटल और डिस्क्रिप्शन तैयार करके वीडियो प्रकाशित करें।</p><a href="https://www.canva.com" target="_blank" rel="noopener">Canva खोलें ↗</a><br><a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio खोलें ↗</a></article>
 </div>
 </section>
 
-<div class="note">🔒 Security: No paid API, API key, or paid service has been connected. These links open external tools; their free-use limits may change.</div>
+<div class="note">🔒 सुरक्षा: कोई पेड API, API Key या भुगतान वाली सेवा कनेक्ट नहीं की गई है। ये लिंक बाहरी टूल खोलते हैं; उनकी मुफ्त सीमा बदल सकती है।</div>
 
 <section id="learningHub" style="margin-top:30px">
-<h2>📚 Creator Learning Hub</h2><p class="muted">Practical workflows and essential checklists for creators.</p>
+<h2>📚 क्रिएटर सीखने का केंद्र</h2><p class="muted">क्रिएटर के लिए उपयोगी वर्कफ्लो और जरूरी चेकलिस्ट।</p>
 <div class="grid">
-<article class="card"><h3>🎬 Video Production Workflow</h3><p>Choose a topic, write the script, divide it into scenes, generate a prompt for each scene, and edit the clips.</p><a href="#creatorAgent">Open Creator Agent →</a></article>
-<article class="card"><h3>🖼️ Thumbnails and Images</h3><p>Use one main subject, few words, clear contrast, and a mobile-readable headline.</p><a href="#thumbTopic">Open Thumbnail Tool →</a></article>
-<article class="card"><h3>🔊 Voiceover and Audio</h3><p>Keep the voice consistent, pronunciation clear, and dialogue audible. Keep music lower than speech.</p><a href="#masterStudio">Open Production Studio →</a></article>
-<article class="card"><h3>📈 YouTube SEO</h3><p>Use an accurate title, describe the actual video, and avoid irrelevant tags.</p><a href="#ytTopic">Open YouTube SEO Tool →</a></article>
-<article class="card"><h3>📱 Shorts and Reels</h3><p>Make the topic clear in the first seconds, use a 9:16 format, and proofread captions.</p><a href="#fbTopic">Open Social Post Tool →</a></article>
-<article class="card"><h3>⚖️ कॉपी करेंright and Licensing</h3><p>Check commercial-use terms for music, footage, photos, and AI tools before publishing.</p><a href="./disclaimer.html">Read Disclaimer →</a></article>
+<article class="card"><h3>🎬 वीडियो प्रोडक्शन का तरीका</h3><p>विषय चुनें, स्क्रिप्ट लिखें, उसे सीन में बाँटें, हर सीन का प्रॉम्प्ट बनाएँ और क्लिप एडिट करें।</p><a href="#creatorAgent">क्रिएटर एजेंट खोलें →</a></article>
+<article class="card"><h3>🖼️ थंबनेल और इमेज</h3><p>एक मुख्य विषय, कम शब्द, साफ कंट्रास्ट और मोबाइल पर पढ़ा जा सकने वाला हेडलाइन रखें।</p><a href="#thumbTopic">थंबनेल टूल खोलें →</a></article>
+<article class="card"><h3>🔊 वॉइसओवर और ऑडियो</h3><p>आवाज एक जैसी रखें, उच्चारण साफ हो और संवाद सुनाई दें। म्यूजिक की आवाज बोलने से कम रखें।</p><a href="#masterStudio">प्रोडक्शन स्टूडियो खोलें →</a></article>
+<article class="card"><h3>📈 YouTube SEO</h3><p>सही टाइटल लिखें, वीडियो का असली विवरण दें और गैर-जरूरी टैग न लगाएँ।</p><a href="#ytTopic">YouTube SEO टूल खोलें →</a></article>
+<article class="card"><h3>📱 Shorts और Reels</h3><p>शुरुआती सेकंड में विषय साफ करें, 9:16 फॉर्मेट रखें और कैप्शन की जाँच करें।</p><a href="#fbTopic">सोशल पोस्ट टूल खोलें →</a></article>
+<article class="card"><h3>⚖️ कॉपीराइट और लाइसेंस</h3><p>प्रकाशित करने से पहले म्यूजिक, फुटेज, फोटो और AI टूल के व्यावसायिक इस्तेमाल की शर्तें जाँचें।</p><a href="./disclaimer.html">अस्वीकरण पढ़ें →</a></article>
 </div>
 </section>
-<section class="card" id="faq" style="margin-top:28px"><h2>❓ Frequently Asked Questions</h2>
-<details><summary>Are all tools on this website free?</summary><p class="muted">The website's built-in text generators are free. Free limits, credits, and payment terms for external AI services vary and may change.</p></details>
-<details><summary>Does this website generate video or audio itself?</summary><p class="muted">Not yet. It prepares prompts, script briefs, and production plans. Actual video and audio must be generated in the relevant service.</p></details>
-<details><summary>Where are my saved projects stored?</summary><p class="muted">Projects saved in Master Studio remain in this browser's local storage on this device. They may be deleted if browser data is cleared.</p></details>
-<details><summary>Is my content sent to a server?</summary><p class="muted">These local generators do not connect to an AI API. When you open an external tool, its own privacy policy applies.</p></details>
-<details><summary>Can I start earning from this website?</summary><p class="muted">This is currently a creator tools dashboard. Ads, affiliate links, digital products, and services require separate approvals, suitable hosting, payment setup, and compliance with applicable rules.</p></details>
-<details><summary>How can I report a problem?</summary><p class="muted">Email: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
+<section class="card" id="faq" style="margin-top:28px"><h2>❓ अक्सर पूछे जाने वाले सवाल</h2>
+<details><summary>क्या इस वेबसाइट के सभी टूल मुफ्त हैं?</summary><p class="muted">वेबसाइट के अंदर के टेक्स्ट टूल मुफ्त हैं। बाहरी AI सेवाओं की मुफ्त सीमा, क्रेडिट और भुगतान की शर्तें अलग-अलग हैं और बदल सकती हैं।</p></details>
+<details><summary>क्या यह वेबसाइट खुद वीडियो या ऑडियो बनाती है?</summary><p class="muted">अभी नहीं। यह प्रॉम्प्ट, स्क्रिप्ट ब्रीफ और प्रोडक्शन प्लान तैयार करती है। असली वीडियो और ऑडियो संबंधित सेवा में बनाना होगा।</p></details>
+<details><summary>मेरे सेव किए प्रोजेक्ट कहाँ रखे जाते हैं?</summary><p class="muted">मास्टर स्टूडियो में सेव प्रोजेक्ट इसी डिवाइस के ब्राउज़र में रहते हैं। ब्राउज़र डेटा साफ करने पर वे मिट सकते हैं।</p></details>
+<details><summary>क्या मेरा कंटेंट सर्वर पर भेजा जाता है?</summary><p class="muted">ये लोकल टूल किसी AI API से नहीं जुड़ते। बाहरी टूल खोलने पर उसकी अपनी गोपनीयता नीति लागू होती है।</p></details>
+<details><summary>क्या मैं इस वेबसाइट से कमाई शुरू कर सकता हूँ?</summary><p class="muted">This is currently a creator tools dashboard. Ads, affiliate links, digital products, and services require separate approvals, suitable hosting, payment setup, and compliance with applicable rules.</p></details>
+<details><summary>मैं समस्या की जानकारी कैसे दूँ?</summary><p class="muted">ईमेल: <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></p></details>
 </section>
-<footer>© 2026 Shahid AI Creator Studio · Early Access<nav aria-label="Important Pages" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">About</a><a href="./guides.html" style="color:#b7c2ff">Creator Guides</a><a href="./contact.html" style="color:#b7c2ff">Contact</a><a href="./privacy.html" style="color:#b7c2ff">Privacy Policy</a><a href="./terms.html" style="color:#b7c2ff">Terms of Use</a><a href="./disclaimer.html" style="color:#b7c2ff">Disclaimer</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">Affiliate Disclosure</a></nav></footer>
+<footer>© 2026 Shahid AI Creator Studio · शुरुआती संस्करण<nav aria-label="Important Pages" style="display:flex;flex-wrap:wrap;gap:12px;margin:14px 0;font-size:13px"><a href="./about.html" style="color:#b7c2ff">परिचय</a><a href="./guides.html" style="color:#b7c2ff">क्रिएटर गाइड</a><a href="./contact.html" style="color:#b7c2ff">Contact</a><a href="./privacy.html" style="color:#b7c2ff">गोपनीयता नीति</a><a href="./terms.html" style="color:#b7c2ff">इस्तेमाल की शर्तें</a><a href="./disclaimer.html" style="color:#b7c2ff">Disclaimer</a><a href="./affiliate-disclosure.html" style="color:#b7c2ff">एफिलिएट जानकारी</a></nav></footer>
 </main>
 <script>
 const data=[
@@ -260,7 +260,7 @@ const data=[
 ['Pexels','फ्री मीडिया','फ्री स्टॉक फोटो और वीडियो','https://www.pexels.com','लाइसेंस शर्तें जाँचें'],
 ['YouTube Studio','यूट्यूब','वीडियो अपलोड, एनालिटिक्स और चैनल मैनेजमेंट','https://studio.youtube.com','मुफ्त'],
 ['YouTube Audio Library','ऑडियो','वीडियो के लिए संगीत और साउंड इफेक्ट','https://www.youtube.com/audiolibrary','उपयोग से पहले लाइसेंस शर्तें जाँचें'],
-['Speechma Hindi TTS','वॉइस','Hindi में पुरुष और महिला AI आवाज़; MP3 डाउनलोड','https://speechma.com/hindi-text-to-speech','फ्री; प्रति कन्वर्ज़न सीमा लागू'],
+['Speechma हिंदी TTS','वॉइस','हिंदी में पुरुष और महिला AI आवाज़; MP3 डाउनलोड','https://speechma.com/hindi-text-to-speech','फ्री; प्रति कन्वर्ज़न सीमा लागू'],
 ['Speechma Voice Library','वॉइस','अलग-अलग भाषाओं और स्टाइल की AI आवाज़ें सुनें','https://speechma.com/voices','फ्री; उपलब्धता/सीमा बदल सकती है'],
 ['TTSMaker','वॉइस','टेक्स्ट को AI आवाज़ में बदलें','https://ttsmaker.com','फ्री उपयोग सीमा लागू'],
 ['ElevenLabs','वॉइस','AI नैरेशन और वॉइस जनरेशन','https://elevenlabs.io','फ्री प्लान सीमित'],
@@ -330,7 +330,7 @@ function makeBulkPrompts(){
  document.getElementById('bulkStatus').textContent='तैयार: '+parts.length+' वीडियो प्रॉम्प्ट × '+seconds+' सेकंड = कुल '+(parts.length*Number(seconds))+' सेकंड ('+(parts.length*Number(seconds)/60).toFixed(1)+' मिनट) वीडियो सामग्री।';
 }
 
-function makeThumb(){const t=document.getElementById('thumbTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}document.getElementById('thumbOut').value='Create a professional 16:9 YouTube thumbnail about "'+t+'". Style: '+document.getElementById('thumbStyle').value+'. Strong central subject, dramatic cinematic lighting, clear visual storytelling, rich contrast, sharp details, premium composition, readable Hindi title space, no watermark, no logos.'}
+function makeThumb(){const t=document.getElementById('thumbTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}document.getElementById('thumbOut').value='Create a professional 16:9 — YouTube thumbnail about "'+t+'". Style: '+document.getElementById('thumbStyle').value+'. Strong central subject, dramatic cinematic lighting, clear visual storytelling, rich contrast, sharp details, premium composition, readable हिंदी title space, no watermark, no logos.'}
 function makeVideo(){const s=document.getElementById('videoScene').value.trim();if(!s){alert('पहले सीन का विवरण लिखें।');return}document.getElementById('videoOut').value='Create a 10-second cinematic video. Scene: '+s+'. Mood: '+document.getElementById('videoMood').value+'. Keep character appearance, clothing, location and object positions consistent throughout. Natural realistic movement, detailed environment, smooth camera motion, believable lighting, no sudden scene changes, no subtitles, no watermark.'}
 function makeScript(){const t=document.getElementById('scriptTopic').value.trim();if(!t){alert('पहले वीडियो का विषय लिखें।');return}const style=document.getElementById('scriptStyle').value;document.getElementById('scriptOut').value='शीर्षक: '+t+'\\n\\nनमस्कार दोस्तों। आज मैं आपको '+t+' के बारे में बताने जा रहा हूँ। इस विषय की कहानी/जानकारी को हम आसान भाषा में, एक-एक पहलू समझते हुए जानेंगे।\\n\\nशुरुआत करते हैं उस सवाल से जो इस पूरे विषय को खास बनाता है: '+t+' के पीछे की असली बात क्या है?\\n\\nशैली: '+style+'\\n\\nनोट: यह शुरुआती ड्राफ्ट है। तथ्यों और घटनाओं को प्रकाशित करने से पहले जाँच लें।'}
 async function copyOut(id){const el=document.getElementById(id);if(!el||!el.value){alert('पहले प्रॉम्प्ट बनाएँ।');return}try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(el.value)}else{el.focus();el.select();const ok=document.execCommand('copy');if(!ok)throw new Error('copy failed')}alert('कॉपी हो गया। अब इसे अपने AI टूल में पेस्ट कर सकते हैं।')}catch(e){el.focus();el.select();alert('ऑटो कॉपी नहीं हो पाया। टेक्स्ट चुन लिया गया है; कॉपी करें दबाएँ।')}}
@@ -341,8 +341,8 @@ function makeYTSEO(){
  if(!t){alert('पहले वीडियो का विषय लिखें।');return}
  const lang=document.getElementById('ytLang').value;
  const clean=t.replace(/[<>]/g,'').trim();
- const tags=[clean,clean+' '+lang,clean+' explained',clean+' full video',clean+' history',clean+' facts','Hindi documentary','Sahi Music World'].join(', ');
- document.getElementById('ytOut').value='TITLE IDEAS\\n1. '+clean+' | पूरी जानकारी '+lang+' में\\n2. '+clean+': जानिए इसके पीछे की कहानी\\n3. '+clean+' के बारे में ये बातें जरूर जानें\\n\\nDESCRIPTION\\nआज के इस वीडियो में हम '+clean+' के बारे में आसान भाषा में जानेंगे। वीडियो पसंद आए तो Like करें, अपनी राय Comment में लिखें और ऐसे ही वीडियो के लिए Channel Subscribe करें।\\n\\nवीडियो से जुड़ी जानकारी और तथ्यों को प्रकाशित करने से पहले स्वयं जाँच लें।\\n\\nHASHTAGS\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #HindiVideo #SahiMusicWorld #HindiContent\\n\\nTAGS\\n'+tags;
+ const tags=[clean,clean+' '+lang,clean+' explained',clean+' full video',clean+' history',clean+' facts','हिंदी documentary','Sahi Music World'].join(', ');
+ document.getElementById('ytOut').value='TITLE IDEAS\\n1. '+clean+' | पूरी जानकारी '+lang+' में\\n2. '+clean+': जानिए इसके पीछे की कहानी\\n3. '+clean+' के बारे में ये बातें जरूर जानें\\n\\nDESCRIPTION\\nआज के इस वीडियो में हम '+clean+' के बारे में आसान भाषा में जानेंगे। वीडियो पसंद आए तो Like करें, अपनी राय Comment में लिखें और ऐसे ही वीडियो के लिए Channel Subscribe करें।\\n\\nवीडियो से जुड़ी जानकारी और तथ्यों को प्रकाशित करने से पहले स्वयं जाँच लें।\\n\\nHASHTAGS\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #हिंदीVideo #SahiMusicWorld #हिंदीContent\\n\\nTAGS\\n'+tags;
 }
 function makeFBPost(){
  const t=document.getElementById('fbTopic').value.trim();
@@ -350,10 +350,10 @@ function makeFBPost(){
  const tone=document.getElementById('fbTone').value;
  const clean=t.replace(/[<>]/g,'').trim();
  let opening='कुछ बातें सीधे दिल को छू जाती हैं।';
- if(tone==='Informative') opening='आज आपके लिए '+clean+' से जुड़ी कुछ खास जानकारी लेकर आए हैं।';
+ if(tone==='जानकारीपूर्ण') opening='आज आपके लिए '+clean+' से जुड़ी कुछ खास जानकारी लेकर आए हैं।';
  if(tone==='भक्ति और आध्यात्मिक') opening='अच्छे विचार और सच्ची भक्ति मन को सुकून देते हैं।';
- if(tone==='Exciting and Mysterious') opening='इस कहानी/विषय में एक ऐसा पहलू है जो आपको सोचने पर मजबूर करेगा।';
- document.getElementById('fbOut').value=opening+'\\n\\n'+clean+'\\n\\nआपको यह पोस्ट कैसी लगी? अपनी राय कमेंट में जरूर बताइए और पसंद आए तो दोस्तों के साथ शेयर करें।\\n\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #HindiContent #FacebookReels #SahiMusicWorld';
+ if(tone==='रोमांचक और रहस्यमय') opening='इस कहानी/विषय में एक ऐसा पहलू है जो आपको सोचने पर मजबूर करेगा।';
+ document.getElementById('fbOut').value=opening+'\\n\\n'+clean+'\\n\\nआपको यह पोस्ट कैसी लगी? अपनी राय कमेंट में जरूर बताइए और पसंद आए तो दोस्तों के साथ शेयर करें।\\n\\n#'+clean.replace(/[^\\p{L}\\p{N}]/gu,'')+' #हिंदीContent #FacebookReels #SahiMusicWorld';
 }
 
 
@@ -382,7 +382,7 @@ function makeMasterPack(){
  const imagePrompts=chunks.map((c,i)=>'IMAGE KEYFRAME '+(i+1)+': Create a high-detail reference frame for this exact scene: '+c+'. Style: '+style+'. Format: '+format+'. Match the project character and location bible exactly. No text, no logo, no watermark.');
  const voiceoverPlan=chunks.map((chunk,i)=>'VOICEOVER '+(i+1)+' ('+seconds+' sec approx.)\n'+chunk).join('\n\n');
  const editTimeline=chunks.map((chunk,i)=>'TIMELINE '+(i+1)+' | '+(i*seconds)+'s–'+((i+1)*seconds)+'s\nVisual: Clip '+(i+1)+'\nNarration: '+chunk.slice(0,220)+'\nEdit notes: trim dead air, match color and exposure, use a clean cut or motivated transition, keep dialogue louder than music, add captions only after checking spelling.').join('\n\n');
- const publishPack='YOUTUBE / SOCIAL PUBLISHING PACK\nTitle template: '+name+' | '+genre+' | पूरी कहानी Hindi में\nDescription template: इस वीडियो में '+name+' की कहानी/जानकारी प्रस्तुत की गई है। वीडियो पसंद आए तो Like, Comment और Subscribe करें।\\n\\nChapters: वीडियो एडिट होने के बाद वास्तविक टाइमस्टैम्प भरें।\\nHashtags: #HindiVideo #'+genre.replace(/[^A-Za-z0-9]/g,'')+' #SahiMusicWorld\\nThumbnail brief: One clear focal subject, strong contrast, readable short Hindi headline, match the video mood, avoid clutter.\\nUpload checklist: title proofread; description checked; thumbnail uploaded; captions reviewed; audience setting checked; copyright/licence of music and footage verified; end screen/cards added where suitable.';
+ const publishPack='YOUTUBE / SOCIAL PUBLISHING PACK\nTitle template: '+name+' | '+genre+' | पूरी कहानी हिंदी में\nDescription template: इस वीडियो में '+name+' की कहानी/जानकारी प्रस्तुत की गई है। वीडियो पसंद आए तो Like, Comment और Subscribe करें।\\n\\nChapters: वीडियो एडिट होने के बाद वास्तविक टाइमस्टैम्प भरें।\\nHashtags: #हिंदीVideo #'+genre.replace(/[^A-Za-z0-9]/g,'')+' #SahiMusicWorld\\nThumbnail brief: One clear focal subject, strong contrast, readable short हिंदी headline, match the video mood, avoid clutter.\\nUpload checklist: title proofread; description checked; thumbnail uploaded; captions reviewed; audience setting checked; copyright/licence of music and footage verified; end screen/cards added where suitable.';
  const productionChecklist='MASTER PRODUCTION CHECKLIST\n[ ] Script reviewed and factual claims checked\n[ ] Character reference images prepared\n[ ] Location / background references prepared\n[ ] Scene prompts reviewed in story order\n[ ] Generate each clip and name files 001, 002, 003...\n[ ] Generate / select voiceover and keep one consistent voice\n[ ] Collect licensed music and sound effects\n[ ] Edit clips in order; remove gaps and continuity errors\n[ ] Balance dialogue, ambience and music\n[ ] Add captions and verify every line\n[ ] Export in '+format+'; watch the full export once\n[ ] Create thumbnail; fill title, description and tags\n[ ] Verify all assets have permission / suitable licence before publishing';
  const packageText='SHAHID AI CREATOR STUDIO — COMPLETE PRODUCTION PACK\n\n'+bible+'\n\n'+'='.repeat(45)+'\nVIDEO CLIP PROMPTS\n'+'='.repeat(45)+'\n\n'+clips.join('\n\n'+'-'.repeat(35)+'\n\n')+'\n\n'+'='.repeat(45)+'\nIMAGE / KEYFRAME PROMPTS\n'+'='.repeat(45)+'\n\n'+imagePrompts.join('\n\n')+'\n\n'+'='.repeat(45)+'\nVOICEOVER SCRIPT BREAKDOWN\n'+'='.repeat(45)+'\n\n'+voiceoverPlan+'\n\n'+'='.repeat(45)+'\nEDITING TIMELINE\n'+'='.repeat(45)+'\n\n'+editTimeline+'\n\n'+'='.repeat(45)+'\nPUBLISHING PACK\n'+'='.repeat(45)+'\n\n'+publishPack+'\n\n'+'='.repeat(45)+'\nFINAL CHECKLIST\n'+'='.repeat(45)+'\n\n'+productionChecklist+'\n\n'+'='.repeat(45)+'\nPRODUCTION NOTES\n'+'='.repeat(45)+'\nEstimated script duration: about '+roughMinutes+' minute(s) at 130 words per minute.\nApproximate generated clip runtime: '+(count*seconds)+' seconds ('+(count*seconds/60).toFixed(1)+' minutes).\nVoice direction: '+voice+'. Keep narrator tone, pace and pronunciation consistent across all clips.\nSound direction: '+sound+'. Add ambience under dialogue; keep speech clear and avoid overpowering music.\nEditing: arrange clips in script order, trim pauses, use consistent color grading, add captions after generation if needed, and check continuity between every cut.\n\nIMPORTANT: This free local generator organizes your supplied text into a production pack; it does not generate actual video/audio or understand the story like a live AI model. Clip count is divided evenly by word count; review scene boundaries before production.';
  document.getElementById('msOutput').value=packageText;
@@ -394,7 +394,7 @@ const studioStorageKey='shahidCreatorStudioProjectsV1';
 function readStudioProjects(){try{return JSON.parse(localStorage.getItem(studioStorageKey)||'{}')}catch(e){return {}}}
 function refreshStudioProjectList(selected=''){
  const select=document.getElementById('savedProjectSelect'); if(!select)return;
- const projects=readStudioProjects(); select.innerHTML='<option value="">Select Project</option>';
+ const projects=readStudioProjects(); select.innerHTML='<option value="">प्रोजेक्ट चुनें</option>';
  Object.keys(projects).sort().forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=projects[k].name||k;select.appendChild(o)});
  if(selected)select.value=selected;
 }
@@ -408,13 +408,13 @@ function saveStudioProject(){
 }
 function loadStudioProject(){
  const key=document.getElementById('savedProjectSelect').value;const projects=readStudioProjects();
- if(!key||!projects[key]){document.getElementById('saveProjectStatus').textContent='पहले सेव किया हुआ Select Project।';return}
+ if(!key||!projects[key]){document.getElementById('saveProjectStatus').textContent='पहले सेव किया हुआ प्रोजेक्ट चुनें।';return}
  studioFieldIds.forEach(id=>{const el=document.getElementById(id);if(el&&projects[key].fields[id]!==undefined)el.value=projects[key].fields[id]});
  document.getElementById('saveProjectStatus').textContent='लोड हो गया: '+projects[key].name+' — अब काम आगे बढ़ा सकते हैं।';
 }
 function deleteStudioProject(){
- const key=document.getElementById('savedProjectSelect').value;if(!key){document.getElementById('saveProjectStatus').textContent='Delete करने के लिए Select Project।';return}
- const projects=readStudioProjects();delete projects[key];localStorage.setItem(studioStorageKey,JSON.stringify(projects));refreshStudioProjectList();document.getElementById('saveProjectStatus').textContent='चुना हुआ प्रोजेक्ट Delete हो गया।';
+ const key=document.getElementById('savedProjectSelect').value;if(!key){document.getElementById('saveProjectStatus').textContent='हटाएँ करने के लिए प्रोजेक्ट चुनें।';return}
+ const projects=readStudioProjects();delete projects[key];localStorage.setItem(studioStorageKey,JSON.stringify(projects));refreshStudioProjectList();document.getElementById('saveProjectStatus').textContent='चुना हुआ प्रोजेक्ट हटाएँ हो गया।';
 }
 function downloadMasterPack(){
  const value=document.getElementById('msOutput').value;if(!value){alert('पहले प्रोडक्शन पैक तैयार करें।');return}
@@ -429,9 +429,9 @@ function buildCreatorAgent(){
  const project=val('agentProject'),platform=val('agentप्लेटफॉर्म'),language=val('agentभाषा'),duration=val('agentDuration'),clip=val('agentClip'),style=val('agentStyle'),cast=val('agentCast')||'दिए गए विषय के अनुसार सीमित और स्पष्ट किरदार रखें; अनावश्यक किरदार न जोड़ें।',place=val('agentLocation')||'कहानी के अनुसार उपयुक्त और निरंतर लोकेशन रखें।',voice=val('agentVoice'),notes=val('agentNotes')||'कहानी का क्रम और मुख्य तथ्य न बदलें।';
  const clipSeconds=parseInt(clip,10)||10;const total=parseInt(duration,10)||60;const count=Math.max(1,Math.min(120,Math.ceil(total/clipSeconds)));
  const title=topic.length>65?topic.slice(0,62)+'…':topic;
- const pack='SHAHID AI CREATOR STUDIO — CREATOR AGENT PACK\n\nPROJECT BRIEF\nContent type: '+project+'\nप्लेटफॉर्म: '+platform+'\nभाषा: '+language+'\nTarget duration: '+duration+'\nClip duration: '+clip+'\nApproximate clip count: '+count+'\nVisual style: '+style+'\nTopic: '+topic+'\nCharacters / brand: '+cast+'\nLocation: '+place+'\nVoice: '+voice+'\nSpecial instructions: '+notes+'\n\nSCRIPT WRITING PROMPT\nWrite a complete, engaging '+language+' '+project+' about: '+topic+'. Target duration: '+duration+'. Start with a strong but truthful hook, organize the content into a clear beginning, middle and ending, use natural spoken language, avoid repetition and filler, and provide scene-wise narration. Do not invent facts, quotes or sources. Mark claims that need verification. Keep the tone suitable for '+platform+'.\n\nSCENE / VIDEO PROMPT TEMPLATE\nCreate clip [NUMBER] of '+count+', duration '+clip+'. Scene action: [PASTE THE EXACT ACTION FROM THE SCRIPT]. Visual style: '+style+'. Format: '+(platform.includes('Shorts')||platform==='Instagram'?'9:16 vertical':'16:9 horizontal')+'. Character continuity: '+cast+'. Location continuity: '+place+'. Camera movement must be controlled and motivated. Show one coherent action with natural motion, consistent lighting, realistic physics and a clear composition. Audio direction: '+voice+'. No unwanted text, subtitles, logos or watermarks. Special rules: '+notes+'\n\nIMAGE / THUMBNAIL PROMPT\nCreate a professional high-impact thumbnail for '+title+'. One clear focal subject, expressive but believable visual storytelling, strong contrast, clean background, cinematic lighting, readable Hindi headline area, mobile-first composition, 16:9 landscape, no watermark or fake logos.\n\nVOICEOVER DIRECTION\nUse '+voice+'. भाषा: '+language+'. Keep the same narrator identity, pronunciation, pace and recording level throughout. Speak naturally; pause at scene changes. Keep background music below the narration.\n\nEDITING PLAN\n1. Arrange clips in story order and label files 001 onward.\n2. Remove blank frames, glitches and repeated actions.\n3. Match color, exposure and audio levels across clips.\n4. Add licensed ambience and music below dialogue.\n5. Add captions and proofread every line.\n6. Watch the complete export before publishing.\n\nPUBLISHING / SEO DRAFT\nTitle idea: '+title+' | पूरी जानकारी Hindi में\nDescription: इस वीडियो में '+topic+' को '+language+' में प्रस्तुत किया गया है। पूरी जानकारी और संदर्भ वीडियो में देखें।\nHashtags: #HindiContent #'+platform.replace(/[^A-Za-z0-9]/g,'')+' #ShahidAICreatorStudio\nThumbnail checklist: one subject, short title, strong contrast, readable on mobile.\n\nPRE-PUBLISH CHECKLIST\n[ ] Script and facts verified\n[ ] Rights/licences of music, images and footage checked\n[ ] Character and location continuity reviewed\n[ ] Captions proofread\n[ ] Title and description accurate\n[ ] Thumbnail readable on phone\n[ ] Full video watched after export\n[ ] Audience and copyright settings checked\n\nIMPORTANT LIMITATION\nThis is a local template-based planning tool. It does not call a live AI model, create actual video/audio, guarantee SEO ranking or verify factual claims. Review and customize every generated section before use.';
+ const pack='SHAHID AI CREATOR STUDIO — CREATOR AGENT PACK\n\nPROJECT BRIEF\nContent type: '+project+'\nप्लेटफॉर्म: '+platform+'\nभाषा: '+language+'\nTarget duration: '+duration+'\nClip duration: '+clip+'\nApproximate clip count: '+count+'\nVisual style: '+style+'\nTopic: '+topic+'\nCharacters / brand: '+cast+'\nLocation: '+place+'\nVoice: '+voice+'\nSpecial instructions: '+notes+'\n\nSCRIPT WRITING PROMPT\nWrite a complete, engaging '+language+' '+project+' about: '+topic+'. Target duration: '+duration+'. Start with a strong but truthful hook, organize the content into a clear beginning, middle and ending, use natural spoken language, avoid repetition and filler, and provide scene-wise narration. Do not invent facts, quotes or sources. Mark claims that need verification. Keep the tone suitable for '+platform+'.\n\nSCENE / VIDEO PROMPT TEMPLATE\nCreate clip [NUMBER] of '+count+', duration '+clip+'. Scene action: [PASTE THE EXACT ACTION FROM THE SCRIPT]. Visual style: '+style+'. Format: '+(platform.includes('Shorts')||platform==='Instagram'?'9:16 vertical':'16:9 horizontal')+'. Character continuity: '+cast+'. Location continuity: '+place+'. Camera movement must be controlled and motivated. Show one coherent action with natural motion, consistent lighting, realistic physics and a clear composition. Audio direction: '+voice+'. No unwanted text, subtitles, logos or watermarks. Special rules: '+notes+'\n\nIMAGE / THUMBNAIL PROMPT\nCreate a professional high-impact thumbnail for '+title+'. One clear focal subject, expressive but believable visual storytelling, strong contrast, clean background, cinematic lighting, readable हिंदी headline area, mobile-first composition, 16:9 landscape, no watermark or fake logos.\n\nVOICEOVER DIRECTION\nUse '+voice+'. भाषा: '+language+'. Keep the same narrator identity, pronunciation, pace and recording level throughout. Speak naturally; pause at scene changes. Keep background music below the narration.\n\nEDITING PLAN\n1. Arrange clips in story order and label files 001 onward.\n2. Remove blank frames, glitches and repeated actions.\n3. Match color, exposure and audio levels across clips.\n4. Add licensed ambience and music below dialogue.\n5. Add captions and proofread every line.\n6. Watch the complete export before publishing.\n\nPUBLISHING / SEO DRAFT\nTitle idea: '+title+' | पूरी जानकारी हिंदी में\nDescription: इस वीडियो में '+topic+' को '+language+' में प्रस्तुत किया गया है। पूरी जानकारी और संदर्भ वीडियो में देखें।\nHashtags: #हिंदीContent #'+platform.replace(/[^A-Za-z0-9]/g,'')+' #ShahidAICreatorStudio\nThumbnail checklist: one subject, short title, strong contrast, readable on mobile.\n\nPRE-PUBLISH CHECKLIST\n[ ] Script and facts verified\n[ ] Rights/licences of music, images and footage checked\n[ ] Character and location continuity reviewed\n[ ] Captions proofread\n[ ] Title and description accurate\n[ ] Thumbnail readable on phone\n[ ] Full video watched after export\n[ ] Audience and copyright settings checked\n\nIMPORTANT LIMITATION\nThis is a local template-based planning tool. It does not call a live AI model, create actual video/audio, guarantee SEO ranking or verify factual claims. Review and customize every generated section before use.';
  document.getElementById('agentOutput').value=pack;
- document.getElementById('agentStatus').textContent='पैकेज तैयार: '+count+' क्लिप का अनुमान। इसे कॉपी करें या TXT डाउनLoad।';
+ document.getElementById('agentStatus').textContent='पैकेज तैयार: '+count+' क्लिप का अनुमान। इसे कॉपी करें या TXT डाउनखोलें।';
 }
 function downloadAgentPack(){
  const value=document.getElementById('agentOutput').value;if(!value){alert('पहले पूरा पैकेज बनाएं।');return}
