@@ -42,8 +42,8 @@
 <div id="studioCloudStatus" class="status" aria-live="polite"></div>
 </section>
 <section class="panel" id="sandboxRender">
-<h2>7. Free Sandbox Video Test</h2>
-<div class="notice">This creates only a simple 5-second text-card video. It does not generate AI footage. The Sandbox watermark will be visible. It uses the Sandbox key only; rendering starts only when you press the button.</div>
+<h2>7. Sandbox Video Test (Watermarked)</h2>
+<div class="notice">This creates only a simple 5-second text-card video, not AI footage. The Sandbox watermark will be visible. Provider quotas and account limits may apply. No AI assets are requested. If Shotstack asks for a paid upgrade or credits, do not proceed. Rendering starts only when you press the button.</div>
 <label for="sandboxTitle">Text to Display in Test Video</label>
 <input id="sandboxTitle" maxlength="80" value="Shahid AI Creator Studio — Test Video">
 <label for="sandboxRatio">Video Format</label>
@@ -144,6 +144,7 @@ $('studioCloudDelete').onclick=async()=>{
  try{
   if(!studioIdToken)throw new Error('Please sign in with Google first.');
   if(!studioCloudProjectId)throw new Error('Load a cloud project first.');
+  if(!window.confirm('Delete this cloud project permanently?'))return;
   await studioFetch('/api/projects/'+encodeURIComponent(studioCloudProjectId),{method:'DELETE'});
   studioCloudProjectId=null;
   studioStatus('studioCloudStatus','Cloud project deleted.');
