@@ -12,6 +12,7 @@
 <script>
 const GOOGLE_CLIENT_ID='PASTE_GOOGLE_OAUTH_CLIENT_ID_HERE';
 const API_BASE='https://shahid-ai-creator-studio-api.onrender.com';
+let currentIdToken=null;
 const statusBox=document.getElementById('status');
 function setStatus(text){statusBox.textContent=text}
 async function handleCredential(response){
@@ -20,8 +21,7 @@ async function handleCredential(response){
   const result=await fetch(API_BASE+'/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   const data=await result.json().catch(()=>({}));
   if(!result.ok)throw new Error(data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।');
-  sessionStorage.setItem('shahid_google_id_token',response.credential);
-  sessionStorage.setItem('shahid_user_email',data.user?.email||'');
+  currentIdToken=response.credential;
   setStatus('साइन इन सफल: '+(data.user?.email||'Google खाता')+'. अब आप मुख्य डैशबोर्ड इस्तेमाल कर सकते हैं।');
   document.getElementById('logout').style.display='inline-block';
  }catch(error){setStatus('लॉगिन पूरा नहीं हुआ: '+error.message+' अगर Client ID अभी configure नहीं है, तो यह सामान्य है।')}
@@ -32,6 +32,6 @@ function initGoogle(){
  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleCredential});
  google.accounts.id.renderButton(document.getElementById('googleButton'),{theme:'filled_blue',size:'large',shape:'rectangular',text:'signin_with',width:280});
 }
-document.getElementById('logout').addEventListener('click',()=>{sessionStorage.removeItem('shahid_google_id_token');sessionStorage.removeItem('shahid_user_email');setStatus('इस ब्राउज़र टैब से लॉगआउट हो गया।');document.getElementById('logout').style.display='none'});
+document.getElementById('logout').addEventListener('click',()=>{currentIdToken=null;setStatus('इस ब्राउज़र टैब से लॉगआउट हो गया।');document.getElementById('logout').style.display='none'});
 window.addEventListener('load',()=>setTimeout(initGoogle,300));
 </script></body></html>
