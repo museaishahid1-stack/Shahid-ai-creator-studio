@@ -48,6 +48,52 @@ app.get('/api/health', async (_req, res) => {
 });
 
 
+// Read-only Shotstack Sandbox key check. This endpoint never renders media or uses AI credits.
+app.get('/api/shotstack/status', async (_req, res) => {
+  const apiKey = process.env.SHOTSTACK_API_KEY;
+  if (!apiKey) {
+    return res.status(503).json({ configured: false, connected: false, environment: 'sandbox' });
+  }
+  try {
+    const response = await fetch('https://api.shotstack.io/edit/stage/models', {
+      method: 'GET',
+      headers: { 'Accept': 'application/json', 'x-api-key': apiKey.trim() },
+      signal: AbortSignal.timeout(8000)
+    });
+    if (response.ok) {
+      return res.json({
+        configured: true,
+        connected: true,
+        environment: 'sandbox',
+        rendering: 'not_tested',
+        aiGeneration: 'disabled'
+      });
+    }
+    if (response.status === 401 || response.status === 403) {
+      return res.status(502).json({
+        configured: true,
+        connected: false,
+        environment: 'sandbox',
+        error: 'sandbox_key_rejected'
+      });
+    }
+    return res.status(502).json({
+      configured: true,
+      connected: false,
+      environment: 'sandbox',
+      error: response.status === 429 ? 'provider_rate_limited' : 'provider_unavailable'
+    });
+  } catch {
+    return res.status(502).json({
+      configured: true,
+      connected: false,
+      environment: 'sandbox',
+      error: 'provider_connection_failed'
+    });
+  }
+});
+
+
 // Return the verified identity for the currently signed-in user.
 app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({ user: { id: req.user.id, email: req.user.email || null } });
