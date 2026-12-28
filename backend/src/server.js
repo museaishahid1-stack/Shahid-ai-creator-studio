@@ -96,12 +96,14 @@ app.get('/api/shotstack/status', async (_req, res) => {
 
 
 // Free-only Shotstack Sandbox render: fixed 5-second text card, no AI assets or user-supplied URLs.
+const sandboxRenderLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false });
+
 const sandboxTitleSchema = z.object({
   title: z.string().trim().min(1).max(80).default('Shahid AI Creator Studio'),
   aspectRatio: z.enum(['16:9', '9:16', '1:1']).default('16:9')
 });
 
-app.post('/api/shotstack/render-test', requireAuth, async (req, res) => {
+app.post('/api/shotstack/render-test', sandboxRenderLimiter, requireAuth, async (req, res) => {
   const apiKey = process.env.SHOTSTACK_API_KEY;
   if (!apiKey) return res.status(503).json({ error: 'sandbox_key_not_configured' });
   try {
@@ -144,6 +146,10 @@ app.post('/api/shotstack/render-test', requireAuth, async (req, res) => {
     }
     const renderId = data?.response?.id;
     if (typeof renderId !== 'string') return res.status(502).json({ error: 'invalid_provider_response' });
+    await pool.query(
+      'INSERT INTO sandbox_render_jobs (owner_id, provider_render_id, status) VALUES ($1, $2, $3)',
+      [req.user.id, renderId, 'queued']
+    );
     return res.status(202).json({
       environment: 'sandbox',
       renderId,
@@ -164,6 +170,11 @@ app.get('/api/shotstack/render-test/:id', requireAuth, async (req, res) => {
   if (!renderId.success) return res.status(400).json({ error: 'invalid_render_id' });
   if (!apiKey) return res.status(503).json({ error: 'sandbox_key_not_configured' });
   try {
+    const ownedRender = await pool.query(
+      'SELECT id FROM sandbox_render_jobs WHERE provider_render_id = $1 AND owner_id = $2',
+      [renderId.data, req.user.id]
+    );
+    if (!ownedRender.rowCount) return res.status(404).json({ error: 'render_not_found' });
     const response = await fetch(`https://api.shotstack.io/edit/stage/render/${renderId.data}?data=false`, {
       headers: { 'Accept': 'application/json', 'x-api-key': apiKey.trim() },
       signal: AbortSignal.timeout(8000)
@@ -171,6 +182,12 @@ app.get('/api/shotstack/render-test/:id', requireAuth, async (req, res) => {
     const data = await response.json().catch(() => ({}));
     if (!response.ok) return res.status(502).json({ error: 'sandbox_status_check_failed' });
     const result = data?.response || {};
+    if (typeof result.status === 'string') {
+      await pool.query(
+        'UPDATE sandbox_render_jobs SET status = $1, updated_at = now() WHERE provider_render_id = $2 AND owner_id = $3',
+        [result.status, renderId.data, req.user.id]
+      );
+    }
     return res.json({
       environment: 'sandbox',
       renderId: result.id,
