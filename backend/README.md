@@ -46,6 +46,29 @@
 - जब तक ये मान नहीं दिए जाते, private API fail-closed रहती है। Google/अन्य provider का चुनाव और उसके dashboard में app registration अलग से करना बाकी है।
 - Homemade password storage न जोड़ें; provider की official OIDC configuration ही इस्तेमाल करें।
 
+
+### Google Sign-In के लिए सटीक configuration
+Google Cloud Console में एक OAuth Client ID (Web application) बनाना होगा। यह account-owner consent वाला कदम है; ChatGPT आपके Google Cloud account में credentials नहीं बना सकता।
+
+**Authorized JavaScript origin**
+`https://museaishahid1-stack.github.io`
+
+**Authorized redirect URI**
+Google Identity Services के इस प्रारंभिक credential-button flow में redirect URI की जरूरत नहीं है; JavaScript origin ही authorize करें।
+
+**Frontend**
+`login.html` में `GOOGLE_CLIENT_ID` की placeholder value को Google से मिले Client ID से बदलें। Client ID सार्वजनिक identifier है; Client Secret को इस static frontend में कभी न डालें।
+
+**Render Environment में ये मान जोड़ें**
+- `AUTH_MODE=oidc`
+- `OIDC_ISSUER=https://accounts.google.com`
+- `OIDC_AUDIENCE=<Google OAuth Web Client ID>`
+- `OIDC_JWKS_URL=https://www.googleapis.com/oauth2/v3/certs`
+- `OIDC_PROVIDER=google`
+- `FRONTEND_ORIGIN=https://museaishahid1-stack.github.io`
+
+Client ID को `OIDC_AUDIENCE` में भी वही exact value रखें। सभी variables save करने के बाद Render redeploy करे। फिर `/api/health` में `auth: oidc_ready` जाँचें और login page से test करें। यदि Google OAuth consent screen Testing mode में है, तो जिस Google account से test करेंगे उसे Test users में जोड़ना होगा। कभी भी Client Secret, access token या ID token किसी chat या GitHub commit में paste न करें।
+
 ## Video generation — अभी बंद
 किसी provider की API key अभी configure नहीं है। Provider adapter, webhook signature verification, job worker, retries, timeout, moderation, user consent और per-user spending limits जोड़ने के बाद ही paid generation सक्षम करें। Provider charges हो सकते हैं; user की स्पष्ट अनुमति के बिना कोई paid call न करें।
 
