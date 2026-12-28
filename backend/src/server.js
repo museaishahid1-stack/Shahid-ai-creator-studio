@@ -7,7 +7,7 @@ import { z } from 'zod';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { pool, databaseConfigured } from './store.js';
-import { authStatus, requireAuth } from './auth.js';
+import { authStatus, authChecks, requireAuth } from './auth.js';
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
@@ -43,6 +43,7 @@ app.get('/api/health', async (_req, res) => {
     database: db,
     schema: schemaStatus,
     auth: authStatus,
+    authChecks,
     videoGeneration: 'disabled_provider_not_configured'
   });
 });
