@@ -1,6 +1,6 @@
 # Shahid AI Creator Studio
 
-A mobile-friendly creator workspace for planning AI videos and organizing creator workflows.
+A mobile-friendly Hindi creator workspace for planning AI videos and organizing creator workflows.
 
 ## Open the studio
 
@@ -14,7 +14,7 @@ A mobile-friendly creator workspace for planning AI videos and organizing creato
 - Browser-based prompt, script-brief, thumbnail, and social-post templates.
 - Video project settings, scene cards, prompt packages, local save/load, and TXT/JSON export.
 - Local reference image/video preview; selected media is not uploaded by the preview feature.
-- Google OIDC authentication and owner-scoped cloud project APIs, when the Render API and database are healthy.
+- Google OIDC लॉगिन और निजी क्लाउड प्रोजेक्ट API का कोड मौजूद है; इन सुविधाओं का उपयोग तभी करें जब लाइव सर्वर पर पहचान-जाँच और डेटाबेस दोनों सफलतापूर्वक काम कर रहे हों।
 - Optional five-second Shotstack Sandbox text-card test render. It is watermarked, may be subject to provider quotas, and does not create AI footage.
 
 ## Important: what is not enabled
