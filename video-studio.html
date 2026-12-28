@@ -9,6 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1220;--panel:#121f33;--line:#2b3b56;--muted:#a9b7cc;--accent:#7565e8;--green:#16865c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf2ff;font:15px/1.65 system-ui,'Noto Sans Devanagari',sans-serif}.wrap{max-width:1080px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 16px}.brand{font-weight:800}.muted{color:var(--muted)}a{color:#c2c8ff}.hero{padding:24px;margin:22px 0;border:1px solid #5147a7;border-radius:18px;background:linear-gradient(125deg,#1a3154,#25204d)}h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:6px 0 12px}.tag{color:#c5bfff;font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:16px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{min-width:0}label{display:block;font-weight:650;margin:9px 0 5px}input,select,textarea{width:100%;max-width:100%;padding:12px;border:1px solid #3b4b66;border-radius:10px;background:#0d192b;color:#f3f6ff;font:inherit}textarea{resize:vertical}button,.btn{border:0;border-radius:10px;padding:12px 15px;background:var(--accent);color:white;font-weight:750;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#1b2b43;border:1px solid #50617d}button.green{background:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.preview{min-height:160px;border:1px dashed #52617b;border-radius:12px;display:grid;place-items:center;overflow:hidden;background:#0b1728;padding:10px}.preview img,.preview video{max-width:100%;max-height:360px;object-fit:contain}.scene{border:1px solid #334762;border-radius:12px;padding:13px;margin:10px 0;background:#101d30}.scene h3{margin:0 0 8px}.scene textarea{margin:5px 0}.notice{padding:13px;border-left:4px solid #d69b35;background:#302817;border-radius:8px;color:#f4dfb5;font-size:13px}.status{color:#91e0ba;font-size:13px;margin-top:8px}.small{font-size:12px}.output{min-height:250px;font-family:ui-monospace,monospace;font-size:13px}footer{padding:20px 0;border-top:1px solid var(--line);margin-top:25px;color:var(--muted);font-size:13px}@media(max-width:650px){.wrap{padding:13px}.grid{grid-template-columns:1fr}.hero{padding:19px}.panel{padding:14px}}
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body><main class="wrap">
 <header class="top"><div><div class="brand">🎬 Shahid AI Creator Studio</div><div class="muted small">आपका हिंदी वीडियो प्रोडक्शन वर्कस्पेस</div></div><a href="./">← मुख्य डैशबोर्ड</a></header>
@@ -31,6 +32,25 @@
 <section class="panel" id="scenes"><h2>3. सीन / स्टोरीबोर्ड बनाएं</h2><p class="muted">हर सीन में एक मुख्य क्रिया लिखें। आप चाहें तो कहानी को अलग-अलग सीन में बाँटें।</p><label for="sceneInput">सीन की सूची — हर नई लाइन पर एक सीन</label><textarea id="sceneInput" rows="7" placeholder="सीन 1: सुबह के समय पुराना मंदिर दूर से दिखाई देता है।&#10;सीन 2: कैमरा धीरे-धीरे मंदिर के दरवाजे की ओर बढ़ता है।&#10;सीन 3: दरवाजे के पास जमीन पर पुराने निशान दिखाई देते हैं।"></textarea><div class="actions"><button id="buildScenes">सीन कार्ड बनाएं</button><button class="secondary" id="sampleScenes">उदाहरण भरें</button><button class="secondary" id="clearScenes">सीन साफ करें</button></div><div id="sceneCards"></div></section>
 <section class="panel"><h2>4. AI वीडियो प्रॉम्प्ट पैकेज</h2><p class="muted">नीचे दिए निर्देशों के आधार पर हर सीन के लिए कॉपी करने योग्य अंग्रेज़ी/हिंदी प्रॉम्प्ट पैकेज बनाएं। जरूरत हो तो बाद में एडिट करें।</p><div class="actions"><button class="green" id="generatePack">पूरा प्रॉम्प्ट पैकेज बनाएं</button><button class="secondary" id="copyPack">कॉपी करें</button><button class="secondary" id="downloadPack">TXT डाउनलोड</button><button class="secondary" id="downloadJson">प्रोजेक्ट JSON डाउनलोड</button></div><textarea id="output" class="output" rows="16" readonly placeholder="आपका प्रॉम्प्ट पैकेज यहाँ दिखाई देगा..."></textarea><div class="status" id="packStatus" aria-live="polite"></div></section>
 <section class="panel"><h2>5. इसी डिवाइस में प्रोजेक्ट सेव करें</h2><p class="muted">प्रोजेक्ट की टेक्स्ट सेटिंग इस ब्राउज़र में सेव होंगी। यह क्लाउड बैकअप नहीं है। महत्वपूर्ण काम JSON फाइल में भी डाउनलोड करें।</p><div class="actions"><button id="saveProject">प्रोजेक्ट सेव करें</button><button class="secondary" id="loadProject">सेव किया प्रोजेक्ट लोड करें</button><button class="secondary" id="deleteProject">लोकल सेव हटाएं</button></div><div class="status" id="saveStatus" aria-live="polite"></div></section>
+
+<section class="panel" id="studioConnections" style="border-color:#7565e8">
+<h2>6. स्टूडियो कनेक्शन और क्लाउड प्रोजेक्ट</h2>
+<p class="muted">यहाँ से स्टूडियो, डेटाबेस और Shotstack Sandbox की स्थिति जाँचें। Google से इसी पेज पर साइन इन करके प्रोजेक्ट क्लाउड में सेव/लोड कर सकते हैं।</p>
+<div class="actions"><button id="checkStudio" class="secondary" type="button">कनेक्शन जाँचें</button><button id="studioCloudSave" type="button">क्लाउड में सेव करें</button><button id="studioCloudLoad" class="secondary" type="button">क्लाउड से प्रोजेक्ट लोड करें</button></div>
+<div id="studioGoogleButton" style="margin-top:12px"></div>
+<div id="studioConnectionStatus" class="status" aria-live="polite">पहले कनेक्शन जाँचें या Google से साइन इन करें।</div>
+<div id="studioCloudStatus" class="status" aria-live="polite"></div>
+</section>
+<section class="panel" id="sandboxRender">
+<h2>7. मुफ्त Sandbox वीडियो टेस्ट</h2>
+<div class="notice">यह केवल 5 सेकंड का साधारण टेक्स्ट-कार्ड वीडियो बनाएगा। इसमें AI फुटेज नहीं बनेगा और वीडियो पर Sandbox watermark होगा। कोई Production key या paid AI सेवा इस्तेमाल नहीं होगी। Render शुरू करने के लिए नीचे बटन दबाना जरूरी है।</div>
+<label for="sandboxTitle">टेस्ट वीडियो पर दिखने वाला टेक्स्ट</label>
+<input id="sandboxTitle" maxlength="80" value="Shahid AI Creator Studio — Test Video">
+<label for="sandboxRatio">वीडियो का आकार</label>
+<select id="sandboxRatio"><option value="16:9">16:9 — YouTube</option><option value="9:16">9:16 — Shorts / Reels</option><option value="1:1">1:1 — Square</option></select>
+<div class="actions"><button id="sandboxRenderButton" class="green" type="button" disabled>Google साइन इन के बाद Sandbox टेस्ट बनाएं</button></div>
+<div id="sandboxRenderStatus" class="status" aria-live="polite">पहले इसी पेज पर Google से साइन इन करें।</div>
+</section>
 <footer>© 2026 Shahid AI Creator Studio · <a href="./">मुख्य डैशबोर्ड</a> · <a href="./guides.html">हिंदी गाइड</a> · <a href="./contact.html">संपर्क</a> · <a href="mailto:museaishahid1@gmail.com">museaishahid1@gmail.com</a></footer>
 </main>
 <script>
@@ -52,4 +72,88 @@ const key='shahidVideoStudioProjectV1';
 $('saveProject').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(settings()));$('saveStatus').textContent='प्रोजेक्ट इस ब्राउज़र में सेव हो गया।'}catch(e){$('saveStatus').textContent='सेव नहीं हुआ। ब्राउज़र स्टोरेज उपलब्ध नहीं है।'}};
 $('loadProject').onclick=()=>{try{const p=JSON.parse(localStorage.getItem(key)||'null');if(!p){$('saveStatus').textContent='कोई लोकल सेव प्रोजेक्ट नहीं मिला।';return}['projectName','mode','ratio','clip','style','language','brief','characters','location','rules'].forEach((id,i)=>{const k=['name','mode','ratio','clip','style','language','brief','characters','location','rules'][i];if(p[k]!==undefined)$(id).value=p[k]});scenes=Array.isArray(p.scenes)?p.scenes:[];$('sceneInput').value=scenes.map(x=>x.text).join('\n');renderScenes();$('output').value='';$('saveStatus').textContent='प्रोजेक्ट लोड हो गया।'}catch(e){$('saveStatus').textContent='सेव प्रोजेक्ट पढ़ा नहीं जा सका।'}};
 $('deleteProject').onclick=()=>{localStorage.removeItem(key);$('saveStatus').textContent='इस टूल का लोकल सेव प्रोजेक्ट हटा दिया गया।'};
+
+const STUDIO_API='https://shahid-ai-creator-studio-api.onrender.com';
+const STUDIO_CLIENT_ID='709447472243-5cul8c3aus34kep2n5reu9eli8rm7akk.apps.googleusercontent.com';
+let studioIdToken=null;
+const studioStatus=(id,msg)=>{const el=$(id);if(el)el.textContent=msg};
+async function studioFetch(path,options={}) {
+ const headers={...(options.headers||{})};
+ if(studioIdToken) headers.Authorization='Bearer '+studioIdToken;
+ if(options.body) headers['Content-Type']='application/json';
+ const response=await fetch(STUDIO_API+path,{...options,headers});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.message||data.error||('HTTP '+response.status));
+ return data;
+}
+async function studioCredential(response){
+ studioStatus('studioConnectionStatus','Google पहचान मिली। सुरक्षित जाँच चल रही है…');
+ try{
+  const data=await studioFetch('/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
+  studioIdToken=response.credential;
+  $('sandboxRenderButton').disabled=false;
+  $('sandboxRenderButton').textContent='5 सेकंड का Sandbox टेस्ट वीडियो बनाएं';
+  studioStatus('studioConnectionStatus','साइन इन सफल: '+(data.user?.email||'Google खाता')+'. अब क्लाउड सेव और Sandbox टेस्ट उपलब्ध हैं।');
+ }catch(error){
+  studioIdToken=null;$('sandboxRenderButton').disabled=true;
+  studioStatus('studioConnectionStatus','साइन इन पूरा नहीं हुआ: '+error.message);
+ }
+}
+function initStudioGoogle(attempt=0){
+ if(window.google?.accounts?.id){
+  google.accounts.id.initialize({client_id:STUDIO_CLIENT_ID,callback:studioCredential});
+  google.accounts.id.renderButton($('studioGoogleButton'),{theme:'filled_blue',size:'large',shape:'rectangular',text:'signin_with',width:280});
+ }else if(attempt<15){setTimeout(()=>initStudioGoogle(attempt+1),400)}
+ else studioStatus('studioConnectionStatus','Google Sign-In लोड नहीं हुआ। इंटरनेट चालू करके पेज फिर खोलें।');
+}
+window.addEventListener('load',()=>initStudioGoogle());
+$('checkStudio').onclick=async()=>{
+ studioStatus('studioConnectionStatus','कनेक्शन जाँचे जा रहे हैं…');
+ try{
+  const [health,shot]=await Promise.all([studioFetch('/api/health'),studioFetch('/api/shotstack/status')]);
+  studioStatus('studioConnectionStatus','Backend: चालू | Database: '+health.database+' | Schema: '+health.schema+' | Google Auth: '+health.auth+' | Shotstack Sandbox: '+(shot.connected?'कनेक्टेड':'कनेक्ट नहीं')+' | AI Video Generation: बंद');
+ }catch(error){studioStatus('studioConnectionStatus','जाँच पूरी नहीं हुई: '+error.message)}
+};
+$('studioCloudSave').onclick=async()=>{
+ try{
+  if(!studioIdToken)throw new Error('पहले Google से साइन इन करें।');
+  const p=settings();
+  const result=await studioFetch('/api/projects',{method:'POST',body:JSON.stringify({name:p.name||'मेरा वीडियो प्रोजेक्ट',description:JSON.stringify(p)})});
+  studioStatus('studioCloudStatus','क्लाउड में सेव हो गया। Project ID: '+result.project.id);
+ }catch(error){studioStatus('studioCloudStatus','क्लाउड सेव नहीं हुआ: '+error.message)}
+};
+$('studioCloudLoad').onclick=async()=>{
+ try{
+  if(!studioIdToken)throw new Error('पहले Google से साइन इन करें।');
+  const data=await studioFetch('/api/projects');
+  if(!data.projects?.length)throw new Error('अभी क्लाउड में कोई प्रोजेक्ट सेव नहीं है।');
+  const p=JSON.parse(data.projects[0].description||'{}');
+  const fields={projectName:'name',mode:'mode',ratio:'ratio',clip:'clip',style:'style',language:'language',brief:'brief',characters:'characters',location:'location',rules:'rules'};
+  for(const [id,k] of Object.entries(fields))if(p[k]!==undefined)$(id).value=p[k];
+  scenes=Array.isArray(p.scenes)?p.scenes:[];
+  $('sceneInput').value=scenes.map(x=>x.text).join('\n');renderScenes();$('output').value='';
+  studioStatus('studioCloudStatus','सबसे नया क्लाउड प्रोजेक्ट लोड हो गया: '+(p.name||data.projects[0].name));
+ }catch(error){studioStatus('studioCloudStatus','क्लाउड से लोड नहीं हुआ: '+error.message)}
+};
+$('sandboxRenderButton').onclick=async()=>{
+ const button=$('sandboxRenderButton');button.disabled=true;
+ try{
+  if(!studioIdToken)throw new Error('पहले Google से साइन इन करें।');
+  studioStatus('sandboxRenderStatus','Sandbox में 5 सेकंड का टेस्ट वीडियो भेजा जा रहा है…');
+  const started=await studioFetch('/api/shotstack/render-test',{method:'POST',body:JSON.stringify({title:val('sandboxTitle')||'Shahid AI Creator Studio',aspectRatio:$('sandboxRatio').value})});
+  studioStatus('sandboxRenderStatus','टेस्ट वीडियो कतार में है। अब रेंडर की स्थिति जाँची जा रही है…');
+  for(let i=0;i<24;i++){
+   await new Promise(resolve=>setTimeout(resolve,5000));
+   const status=await studioFetch('/api/shotstack/render-test/'+encodeURIComponent(started.renderId));
+   if(status.status==='done'&&status.url){
+    const a=document.createElement('a');a.href=status.url;a.target='_blank';a.rel='noopener';a.textContent='तैयार टेस्ट वीडियो खोलें';a.className='btn';$('sandboxRenderStatus').textContent='Sandbox वीडियो तैयार है। Watermark मौजूद होगा। ';$('sandboxRenderStatus').appendChild(a);return;
+   }
+   if(status.status==='failed')throw new Error(status.error||'Sandbox render failed');
+   studioStatus('sandboxRenderStatus','वीडियो बन रहा है… स्थिति: '+(status.status||'processing')+' ('+(i+1)+'/24)');
+  }
+  studioStatus('sandboxRenderStatus','रेंडर अभी पूरा नहीं हुआ। बाद में फिर जाँचें; Render ID: '+started.renderId);
+ }catch(error){studioStatus('sandboxRenderStatus','टेस्ट नहीं बन पाया: '+error.message)}
+ finally{button.disabled=!studioIdToken}
+};
+
 </script></body></html>
