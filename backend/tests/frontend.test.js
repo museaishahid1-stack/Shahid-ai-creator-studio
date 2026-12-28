@@ -21,7 +21,7 @@ for (const page of pages) {
       if (!(href.startsWith('./') || href.startsWith('#'))) continue;
       const [relativePath, fragment] = href.split('#');
       const cleanPath = (relativePath || './').split('?')[0];
-      const targetPath = cleanPath === './' ? 'index.html' : cleanPath.replace(/^\.\//, '');
+      const targetPath = href.startsWith('#') ? page : (cleanPath === './' ? 'index.html' : cleanPath.replace(/^\.\//, ''));
       const absolutePath = path.join(root, targetPath);
       await access(absolutePath);
       if (fragment) {
