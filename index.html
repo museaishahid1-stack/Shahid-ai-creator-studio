@@ -50,9 +50,9 @@
 <div><label for="agentProject">Content Type</label><select id="agentProject" class="search"><option>YouTube Video</option><option>YouTube Shorts / Facebook Reel</option><option>Documentary</option><option>Horror Story</option><option>Music Video</option><option>Devotional Video</option><option>Educational Video</option><option>Product / Business Promotion</option></select></div>
 <div><label for="agentPlatform">Platform</label><select id="agentPlatform" class="search"><option>YouTube</option><option>YouTube Shorts</option><option>Facebook</option><option>Instagram</option><option>Multiple platforms</option></select></div>
 <div><label for="agentLanguage">Language</label><select id="agentLanguage" class="search"><option>Simple Hindi</option><option>Hindi + Urdu Style</option><option>Bhojpuri</option><option>Hinglish</option><option>English</option></select></div>
-<div><label for="agentDuration">Target Video Duration</label><select id="agentDuration" class="search"><option>30 Seconds</option><option>60 Seconds</option><option>3 Minutes</option><option>5 Minutes</option><option>10 Minutes</option><option>15 Minutes</option><option>30 मिनट</option><option>60 मिनट</option></select></div>
+<div><label for="agentDuration">Target Video Duration</label><select id="agentDuration" class="search"><option>30 Seconds</option><option>60 Seconds</option><option>3 Minutes</option><option>5 Minutes</option><option>10 Minutes</option><option>15 Minutes</option><option>30 Minutes</option><option>60 Minutes</option></select></div>
 <div><label for="agentClip">AI Clip Duration</label><select id="agentClip" class="search"><option>5 Seconds</option><option>8 Seconds</option><option selected>10 Seconds</option><option>15 Seconds</option><option>20 Seconds</option><option>30 Seconds</option></select></div>
-<div><label for="agentStyle">Visual Style</label><select id="agentStyle" class="search"><option>3D Cinematic</option><option>Ultra Realistic</option><option>Documentary रियलिज्म</option><option>2D Animation</option><option>Anime</option><option>Music Video सिनेमैटिक</option></select></div>
+<div><label for="agentStyle">Visual Style</label><select id="agentStyle" class="search"><option>3D Cinematic</option><option>Ultra Realistic</option><option>Documentary Realism</option><option>2D Animation</option><option>Anime</option><option>Cinematic Music Video</option></select></div>
 </div>
 <label for="agentTopic">Video Topic / Story</label><textarea id="agentTopic" class="search" rows="3" placeholder="यहाँ अपना विषय या कहानी लिखें..."></textarea>
 <label for="agentCast">Characters / Brand / Key Details</label><textarea id="agentCast" class="search" rows="2" placeholder="किरदार का नाम, उम्र, कपड़े, चेहरा या ब्रांड की जानकारी..."></textarea>
@@ -77,7 +77,7 @@
 <label>Video Topic</label>
 <input class="search" id="thumbTopic" placeholder="जैसे: 1857 की क्रांति का रहस्य">
 <label>Thumbnail Style</label>
-<select class="search" id="thumbStyle"><option>Cinematic and Mysterious</option><option>Documentary और वास्तविक</option><option>Devotional and Spiritual</option><option>Music and Emotional</option></select>
+<select class="search" id="thumbStyle"><option>Cinematic and Mysterious</option><option>Documentary and Realistic</option><option>Devotional and Spiritual</option><option>Music and Emotional</option></select>
 <button type="button" onclick="makeThumb()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Prompt</button>
 <textarea id="thumbOut" class="search" rows="5" placeholder="आपका थंबनेल प्रॉम्प्ट यहाँ आएगा" readonly></textarea>
 <button type="button" onclick="copyOut('thumbOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
@@ -97,7 +97,7 @@
 <label>Video Topic</label>
 <input class="search" id="scriptTopic" placeholder="जैसे: बावली का रहस्य">
 <label>Language and Style</label>
-<select class="search" id="scriptStyle"><option>Simple Conversational Hindi</option><option>Documentary शैली</option><option>Horror Story, First Person</option><option>Emotional and Inspirational</option></select>
+<select class="search" id="scriptStyle"><option>Simple Conversational Hindi</option><option>Documentary Style</option><option>Horror Story, First Person</option><option>Emotional and Inspirational</option></select>
 <button type="button" onclick="makeScript()" style="padding:11px 16px;border:0;border-radius:9px;background:#6656d9;color:white">Generate Script</button>
 <textarea id="scriptOut" class="search" rows="6" placeholder="आपकी स्क्रिप्ट की शुरुआत यहाँ आएगी" readonly></textarea>
 <button type="button" onclick="copyOut('scriptOut')" style="padding:9px 13px;border:1px solid #52617b;border-radius:9px;background:#17243a;color:white">Copy</button>
@@ -111,13 +111,13 @@
 <label>1. Enter Your Full Story / Script</label>
 <textarea id="bulkScript" class="search" rows="8" placeholder="अपनी पूरी कहानी या स्क्रिप्ट यहाँ पेस्ट करें..."></textarea>
 <label>2. Video Type</label>
-<select id="bulkGenre" class="search"><option>रहस्यमयी और Horror Story</option><option>True-Event Style Story</option><option>ऐतिहासिक Documentary</option><option>Devotional and Spiritual</option><option>Music Video</option><option>Comedy and Entertainment</option><option>Educational Video</option><option>Other</option></select>
+<select id="bulkGenre" class="search"><option>Mystery / Horror Story</option><option>True-Event Style Story</option><option>Historical Documentary</option><option>Devotional and Spiritual</option><option>Music Video</option><option>Comedy and Entertainment</option><option>Educational Video</option><option>Other</option></select>
 <label>3. Clip Duration</label>
 <select id="bulkSeconds" class="search"><option value="5">5 Seconds</option><option value="8">8 Seconds</option><option value="10" selected>10 Seconds</option><option value="15">15 Seconds</option><option value="20">20 Seconds</option><option value="30">30 Seconds</option><option value="60">60 Seconds</option></select>
 <label>4. Number of Prompts</label>
 <select id="bulkCount" class="search"><option value="1">1 Prompt</option><option value="2">2 Prompts</option><option value="5">5 Prompts</option><option value="10">10 Prompts</option><option value="20" selected>20 Prompts</option><option value="50">50 Prompts</option><option value="all">Automatically Based on Full Script</option></select>
 <label>5. Video Visual Style</label>
-<select id="bulkStyle" class="search"><option>3D Animated Cinematic</option><option>Ultra Realistic / लाइव एक्शन</option><option>सिनेमैटिक Documentary</option><option>2D Animation</option><option>Film-Like Realism</option></select>
+<select id="bulkStyle" class="search"><option>3D Animated Cinematic</option><option>Ultra Realistic / Live Action</option><option>Cinematic Documentary</option><option>2D Animation</option><option>Film-Like Realism</option></select>
 <label>6. Character Names and Appearance (Optional)</label>
 <textarea id="bulkCharacters" class="search" rows="3" placeholder="जैसे: राहुल — 30 साल, काली जैकेट; रीना — लाल शॉल..."></textarea>
 <label>7. Location and Important Objects (Optional)</label>
@@ -140,15 +140,15 @@
 <p class="muted">Enter all project details once. Get clip prompts, character continuity, image prompts, narration, and editing notes in one output.</p>
 <label>Project / Video Name</label><input id="msName" class="search" placeholder="जैसे: बावली का रहस्य — एपिसोड 1">
 <label>Full Script</label><textarea id="msScript" class="search" rows="7" placeholder="यहाँ Full Script पेस्ट करें..."></textarea>
-<label>Video Type</label><select id="msGenre" class="search"><option>Horror / Mystery</option><option>ऐतिहासिक Documentary</option><option>Devotional / Spiritual</option><option>Music Video</option><option>Education / Informational</option><option>Comedy / Entertainment</option><option>Other</option></select>
+<label>Video Type</label><select id="msGenre" class="search"><option>Horror / Mystery</option><option>Historical Documentary</option><option>Devotional / Spiritual</option><option>Music Video</option><option>Education / Informational</option><option>Comedy / Entertainment</option><option>Other</option></select>
 <label>Clip Length</label><select id="msSeconds" class="search"><option>5</option><option>8</option><option selected>10</option><option>15</option><option>20</option><option>30</option><option>60</option></select>
 <label>Number of Prompts?</label><select id="msCount" class="search"><option value="auto">Automatically Based on Script</option><option>1</option><option>2</option><option>5</option><option>10</option><option>20</option><option>30</option><option>50</option></select>
 <label>Video Format</label><select id="msFormat" class="search"><option>16:9 YouTube</option><option>9:16 Shorts / Reels</option><option>1:1 Square</option><option>4:5 Facebook</option></select>
 <label>Video Style</label><select id="msStyle" class="search"><option>3D animated cinematic</option><option>Ultra realistic live action</option><option>Realistic documentary</option><option>2D animation</option><option>Anime cinematic</option></select>
 <label>Character Appearance and Continuity</label><textarea id="msCast" class="search" rows="3" placeholder="नाम, उम्र, कपड़े, बाल, चेहरा, हर सीन में क्या समान रहना चाहिए..."></textarea>
 <label>Location / Set Details</label><textarea id="msPlace" class="search" rows="3" placeholder="मंदिर, बावली, घर, रास्ता, सीढ़ियाँ, रोशनी, मौसम..."></textarea>
-<label>Narration / Voice</label><select id="msVoice" class="search"><option>One Consistent Serious Male Hindi Narrator</option><option>First-Person Personal Narration</option><option>Character Dialogue + नैरेटर</option><option>Ambient Sounds Only, No Narration</option></select>
-<label>Background Sound</label><select id="msSound" class="search"><option>Mysterious Ambient and Subtle Suspense Music</option><option>Scary Cinematic Sound Design</option><option>Emotional Music</option><option>Documentary संगीत</option><option>No Music</option></select>
+<label>Narration / Voice</label><select id="msVoice" class="search"><option>One Consistent Serious Male Hindi Narrator</option><option>First-Person Personal Narration</option><option>Character Dialogue + Narrator</option><option>Ambient Sounds Only, No Narration</option></select>
+<label>Background Sound</label><select id="msSound" class="search"><option>Mysterious Ambient and Subtle Suspense Music</option><option>Scary Cinematic Sound Design</option><option>Emotional Music</option><option>Documentary Music</option><option>No Music</option></select>
 <label>Additional Instructions</label><textarea id="msExtra" class="search" rows="2" placeholder="जैसे: कोई नया किरदार न जोड़ें, चेहरा/कपड़े न बदलें, कहानी का क्रम न बदलें..."></textarea>
 <button type="button" onclick="makeMasterPack()" style="padding:14px;border:0;border-radius:10px;background:#6656d9;color:white;font-weight:700;width:100%">✨ Generate Complete Production Pack</button>
 
@@ -212,7 +212,7 @@
 <div class="note">🔒 Security: No paid API, API key, or paid service has been connected. These links open external tools; their free-use limits may change.</div>
 
 <section id="learningHub" style="margin-top:30px">
-<h2>📚 Creator Learning Hub</h2><p class="muted">नए क्रिएटर के लिए आसान Hindi वर्कफ़्लो और जरूरी चेकलिस्ट।</p>
+<h2>📚 Creator Learning Hub</h2><p class="muted">Practical workflows and essential checklists for creators.</p>
 <div class="grid">
 <article class="card"><h3>🎬 Video Production Workflow</h3><p>Choose a topic, write the script, divide it into scenes, generate a prompt for each scene, and edit the clips.</p><a href="#creatorAgent">Open Creator Agent →</a></article>
 <article class="card"><h3>🖼️ Thumbnails and Images</h3><p>Use one main subject, few words, clear contrast, and a mobile-readable headline.</p><a href="#thumbTopic">Open Thumbnail Tool →</a></article>
