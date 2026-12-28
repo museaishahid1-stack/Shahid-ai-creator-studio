@@ -20,7 +20,10 @@ async function handleCredential(response){
  try{
   const result=await fetch(API_BASE+'/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   const data=await result.json().catch(()=>({}));
-  if(!result.ok)throw new Error(data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।');
+  if(!result.ok){
+   const detail=data.verificationCode?' (जाँच कोड: '+data.verificationCode+')':'';
+   throw new Error((data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।')+detail);
+  }
   currentIdToken=response.credential;
   setStatus('साइन इन सफल: '+(data.user?.email||'Google खाता')+'. अब आप मुख्य डैशबोर्ड इस्तेमाल कर सकते हैं।');
   document.getElementById('logout').style.display='inline-block';
