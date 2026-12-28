@@ -94,6 +94,96 @@ app.get('/api/shotstack/status', async (_req, res) => {
 });
 
 
+// Free-only Shotstack Sandbox render: fixed 5-second text card, no AI assets or user-supplied URLs.
+const sandboxTitleSchema = z.object({
+  title: z.string().trim().min(1).max(80).default('Shahid AI Creator Studio'),
+  aspectRatio: z.enum(['16:9', '9:16', '1:1']).default('16:9')
+});
+
+app.post('/api/shotstack/render-test', requireAuth, async (req, res) => {
+  const apiKey = process.env.SHOTSTACK_API_KEY;
+  if (!apiKey) return res.status(503).json({ error: 'sandbox_key_not_configured' });
+  try {
+    const input = sandboxTitleSchema.parse(req.body || {});
+    const dimensions = input.aspectRatio === '9:16'
+      ? { width: 576, height: 1024 }
+      : input.aspectRatio === '1:1'
+        ? { width: 720, height: 720 }
+        : { width: 1024, height: 576 };
+    const edit = {
+      timeline: {
+        background: '#101827',
+        tracks: [{
+          clips: [{
+            asset: {
+              type: 'rich-text',
+              text: input.title,
+              font: { family: 'Montserrat', color: '#ffffff', size: 42 },
+              align: { horizontal: 'center', vertical: 'center' }
+            },
+            start: 0,
+            length: 5,
+            transition: { in: 'fade', out: 'fade' }
+          }]
+        }]
+      },
+      output: { format: 'mp4', resolution: 'sd', size: dimensions }
+    };
+    const response = await fetch('https://api.shotstack.io/edit/stage/render', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json', 'x-api-key': apiKey.trim() },
+      body: JSON.stringify(edit),
+      signal: AbortSignal.timeout(12000)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      return res.status(response.status === 429 ? 429 : 502).json({
+        error: response.status === 403 ? 'sandbox_access_denied_check_active_credit' : 'sandbox_render_request_failed'
+      });
+    }
+    const renderId = data?.response?.id;
+    if (typeof renderId !== 'string') return res.status(502).json({ error: 'invalid_provider_response' });
+    return res.status(202).json({
+      environment: 'sandbox',
+      renderId,
+      status: 'queued',
+      durationSeconds: 5,
+      watermark: true,
+      aiGeneration: 'disabled'
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) return res.status(400).json({ error: 'invalid_request', details: error.issues });
+    return res.status(502).json({ error: 'sandbox_render_connection_failed' });
+  }
+});
+
+app.get('/api/shotstack/render-test/:id', requireAuth, async (req, res) => {
+  const apiKey = process.env.SHOTSTACK_API_KEY;
+  const renderId = z.string().uuid().safeParse(req.params.id);
+  if (!renderId.success) return res.status(400).json({ error: 'invalid_render_id' });
+  if (!apiKey) return res.status(503).json({ error: 'sandbox_key_not_configured' });
+  try {
+    const response = await fetch(`https://api.shotstack.io/edit/stage/render/${renderId.data}?data=false`, {
+      headers: { 'Accept': 'application/json', 'x-api-key': apiKey.trim() },
+      signal: AbortSignal.timeout(8000)
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) return res.status(502).json({ error: 'sandbox_status_check_failed' });
+    const result = data?.response || {};
+    return res.json({
+      environment: 'sandbox',
+      renderId: result.id,
+      status: result.status,
+      url: result.status === 'done' && typeof result.url === 'string' ? result.url : undefined,
+      error: result.status === 'failed' ? (result.error || 'render_failed') : undefined,
+      watermark: true
+    });
+  } catch {
+    return res.status(502).json({ error: 'sandbox_status_connection_failed' });
+  }
+});
+
+
 // Return the verified identity for the currently signed-in user.
 app.get('/api/auth/me', requireAuth, (req, res) => {
   res.json({ user: { id: req.user.id, email: req.user.email || null } });
