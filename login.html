@@ -21,7 +21,7 @@ async function handleCredential(response){
   const result=await fetch(API_BASE+'/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   const data=await result.json().catch(()=>({}));
   if(!result.ok){
-   const details=[['जाँच कोड',data.verificationCode],['कारण नाम',data.verificationName],['अंदरूनी कोड',data.verificationCauseCode],['अंदरूनी कारण',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
+   const details=[['जाँच कोड',data.verificationCode],['कारण नाम',data.verificationName],['विवरण',data.verificationMessage],['अंदरूनी कोड',data.verificationCauseCode],['अंदरूनी कारण',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
    throw new Error((data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।')+detail);
   }
   currentIdToken=response.credential;
