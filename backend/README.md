@@ -8,6 +8,29 @@
 - निजी endpoints authentication कॉन्फ़िगर होने तक fail-closed रहते हैं।
 - PostgreSQL schema में users, projects, video jobs, usage ledger और webhook events हैं।
 - Video provider default रूप से disabled है। कोई वीडियो API कॉल या भुगतान नहीं होता।
+- Root में `render.yaml` Render पर Singapore region में free Node web service बनाने की deployment configuration देता है।
+- `.github/workflows/backend-ci.yml` backend tests को GitHub Actions में चलाता है।
+
+## Free hosting की जरूरी सीमाएँ
+- Render Free web service 15 मिनट बिना traffic रहने पर sleep हो सकती है; अगली request पर जागने में लगभग एक मिनट लग सकता है। यह हमेशा चालू production service की गारंटी नहीं है।
+- Render का free Postgres 30 दिन बाद expire होता है, इसलिए इस project के लिए Render free database इस्तेमाल न करें।
+- सुझाया गया database विकल्प Neon Free है: $0, बिना credit card; 1 GB storage, 100 compute-hours और 5 GB monthly egress प्रति project। Compute 5 मिनट idle रहने पर scale-to-zero होता है। सीमा पार होने पर database service रुक सकती है। हमेशा usage dashboard देखें।
+- Free tiers बदल सकते हैं। कोई paid upgrade या billing enable करने से पहले कीमत और limits खुद जाँचें।
+
+## Deployment — Render
+1. Render पर GitHub account से sign in करें।
+2. New > Blueprint चुनें और `museaishahid1-stack/Shahid-ai-creator-studio` repository connect करें।
+3. Render root में मौजूद `render.yaml` पढ़कर service का preview दिखाएगा। Region Singapore और plan Free verify करें।
+4. Deploy करने से पहले कोई paid plan न चुनें। यदि dashboard payment method या paid plan माँगे, रुकें और आगे बढ़ने से पहले जाँचें।
+5. Service बनने के बाद Render dashboard में Environment में Neon से मिला `DATABASE_URL` secret डालें। Connection string को GitHub या public chat में कभी न डालें।
+6. Deploy होने पर `https://YOUR-SERVICE.onrender.com/api/health` खोलकर health response देखें।
+
+## Database — Neon
+1. Neon की official site पर account बनाएँ और Free plan ही चुनें।
+2. Region Singapore चुनें, यदि project creation में उपलब्ध हो।
+3. PostgreSQL connection string को copy करके केवल Render Environment में `DATABASE_URL` नाम से save करें।
+4. Neon SQL Editor में `db/schema.sql` की सामग्री चलाएँ। यह tables बनाता है; किसी existing data को delete करने के लिए नहीं है।
+5. Health endpoint में database status `connected` दिखना चाहिए।
 
 ## स्थानीय विकास
 1. Node.js 20 या नया इंस्टॉल करें।
@@ -15,12 +38,6 @@
 3. `.env.example` की कॉपी करके `.env` बनाएँ।
 4. `npm start` चलाएँ।
 5. `GET /api/health` खोलकर स्थिति देखें।
-
-## Database
-एक private PostgreSQL database बनाएं। उसका connection string केवल hosting provider के secret manager में `DATABASE_URL` नाम से रखें। `db/schema.sql` को सुरक्षित database console से लागू करें। Database credentials कभी GitHub, frontend JavaScript या सार्वजनिक chat में न डालें।
-
-## Deployment
-GitHub Pages केवल static frontend host करता है; यह Node API नहीं चलाता। इस backend को Node.js service support करने वाले अलग host पर deploy करें। Hosting provider के secrets में `FRONTEND_ORIGIN`, `DATABASE_URL` और auth provider settings रखें। HTTPS अनिवार्य रखें। Deploy के बाद health endpoint जांचें।
 
 ## Authentication — अभी बंद
 यह API जानबूझकर निजी routes को 503 से रोकती है। Production में किसी verified external identity provider (OIDC/OAuth) का JWT issuer, audience, signature और expiry validate करने वाला middleware जोड़ें। केवल client से भेजे user ID पर भरोसा न करें। उसके बाद `req.user.id` verified identity से set करें। Homemade password storage न जोड़ें।
