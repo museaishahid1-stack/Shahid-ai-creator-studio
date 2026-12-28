@@ -370,11 +370,9 @@ function makeMasterPack(){
  let count=choice==='auto'?Math.max(1,Math.ceil(roughMinutes*60/seconds)):Number(choice);
  count=Math.min(50,Math.max(1,count));
  const sentences=script.split(/(?<=[।!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);
- const chunks=[];
- for(let i=0;i<count;i++){
-   const start=Math.floor(i*words.length/count),end=Math.floor((i+1)*words.length/count);
-   chunks.push(words.slice(start,end).join(' '));
- }
+ const grouped=Array.from({length:count},()=>[]);
+ sentences.forEach((sentence,i)=>grouped[Math.min(count-1,Math.floor(i*count/Math.max(1,sentences.length)))].push(sentence));
+ const chunks=grouped.map(group=>group.join(' ').trim()||'इस हिस्से के लिए स्क्रिप्ट में एक स्पष्ट गतिविधि जोड़ें।');
  const name=document.getElementById('msName').value.trim()||'Untitled Video Project';
  const genre=document.getElementById('msGenre').value,format=document.getElementById('msFormat').value,style=document.getElementById('msStyle').value;
  const cast=document.getElementById('msCast').value.trim()||'Maintain the same character identity throughout; do not invent recurring characters.';
@@ -462,7 +460,7 @@ function printMasterPack(){
  const value=document.getElementById('msOutput').value;if(!value){alert('पहले प्रोडक्शन पैकेज बनाएँ।');return}
  const win=window.open('','_blank');if(!win){alert('पॉप-अप बंद है। इस वेबसाइट के लिए पॉप-अप की अनुमति दें और फिर कोशिश करें।');return}
  const safe=value.replace(/[&<>\"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[ch]));
- win.document.write('<!doctype html><html lang="hi"><meta charset="utf-8"><title>वीडियो प्रोडक्शन पैक</title><style>body{font:14px/1.7 system-ui,sans-serif;color:#172033;margin:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 system-ui,sans-serif}@page{size:A4;margin:16mm}</style><h1>Shahid AI Creator Studio — प्रोडक्शन पैक</h1><pre>'+safe+'</pre><script>window.onload=()=>window.print()<\\/script></html>');
+ win.document.write('<!doctype html><html lang="hi"><meta charset="utf-8"><title>वीडियो प्रोडक्शन पैक</title><style>body{font:14px/1.7 system-ui,sans-serif;color:#172033;margin:28px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 system-ui,sans-serif}@page{size:A4;margin:16mm}</style><h1>Shahid AI Creator Studio — प्रोडक्शन पैक</h1><pre>'+safe+'</pre><script>window.onload=()=>window.print()'+'</scr'+'ipt></html>');
  win.document.close();
 }
 q.addEventListener('input',render);render();refreshStudioProjectList();
