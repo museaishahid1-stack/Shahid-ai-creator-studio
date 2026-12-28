@@ -16,25 +16,25 @@ let currentIdToken=null;
 const statusBox=document.getElementById('status');
 function setStatus(text){statusBox.textContent=text}
 async function handleCredential(response){
- setStatus('Google पहचान मिली। सर्वर पर सत्यापन हो रहा है…');
+ setStatus('Google identity received. Verifying with the server…');
  try{
   const result=await fetch(API_BASE+'/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   const data=await result.json().catch(()=>({}));
   if(!result.ok){
-   const details=[['जाँच कोड',data.verificationCode],['कारण नाम',data.verificationName],['विवरण',data.verificationMessage],['अंदरूनी कोड',data.verificationCauseCode],['अंदरूनी कारण',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
-   throw new Error((data.message||data.error||'सर्वर ने लॉगिन स्वीकार नहीं किया।')+detail);
+   const details=[['Verification code',data.verificationCode],['Error name',data.verificationName],['Details',data.verificationMessage],['Cause code',data.verificationCauseCode],['Cause name',data.verificationCauseName]].filter(([,value])=>value); const detail=details.length?' ('+details.map(([label,value])=>label+': '+value).join(' | ')+')':'';
+   throw new Error((data.message||data.error||'The server did not accept the sign-in.')+detail);
   }
   currentIdToken=response.credential;
-  setStatus('Signed in successfully: '+(data.user?.email||'Google खाता')+'. You can now use the main dashboard.');
+  setStatus('Signed in successfully: '+(data.user?.email||'Google account')+'. You can now use the main dashboard.');
   document.getElementById('logout').style.display='inline-block';
  }catch(error){setStatus('Sign-in failed: '+error.message)}
 }
 function initGoogle(){
- if(!window.google?.accounts?.id){setStatus('Google Sign-In लाइब्रेरी लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें और पेज फिर खोलें।');return}
- if(!GOOGLE_CLIENT_ID||GOOGLE_CLIENT_ID.startsWith('PASTE_')){setStatus('Google OAuth Client ID अभी पेज में सेट नहीं है।');return}
+ if(!window.google?.accounts?.id){setStatus('Google Sign-In library did not load. Check your internet connection and reload the page.');return}
+ if(!GOOGLE_CLIENT_ID||GOOGLE_CLIENT_ID.startsWith('PASTE_')){setStatus('Google OAuth Client ID is not configured on this page.');return}
  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleCredential});
  google.accounts.id.renderButton(document.getElementById('googleButton'),{theme:'filled_blue',size:'large',shape:'rectangular',text:'signin_with',width:280});
 }
-document.getElementById('logout').addEventListener('click',()=>{currentIdToken=null;setStatus('इस ब्राउज़र टैब से Sign Out हो गया।');document.getElementById('logout').style.display='none'});
+document.getElementById('logout').addEventListener('click',()=>{currentIdToken=null;setStatus('Signed out from this browser tab.');document.getElementById('logout').style.display='none'});
 window.addEventListener('load',()=>setTimeout(initGoogle,300));
 </script></body></html>
