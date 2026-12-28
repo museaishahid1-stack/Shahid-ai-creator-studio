@@ -58,13 +58,13 @@ const $=id=>document.getElementById(id);let scenes=[];let mediaUrl='';
 function val(id){return $(id).value.trim()}
 function settings(){return {name:val('projectName'),mode:val('mode'),ratio:val('ratio'),clip:val('clip'),style:val('style'),language:val('language'),brief:val('brief'),characters:val('characters'),location:val('location'),rules:val('rules'),scenes:scenes}}
 $('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const box=$('mediaPreview');box.innerHTML='';let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt='Selected reference image';el.src=mediaUrl}else if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=mediaUrl}else{$('mediaStatus').textContent='इस तरह की फाइल का प्रीव्यू नहीं दिखाया जा सकता।';return}box.appendChild(el);$('mediaStatus').textContent='प्रीव्यू तैयार है: '+f.name+' — फाइल सर्वर पर अपलोड नहीं हुई।'});
-$('sampleScenes').onclick=()=>{$('sceneInput').value='An old temple appears in the morning mist.\nThe camera slowly approaches the main temple door.\nThree old stones and worn markings are visible near the doorway.';};
+$('sampleScenes').onclick=()=>{$('sceneInput').value='सुबह की धुंध में एक पुराना मंदिर दिखाई देता है।\nकैमरा धीरे-धीरे मंदिर के मुख्य दरवाजे की ओर बढ़ता है।\nदरवाजे के पास तीन पुराने पत्थर और घिसे हुए निशान दिखाई देते हैं।';};
 $('clearScenes').onclick=()=>{scenes=[];$('sceneInput').value='';renderScenes();$('output').value='';$('packStatus').textContent='सीन साफ कर दिए गए।'};
 $('buildScenes').onclick=()=>{scenes=$('sceneInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean).map((text,i)=>({id:i+1,text}));renderScenes();$('packStatus').textContent=scenes.length+'  सीन कार्ड बन गए।'};
-function renderScenes(){const root=$('sceneCards');root.innerHTML='';scenes.forEach((s,i)=>{const card=document.createElement('div');card.className='scene';const h=document.createElement('h3');h.textContent='Scene '+(i+1);const ta=document.createElement('textarea');ta.rows=3;ta.value=s.text;ta.setAttribute('aria-label','Scene '+(i+1)+' description');ta.addEventListener('input',()=>{scenes[i].text=ta.value;$('sceneInput').value=scenes.map(x=>x.text).join('\n')});const del=document.createElement('button');del.className='secondary';del.textContent='Delete this scene';del.onclick=()=>{scenes.splice(i,1);scenes.forEach((x,j)=>x.id=j+1);renderScenes()};card.append(h,ta,del);root.appendChild(card)})}
-function buildText(){const s=settings();if(!s.brief&&!s.scenes.length)throw Error('Enter a story or at least one scene first.');const list=s.scenes.length?s.scenes:[{text:s.brief}];const bible='PROJECT: '+s.name+'\nMODE: '+s.mode+'\nFORMAT: '+s.ratio+'\nCLIP LENGTH: '+s.clip+'\nVISUAL STYLE: '+s.style+'\nLANGUAGE / VOICE: '+s.language+'\nCHARACTER CONTINUITY: '+(s.characters||'Use only characters required by the scenes; do not add unnecessary characters.')+'\nLOCATION CONTINUITY: '+(s.location||'Keep the location layout consistent across scenes.')+'\nGLOBAL RULES: '+(s.rules||'Keep the story order and character identities consistent.');const prompts=list.map((x,i)=>'SCENE '+(i+1)+' / '+list.length+' — '+s.clip+'\nACTION: '+x.text+'\nPROMPT: Create one coherent '+s.style+' video shot. '+x.text+' Setting: '+(s.location||'consistent location matching the story')+'. Character reference: '+(s.characters||'keep characters consistent with supplied references')+'. Camera: deliberate cinematic movement, stable framing, natural motion and realistic physics. Format: '+s.ratio+'. Language/audio direction: '+s.language+'. Maintain visual continuity with all previous scenes.\nNEGATIVE: no identity drift, no costume changes, no flicker, no extra limbs, no random text, no logo, no watermark, no unrelated objects.');return 'SHAHID AI VIDEO STUDIO — PROJECT PROMPT PACK\n\n'+bible+'\n\n'+prompts.join('\n\n'+'-'.repeat(42)+'\n\n')+'\n\nPRODUCTION CHECKLIST\n[ ] Reference images checked\n[ ] Character and location continuity checked\n[ ] Each scene shows one main action\n[ ] Generated clips reviewed for glitches\n[ ] Voice, music and asset licences checked\n[ ] Final export watched before publishing\n\nNOTE: This package prepares prompts only. It does not render AI video.'}
-$('generatePack').onclick=()=>{try{const typedScenes=$('sceneInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const cardScenes=scenes.map(x=>x.text.trim()).filter(Boolean);if(typedScenes.join('\n')!==cardScenes.join('\n')){scenes=typedScenes.map((text,i)=>({id:i+1,text}));renderScenes()}scenes=scenes.filter(x=>x.text.trim()).map((x,i)=>({id:i+1,text:x.text.trim()}));renderScenes();$('output').value=buildText();$('packStatus').textContent='Prompt package ready. Use each scene separately in your selected video model.'}catch(e){$('packStatus').textContent=e.message}};
-$('copyPack').onclick=async()=>{if(!$('output').value){$('packStatus').textContent='Generate the prompt package first.';return}try{await navigator.clipboard.writeText($('output').value);$('packStatus').textContent='पैकेज कॉपी हो गया।'}catch(e){$('output').select();$('packStatus').textContent='Text selected. Press कॉपी करें.'}};
+function renderScenes(){const root=$('sceneCards');root.innerHTML='';scenes.forEach((s,i)=>{const card=document.createElement('div');card.className='scene';const h=document.createElement('h3');h.textContent='सीन '+(i+1);const ta=document.createElement('textarea');ta.rows=3;ta.value=s.text;ta.setAttribute('aria-label','सीन '+(i+1)+' का विवरण');ta.addEventListener('input',()=>{scenes[i].text=ta.value;$('sceneInput').value=scenes.map(x=>x.text).join('\n')});const del=document.createElement('button');del.className='secondary';del.textContent='यह सीन हटाएँ';del.onclick=()=>{scenes.splice(i,1);scenes.forEach((x,j)=>x.id=j+1);renderScenes()};card.append(h,ta,del);root.appendChild(card)})}
+function buildText(){const s=settings();if(!s.brief&&!s.scenes.length)throw Error('पहले अपनी कहानी लिखें या कम से कम एक सीन जोड़ें।');const list=s.scenes.length?s.scenes:[{text:s.brief}];const bible='PROJECT: '+s.name+'\nMODE: '+s.mode+'\nFORMAT: '+s.ratio+'\nCLIP LENGTH: '+s.clip+'\nVISUAL STYLE: '+s.style+'\nLANGUAGE / VOICE: '+s.language+'\nCHARACTER CONTINUITY: '+(s.characters||'Use only characters required by the scenes; do not add unnecessary characters.')+'\nLOCATION CONTINUITY: '+(s.location||'Keep the location layout consistent across scenes.')+'\nGLOBAL RULES: '+(s.rules||'Keep the story order and character identities consistent.');const prompts=list.map((x,i)=>'SCENE '+(i+1)+' / '+list.length+' — '+s.clip+'\nACTION: '+x.text+'\nPROMPT: Create one coherent '+s.style+' video shot. '+x.text+' Setting: '+(s.location||'consistent location matching the story')+'. Character reference: '+(s.characters||'keep characters consistent with supplied references')+'. Camera: deliberate cinematic movement, stable framing, natural motion and realistic physics. Format: '+s.ratio+'. Language/audio direction: '+s.language+'. Maintain visual continuity with all previous scenes.\nNEGATIVE: no identity drift, no costume changes, no flicker, no extra limbs, no random text, no logo, no watermark, no unrelated objects.');return 'SHAHID AI VIDEO STUDIO — PROJECT PROMPT PACK\n\n'+bible+'\n\n'+prompts.join('\n\n'+'-'.repeat(42)+'\n\n')+'\n\nPRODUCTION CHECKLIST\n[ ] Reference images checked\n[ ] Character and location continuity checked\n[ ] Each scene shows one main action\n[ ] Generated clips reviewed for glitches\n[ ] Voice, music and asset licences checked\n[ ] Final export watched before publishing\n\nNOTE: This package prepares prompts only. It does not render AI video.'}
+$('generatePack').onclick=()=>{try{const typedScenes=$('sceneInput').value.split(/\n+/).map(x=>x.trim()).filter(Boolean);const cardScenes=scenes.map(x=>x.text.trim()).filter(Boolean);if(typedScenes.join('\n')!==cardScenes.join('\n')){scenes=typedScenes.map((text,i)=>({id:i+1,text}));renderScenes()}scenes=scenes.filter(x=>x.text.trim()).map((x,i)=>({id:i+1,text:x.text.trim()}));renderScenes();$('output').value=buildText();$('packStatus').textContent='प्रॉम्प्ट पैकेज तैयार है। हर सीन का प्रॉम्प्ट अपने वीडियो टूल में अलग इस्तेमाल करें।'}catch(e){$('packStatus').textContent=e.message}};
+$('copyPack').onclick=async()=>{if(!$('output').value){$('packStatus').textContent='पहले प्रॉम्प्ट पैकेज बनाएँ।';return}try{await navigator.clipboard.writeText($('output').value);$('packStatus').textContent='पैकेज कॉपी हो गया।'}catch(e){$('output').select();$('packStatus').textContent='टेक्स्ट चुन लिया गया है। अब कॉपी करें।'}};
 function saveBlob(name,content,type){const b=new Blob([content],{type});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('downloadPack').onclick=()=>{if(!$('output').value){$('packStatus').textContent='पहले प्रॉम्प्ट पैकेज बनाएँ।';return}saveBlob('Shahid-AI-Video-Prompts.txt',$('output').value,'text/plain;charset=utf-8')};
 $('downloadJson').onclick=()=>saveBlob('Shahid-AI-Video-Project.json',JSON.stringify(settings(),null,2),'application/json');
@@ -92,11 +92,11 @@ async function studioCredential(response){
   const data=await studioFetch('/api/auth/me',{headers:{Authorization:'Bearer '+response.credential}});
   studioIdToken=response.credential;
   $('sandboxRenderButton').disabled=false;
-  $('sandboxRenderButton').textContent='5 सेकंड Create Sandbox test video';
-  studioStatus('studioConnectionStatus','लॉगिन हुआ: '+(data.user?.email||'Google account')+'. Cloud save and Sandbox test are available.');
+  $('sandboxRenderButton').textContent='5 सेकंड का Sandbox टेस्ट वीडियो बनाएँ';
+  studioStatus('studioConnectionStatus','लॉगिन हुआ: '+(data.user?.email||'Google खाता')+'. अब क्लाउड में सेव और Sandbox टेस्ट कर सकते हैं।');
  }catch(error){
   studioIdToken=null;$('sandboxRenderButton').disabled=true;
-  studioStatus('studioConnectionStatus','Sign-in failed: '+error.message);
+  studioStatus('studioConnectionStatus','लॉगिन नहीं हुआ: '+error.message);
  }
 }
 function initStudioGoogle(attempt=0){
@@ -111,23 +111,23 @@ $('checkStudio').onclick=async()=>{
  studioStatus('studioConnectionStatus','कनेक्शन जाँचे जा रहे हैं…');
  try{
   const [health,shot]=await Promise.all([studioFetch('/api/health'),studioFetch('/api/shotstack/status')]);
-  studioStatus('studioConnectionStatus','बैकएंड: चालू | डेटाबेस: '+health.database+' | स्कीमा: '+health.schema+' | Google लॉगिन: '+health.auth+' | Shotstack सैंडबॉक्स: '+(shot.connected?'Connected':'Not connected')+' | AI वीडियो बनाना: बंद है');
- }catch(error){studioStatus('studioConnectionStatus','Connection check incomplete: '+error.message)}
+  studioStatus('studioConnectionStatus','बैकएंड: चालू | डेटाबेस: '+health.database+' | स्कीमा: '+health.schema+' | Google लॉगिन: '+health.auth+' | Shotstack सैंडबॉक्स: '+(shot.connected?'जुड़ा हुआ':'नहीं जुड़ा')+' | AI वीडियो बनाना: बंद है');
+ }catch(error){studioStatus('studioConnectionStatus','कनेक्शन की पूरी जाँच नहीं हो पाई: '+error.message)}
 };
 $('studioCloudSave').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
+  if(!studioIdToken)throw new Error('पहले Google खाते से लॉगिन करें।');
   const p=settings();
   const payload={name:p.name||'My Video Project',description:JSON.stringify(p)};
   const path=studioCloudProjectId?('/api/projects/'+encodeURIComponent(studioCloudProjectId)):'/api/projects';
   const result=await studioFetch(path,{method:studioCloudProjectId?'PUT':'POST',body:JSON.stringify(payload)});
   studioCloudProjectId=result.project.id;
-  studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट सेव हो गया। अगली बार सेव करने पर नया प्रोजेक्ट नहीं बनेगा, यही अपडेट होगा।');
+  studioStatus('studioCloudStatus','क्लाउड प्रोजेक्ट सेव हो गया। अगली बार सेव करने पर यही प्रोजेक्ट अपडेट होगा।');
  }catch(error){studioStatus('studioCloudStatus','क्लाउड में सेव नहीं हुआ: '+error.message)}
 };
 $('studioCloudLoad').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
+  if(!studioIdToken)throw new Error('पहले Google खाते से लॉगिन करें।');
   const data=await studioFetch('/api/projects');
   if(!data.projects?.length)throw new Error('अभी कोई क्लाउड प्रोजेक्ट नहीं मिला।');
   const saved=data.projects[0];
@@ -142,7 +142,7 @@ $('studioCloudLoad').onclick=async()=>{
 };
 $('studioCloudDelete').onclick=async()=>{
  try{
-  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
+  if(!studioIdToken)throw new Error('पहले Google खाते से लॉगिन करें।');
   if(!studioCloudProjectId)throw new Error('पहले क्लाउड प्रोजेक्ट खोलें।');
   if(!window.confirm('क्या यह क्लाउड प्रोजेक्ट हमेशा के लिए हटाना चाहते हैं?'))return;
   await studioFetch('/api/projects/'+encodeURIComponent(studioCloudProjectId),{method:'DELETE'});
@@ -153,7 +153,7 @@ $('studioCloudDelete').onclick=async()=>{
 $('sandboxRenderButton').onclick=async()=>{
  const button=$('sandboxRenderButton');button.disabled=true;
  try{
-  if(!studioIdToken)throw new Error('पहले Google से लॉगिन करें।');
+  if(!studioIdToken)throw new Error('पहले Google खाते से लॉगिन करें।');
   studioStatus('sandboxRenderStatus','5 सेकंड का Sandbox टेस्ट भेजा जा रहा है…');
   const started=await studioFetch('/api/shotstack/render-test',{method:'POST',body:JSON.stringify({title:val('sandboxTitle')||'Shahid AI Creator Studio',aspectRatio:$('sandboxRatio').value})});
   studioStatus('sandboxRenderStatus','टेस्ट कतार में है। वीडियो बनने की स्थिति जाँची जा रही है…');
@@ -163,7 +163,7 @@ $('sandboxRenderButton').onclick=async()=>{
    if(status.status==='done'&&status.url){
     const a=document.createElement('a');a.href=status.url;a.target='_blank';a.rel='noopener';a.textContent='तैयार टेस्ट वीडियो खोलें';a.className='btn';$('sandboxRenderStatus').textContent='सैंडबॉक्स वीडियो तैयार है। इसमें वॉटरमार्क है। ';$('sandboxRenderStatus').appendChild(a);return;
    }
-   if(status.status==='failed')throw new Error(status.error||'Sandbox render failed');
+   if(status.status==='failed')throw new Error(status.error||'Sandbox टेस्ट वीडियो नहीं बन पाया');
    studioStatus('sandboxRenderStatus','वीडियो तैयार हो रहा है… स्थिति: '+(status.status||'processing')+' ('+(i+1)+'/24)');
   }
   studioStatus('sandboxRenderStatus','वीडियो अभी तैयार हो रहा है। थोड़ी देर बाद फिर जाँचें। पहचान संख्या: '+started.renderId);
