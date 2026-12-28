@@ -168,12 +168,9 @@ function makeBulkPrompts(){
  let count=countChoice==='all'?parts.length:Number(countChoice);
  count=Math.max(1,Math.min(100,count));
  if(count>parts.length){
-   const combined=[];
-   for(let i=0;i<count;i++){
-     const start=Math.floor(i*parts.length/count),end=Math.max(start+1,Math.floor((i+1)*parts.length/count));
-     combined.push(parts.slice(start,end).join(' '));
-   }
-   parts=combined;
+   const words=clean.split(/\s+/);
+   const chunkSize=Math.ceil(words.length/count);
+   parts=Array.from({length:count},(_,i)=>words.slice(i*chunkSize,(i+1)*chunkSize).join(' ')).filter(Boolean);
  }else if(count<parts.length){
    const combined=[];
    for(let i=0;i<count;i++){
