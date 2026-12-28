@@ -119,7 +119,7 @@ app.post('/api/shotstack/render-test', requireAuth, async (req, res) => {
             asset: {
               type: 'rich-text',
               text: input.title,
-              font: { family: 'Montserrat', color: '#ffffff', size: 42 },
+              font: { color: '#ffffff', size: 42 },
               align: { horizontal: 'center', vertical: 'center' }
             },
             start: 0,
@@ -128,7 +128,7 @@ app.post('/api/shotstack/render-test', requireAuth, async (req, res) => {
           }]
         }]
       },
-      output: { format: 'mp4', resolution: 'sd', size: dimensions }
+      output: { format: 'mp4', size: dimensions }
     };
     const response = await fetch('https://api.shotstack.io/edit/stage/render', {
       method: 'POST',
