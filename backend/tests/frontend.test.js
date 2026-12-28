@@ -27,7 +27,7 @@ for (const page of pages) {
       if (fragment) {
         const targetHtml = await readFile(absolutePath, 'utf8');
         const targetIds = new Set([...targetHtml.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]));
-        assert.ok(targetIds.has(decodeURIComponent(fragment)), \`Broken internal link in \${page}: \${href}\`);
+        assert.ok(targetIds.has(decodeURIComponent(fragment)), 'Broken internal link in ' + page + ': ' + href);
       }
     }
 
