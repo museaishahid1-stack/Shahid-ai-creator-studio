@@ -27,7 +27,10 @@ app.get('/api/health', async (_req, res) => {
   let db = 'not_configured';
   if (databaseConfigured) {
     try { await pool.query('SELECT 1'); db = 'connected'; }
-    catch { db = 'unavailable'; }
+    catch (error) {
+      console.error('Database health check failed:', error.code || 'NO_CODE', error.message);
+      db = 'unavailable';
+    }
   }
   res.json({
     ok: true,
