@@ -1,0 +1,122 @@
+import 'dotenv/config';
+import express from 'express';
+import helmet from 'helmet';
+import cors from 'cors';
+import rateLimit from 'express-rate-limit';
+import { z } from 'zod';
+import { pool, databaseConfigured } from './store.js';
+
+const app = express();
+const port = Number(process.env.PORT || 3000);
+const allowedOrigin = process.env.FRONTEND_ORIGIN || 'https://museaishahid1-stack.github.io';
+
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || origin === allowedOrigin) return callback(null, true);
+    return callback(new Error('Origin not allowed'));
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.use(express.json({ limit: '256kb' }));
+app.use(rateLimit({ windowMs: 60_000, limit: 60, standardHeaders: 'draft-7', legacyHeaders: false }));
+
+app.get('/api/health', async (_req, res) => {
+  let db = 'not_configured';
+  if (databaseConfigured) {
+    try { await pool.query('SELECT 1'); db = 'connected'; }
+    catch { db = 'unavailable'; }
+  }
+  res.json({
+    ok: true,
+    service: 'Shahid AI Creator Studio API',
+    version: '0.1.0',
+    database: db,
+    auth: process.env.AUTH_MODE === 'external' ? 'external_provider_required' : 'disabled_fail_closed',
+    videoGeneration: 'disabled_provider_not_configured'
+  });
+});
+
+// Private routes intentionally fail closed until a verified external auth provider is integrated.
+function requireAuth(_req, res, _next) {
+  return res.status(503).json({
+    error: 'authentication_not_configured',
+    message: 'Private API is disabled until a verified authentication provider is configured.'
+  });
+}
+
+const projectSchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  description: z.string().max(5000).optional().default('{}')
+});
+
+app.post('/api/projects', requireAuth, async (req, res, next) => {
+  try {
+    const input = projectSchema.parse(req.body);
+    const result = await pool.query(
+      'INSERT INTO projects (owner_id, name, description) VALUES ($1, $2, $3) RETURNING id, name, description, created_at',
+      [req.user.id, input.name, input.description]
+    );
+    res.status(201).json({ project: result.rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/projects', requireAuth, async (req, res, next) => {
+  try {
+    const result = await pool.query(
+      'SELECT id, name, description, created_at, updated_at FROM projects WHERE owner_id = $1 ORDER BY updated_at DESC LIMIT 100',
+      [req.user.id]
+    );
+    res.json({ projects: result.rows });
+  } catch (error) { next(error); }
+});
+
+const jobSchema = z.object({
+  projectId: z.string().uuid().optional(),
+  mode: z.enum(['text_to_video', 'image_to_video']),
+  prompt: z.string().trim().min(5).max(10000),
+  aspectRatio: z.enum(['16:9', '9:16', '1:1']).default('16:9'),
+  durationSeconds: z.number().int().min(1).max(30)
+});
+
+app.post('/api/video-jobs', requireAuth, async (req, res, next) => {
+  try {
+    const input = jobSchema.parse(req.body);
+    if (!databaseConfigured) return res.status(503).json({ error: 'database_not_configured' });
+    const result = await pool.query(
+      'INSERT INTO video_generation_jobs (owner_id, project_id, mode, prompt, aspect_ratio, duration_seconds, status, provider) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,status,created_at',
+      [req.user.id, input.projectId || null, input.mode, input.prompt, input.aspectRatio, input.durationSeconds, 'queued', 'disabled']
+    );
+    res.status(202).json({
+      job: result.rows[0],
+      message: 'Job record created. Video rendering is disabled until a provider is explicitly configured.'
+    });
+  } catch (error) { next(error); }
+});
+
+app.get('/api/video-jobs/:id', requireAuth, async (req, res, next) => {
+  try {
+    const id = z.string().uuid().parse(req.params.id);
+    const result = await pool.query(
+      'SELECT id, mode, status, provider, error_code, created_at, updated_at FROM video_generation_jobs WHERE id = $1 AND owner_id = $2',
+      [id, req.user.id]
+    );
+    if (!result.rowCount) return res.status(404).json({ error: 'job_not_found' });
+    res.json({ job: result.rows[0] });
+  } catch (error) { next(error); }
+});
+
+app.use((error, _req, res, _next) => {
+  if (error instanceof z.ZodError) return res.status(400).json({ error: 'invalid_request', details: error.issues });
+  if (error.message === 'Origin not allowed') return res.status(403).json({ error: 'origin_not_allowed' });
+  console.error('API error:', error.message);
+  res.status(500).json({ error: 'internal_server_error' });
+});
+
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => console.log(`Shahid AI API listening on ${port}`));
+}
+
+export default app;
