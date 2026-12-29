@@ -23,13 +23,13 @@
 <div class="field"><label for="style">वीडियो का अंदाज</label><select id="style"><option>3D सिनेमैटिक</option><option>बेहद असली जैसा</option><option>डॉक्यूमेंट्री जैसा वास्तविक</option><option>2D एनिमेशन</option><option>एनीमे</option><option>म्यूजिक वीडियो</option></select></div>
 <div class="field"><label for="language">भाषा / नैरेशन</label><select id="language"><option>सरल हिंदी</option><option>हिंदी + उर्दू अंदाज</option><option>भोजपुरी</option><option>अंग्रेज़ी</option><option>बिना नैरेशन</option></select></div>
 </div>
-<label for="brief">मुख्य विचार / पूरी कहानी</label><textarea id="brief" rows="5" placeholder="अपनी कहानी, स्क्रिप्ट या वीडियो का विचार लिखें..."></textarea>
-<label for="characters">किरदारों की जानकारी (एक जैसी रखें)</label><textarea id="characters" rows="3" placeholder="नाम, चेहरा, उम्र, कपड़े, बाल, आवाज और वे बातें जो हर सीन में एक जैसी रहनी चाहिए..."></textarea>
-<label for="location">जगह और बैकग्राउंड की जानकारी</label><textarea id="location" rows="3" placeholder="मंदिर, बावली, घर, रास्ता, मौसम, रोशनी, रंग और चीजों की जगह का विवरण..."></textarea>
-<label for="rules">खास नियम / क्या नहीं बदलना चाहिए?</label><textarea id="rules" rows="2" placeholder="कहानी का क्रम न बदलें, अतिरिक्त किरदार न जोड़ें और चेहरा व कपड़े एक जैसे रखें..."></textarea>
+<label for="brief">मुख्य विचार / पूरी कहानी</label><textarea id="brief" rows="5" placeholder="अपनी कहानी, स्क्रिप्ट या वीडियो का विचार लिखें..."></textarea><div class="actions"><button type="button" class="secondary voice-input" data-voice-target="brief">🎙️ बोलकर कहानी लिखें</button></div>
+<label for="characters">किरदारों की जानकारी (एक जैसी रखें)</label><textarea id="characters" rows="3" placeholder="नाम, चेहरा, उम्र, कपड़े, बाल, आवाज और वे बातें जो हर सीन में एक जैसी रहनी चाहिए..."></textarea><div class="actions"><button type="button" class="secondary voice-input" data-voice-target="characters">🎙️ बोलकर किरदार लिखें</button></div>
+<label for="location">जगह और बैकग्राउंड की जानकारी</label><textarea id="location" rows="3" placeholder="मंदिर, बावली, घर, रास्ता, मौसम, रोशनी, रंग और चीजों की जगह का विवरण..."></textarea><div class="actions"><button type="button" class="secondary voice-input" data-voice-target="location">🎙️ बोलकर जगह लिखें</button></div>
+<label for="rules">खास नियम / क्या नहीं बदलना चाहिए?</label><textarea id="rules" rows="2" placeholder="कहानी का क्रम न बदलें, अतिरिक्त किरदार न जोड़ें और चेहरा व कपड़े एक जैसे रखें..."></textarea><div class="actions"><button type="button" class="secondary voice-input" data-voice-target="rules">🎙️ बोलकर नियम लिखें</button></div>
 </section>
 <section class="panel"><h2>2. रेफरेंस फोटो / वीडियो का प्रीव्यू</h2><p class="muted">अपने डिवाइस से फोटो या वीडियो चुनें। उसका प्रीव्यू इसी ब्राउज़र में रहेगा; फाइल अपलोड नहीं होगी।</p><input id="mediaFile" type="file" accept="image/*,video/*"><div class="preview" id="mediaPreview"><span class="muted">आपकी चुनी हुई फोटो या वीडियो यहाँ दिखाई देगी।</span></div><div class="status" id="mediaStatus" aria-live="polite"></div></section>
-<section class="panel" id="scenes"><h2>3. सीन बिल्डर / स्टोरीबोर्ड</h2><p class="muted">हर सीन में एक मुख्य काम लिखें। हर सीन को अलग लाइन में लिखें।</p><label for="sceneInput">सीन की सूची — हर लाइन में एक सीन</label><textarea id="sceneInput" rows="7" placeholder="सीन 1: सुबह दूर से एक पुराना मंदिर दिखाई देता है।&#10;सीन 2: कैमरा धीरे-धीरे मंदिर के दरवाजे की ओर बढ़ता है।&#10;सीन 3: दरवाजे के पास जमीन पर पुराने निशान दिखाई देते हैं।"></textarea><div class="actions"><button id="buildScenes">सीन कार्ड बनाएँ</button><button class="secondary" id="sampleScenes">उदाहरण लोड करें</button><button class="secondary" id="clearScenes">सीन साफ करें</button></div><div id="sceneCards"></div></section>
+<section class="panel" id="scenes"><h2>3. सीन बिल्डर / स्टोरीबोर्ड</h2><p class="muted">हर सीन में एक मुख्य काम लिखें। हर सीन को अलग लाइन में लिखें।</p><label for="sceneInput">सीन की सूची — हर लाइन में एक सीन</label><textarea id="sceneInput" rows="7" placeholder="सीन 1: सुबह दूर से एक पुराना मंदिर दिखाई देता है।&#10;सीन 2: कैमरा धीरे-धीरे मंदिर के दरवाजे की ओर बढ़ता है।&#10;सीन 3: दरवाजे के पास जमीन पर पुराने निशान दिखाई देते हैं।"></textarea><div class="actions"><button type="button" class="secondary voice-input" data-voice-target="sceneInput">🎙️ बोलकर सीन लिखें</button></div><div class="status" id="voiceStatus" aria-live="polite">माइक्रोफोन बटन दबाकर हिंदी में बोलें।</div><div class="actions"><button id="buildScenes">सीन कार्ड बनाएँ</button><button class="secondary" id="sampleScenes">उदाहरण लोड करें</button><button class="secondary" id="clearScenes">सीन साफ करें</button></div><div id="sceneCards"></div></section>
 <section class="panel"><h2>4. AI वीडियो प्रॉम्प्ट पैकेज</h2><p class="muted">हर सीन के लिए कॉपी करने योग्य प्रॉम्प्ट पैकेज बनाएँ। वीडियो मॉडल में इस्तेमाल करने से पहले प्रॉम्प्ट जाँचें और एडिट करें।</p><div class="actions"><button class="green" id="generatePack">प्रॉम्प्ट पैकेज बनाएँ</button><button class="secondary" id="copyPack">कॉपी करें</button><button class="secondary" id="downloadPack">TXT डाउनलोड करें</button><button class="secondary" id="downloadJson">प्रोजेक्ट JSON डाउनलोड करें</button></div><textarea id="output" class="output" rows="16" readonly placeholder="आपका प्रॉम्प्ट पैकेज यहाँ दिखाई देगा..."></textarea><div class="status" id="packStatus" aria-live="polite"></div></section>
 <section class="panel"><h2>5. इस डिवाइस में प्रोजेक्ट सेव करें</h2><p class="muted">प्रोजेक्ट सेटिंग सिर्फ इसी ब्राउज़र में सेव होती हैं। यह क्लाउड बैकअप नहीं है। जरूरी प्रोजेक्ट की JSON फाइल डाउनलोड करें।</p><div class="actions"><button id="saveProject">प्रोजेक्ट सेव करें</button><button class="secondary" id="loadProject">सेव किया प्रोजेक्ट खोलें</button><button class="secondary" id="deleteProject">डिवाइस से सेव प्रोजेक्ट हटाएँ</button></div><div class="status" id="saveStatus" aria-live="polite"></div></section>
 
@@ -55,6 +55,34 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);let scenes=[];let mediaUrl='';
+let activeRecognition=null;
+function voiceLanguage(){return $('language').value==='अंग्रेज़ी'?'en-IN':'hi-IN'}
+document.querySelectorAll('.voice-input').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){$('voiceStatus').textContent='इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। Chrome में यह पेज खोलें और माइक्रोफोन अनुमति दें।';return}
+  if(activeRecognition){activeRecognition.stop();activeRecognition=null;return}
+  const target=$(button.dataset.voiceTarget);
+  const recognition=new SpeechRecognition();
+  activeRecognition=recognition;
+  recognition.lang=voiceLanguage();
+  recognition.continuous=false;
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+  button.textContent='⏹️ सुनना बंद करें';
+  $('voiceStatus').textContent='🎙️ सुन रहा हूँ… अब साफ-साफ बोलें।';
+  recognition.onresult=event=>{
+   const spoken=Array.from(event.results).map(result=>result[0].transcript).join(' ').trim();
+   if(spoken){const separator=target.value.trim()?'\\n':'';target.value=target.value.trimEnd()+separator+spoken;target.dispatchEvent(new Event('input',{bubbles:true}));$('voiceStatus').textContent='आपकी आवाज़ टेक्स्ट में लिख दी गई है। जरूरत हो तो उसे जाँचकर सुधार लें।'}
+  };
+  recognition.onerror=event=>{
+   const messages={ 'not-allowed':'माइक्रोफोन की अनुमति बंद है। Chrome की Site settings में Microphone अनुमति दें।','no-speech':'आवाज़ सुनाई नहीं दी। फिर से बटन दबाकर बोलें।','network':'वॉइस टाइपिंग के लिए इंटरनेट कनेक्शन जाँचें।','service-not-allowed':'ब्राउज़र की वॉइस सेवा उपलब्ध नहीं है। Chrome में फिर कोशिश करें।'};
+   $('voiceStatus').textContent=messages[event.error]||('वॉइस टाइपिंग में समस्या: '+event.error);
+  };
+  recognition.onend=()=>{activeRecognition=null;button.textContent=button.dataset.voiceTarget==='brief'?'🎙️ बोलकर कहानी लिखें':button.dataset.voiceTarget==='characters'?'🎙️ बोलकर किरदार लिखें':button.dataset.voiceTarget==='location'?'🎙️ बोलकर जगह लिखें':button.dataset.voiceTarget==='rules'?'🎙️ बोलकर नियम लिखें':'🎙️ बोलकर सीन लिखें'};
+  try{recognition.start()}catch(error){activeRecognition=null;button.textContent='🎙️ फिर से बोलें';$('voiceStatus').textContent='माइक्रोफोन शुरू नहीं हुआ। दोबारा कोशिश करें।'}
+ });
+});
 function val(id){return $(id).value.trim()}
 function settings(){return {name:val('projectName'),mode:val('mode'),ratio:val('ratio'),clip:val('clip'),style:val('style'),language:val('language'),brief:val('brief'),characters:val('characters'),location:val('location'),rules:val('rules'),scenes:scenes}}
 $('mediaFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(mediaUrl)URL.revokeObjectURL(mediaUrl);mediaUrl=URL.createObjectURL(f);const box=$('mediaPreview');box.innerHTML='';let el;if(f.type.startsWith('image/')){el=document.createElement('img');el.alt='चुनी गई रेफरेंस फोटो';el.src=mediaUrl}else if(f.type.startsWith('video/')){el=document.createElement('video');el.controls=true;el.src=mediaUrl}else{$('mediaStatus').textContent='इस तरह की फाइल का प्रीव्यू नहीं दिखाया जा सकता।';return}box.appendChild(el);$('mediaStatus').textContent='प्रीव्यू तैयार है: '+f.name+' — फाइल सर्वर पर अपलोड नहीं हुई।'});
