@@ -55,32 +55,12 @@
 </main>
 <script>
 const $=id=>document.getElementById(id);let scenes=[];let mediaUrl='';
-let activeRecognition=null;
-function voiceLanguage(){return $('language').value==='अंग्रेज़ी'?'en-IN':'hi-IN'}
+function voiceLanguage(){return $('language').value==='अंग्रेज़ी'?'en':'hi'}
 document.querySelectorAll('.voice-input').forEach(button=>{
  button.addEventListener('click',()=>{
-  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SpeechRecognition){$('voiceStatus').textContent='इस ब्राउज़र में बोलकर लिखने की सुविधा उपलब्ध नहीं है। Chrome में यह पेज खोलें और माइक्रोफोन अनुमति दें।';return}
-  if(activeRecognition){activeRecognition.stop();activeRecognition=null;return}
   const target=$(button.dataset.voiceTarget);
-  const recognition=new SpeechRecognition();
-  activeRecognition=recognition;
-  recognition.lang=voiceLanguage();
-  recognition.continuous=false;
-  recognition.interimResults=false;
-  recognition.maxAlternatives=1;
-  button.textContent='⏹️ सुनना बंद करें';
-  $('voiceStatus').textContent='🎙️ सुन रहा हूँ… अब साफ-साफ बोलें।';
-  recognition.onresult=event=>{
-   const spoken=Array.from(event.results).map(result=>result[0].transcript).join(' ').trim();
-   if(spoken){const separator=target.value.trim()?'\n':'';target.value=target.value.trimEnd()+separator+spoken;target.dispatchEvent(new Event('input',{bubbles:true}));$('voiceStatus').textContent='आपकी आवाज़ टेक्स्ट में लिख दी गई है। जरूरत हो तो उसे जाँचकर सुधार लें।'}
-  };
-  recognition.onerror=event=>{
-   const messages={ 'not-allowed':'माइक्रोफोन की अनुमति बंद है। Chrome की Site settings में Microphone अनुमति दें।','no-speech':'आवाज़ सुनाई नहीं दी। फिर से बटन दबाकर बोलें।','network':'वॉइस टाइपिंग के लिए इंटरनेट कनेक्शन जाँचें।','service-not-allowed':'ब्राउज़र की वॉइस सेवा उपलब्ध नहीं है। Chrome में फिर कोशिश करें।'};
-   $('voiceStatus').textContent=messages[event.error]||('वॉइस टाइपिंग में समस्या: '+event.error);
-  };
-  recognition.onend=()=>{activeRecognition=null;button.textContent=button.dataset.voiceTarget==='brief'?'🎙️ बोलकर कहानी लिखें':button.dataset.voiceTarget==='characters'?'🎙️ बोलकर किरदार लिखें':button.dataset.voiceTarget==='location'?'🎙️ बोलकर जगह लिखें':button.dataset.voiceTarget==='rules'?'🎙️ बोलकर नियम लिखें':'🎙️ बोलकर सीन लिखें'};
-  try{recognition.start()}catch(error){activeRecognition=null;button.textContent='🎙️ फिर से बोलें';$('voiceStatus').textContent='माइक्रोफोन शुरू नहीं हुआ। दोबारा कोशिश करें।'}
+  target.focus();
+  $('voiceStatus').textContent='अब मोबाइल कीबोर्ड पर 🎙️ माइक्रोफोन दबाएँ। Gboard में हिंदी भाषा चुनें, फिर बोलें। इससे फोन की हिंदी वॉइस टाइपिंग सीधे इसी बॉक्स में लिखेगी।';
  });
 });
 function val(id){return $(id).value.trim()}
