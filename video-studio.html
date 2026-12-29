@@ -73,7 +73,7 @@ document.querySelectorAll('.voice-input').forEach(button=>{
   $('voiceStatus').textContent='🎙️ सुन रहा हूँ… अब साफ-साफ बोलें।';
   recognition.onresult=event=>{
    const spoken=Array.from(event.results).map(result=>result[0].transcript).join(' ').trim();
-   if(spoken){const separator=target.value.trim()?'\\n':'';target.value=target.value.trimEnd()+separator+spoken;target.dispatchEvent(new Event('input',{bubbles:true}));$('voiceStatus').textContent='आपकी आवाज़ टेक्स्ट में लिख दी गई है। जरूरत हो तो उसे जाँचकर सुधार लें।'}
+   if(spoken){const separator=target.value.trim()?'\n':'';target.value=target.value.trimEnd()+separator+spoken;target.dispatchEvent(new Event('input',{bubbles:true}));$('voiceStatus').textContent='आपकी आवाज़ टेक्स्ट में लिख दी गई है। जरूरत हो तो उसे जाँचकर सुधार लें।'}
   };
   recognition.onerror=event=>{
    const messages={ 'not-allowed':'माइक्रोफोन की अनुमति बंद है। Chrome की Site settings में Microphone अनुमति दें।','no-speech':'आवाज़ सुनाई नहीं दी। फिर से बटन दबाकर बोलें।','network':'वॉइस टाइपिंग के लिए इंटरनेट कनेक्शन जाँचें।','service-not-allowed':'ब्राउज़र की वॉइस सेवा उपलब्ध नहीं है। Chrome में फिर कोशिश करें।'};
